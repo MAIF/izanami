@@ -6,16 +6,19 @@ import fr.maif.izanami.api.BaseAPISpec.TestDateTimePeriod
 import fr.maif.izanami.api.BaseAPISpec.TestDayPeriod
 import fr.maif.izanami.api.BaseAPISpec.TestFeature
 import fr.maif.izanami.api.BaseAPISpec.TestFeatureContext
+import fr.maif.izanami.api.BaseAPISpec.TestFeaturePatch
 import fr.maif.izanami.api.BaseAPISpec.TestHourPeriod
 import fr.maif.izanami.api.BaseAPISpec.TestPercentageRule
 import fr.maif.izanami.api.BaseAPISpec.TestProject
 import fr.maif.izanami.api.BaseAPISpec.TestSituationBuilder
 import fr.maif.izanami.api.BaseAPISpec.TestTenant
 import fr.maif.izanami.api.BaseAPISpec.TestUserListRule
+import fr.maif.izanami.events.{EventService, FeatureEvent}
 import org.apache.pekko.http.scaladsl.model.sse.ServerSentEvent
 import org.awaitility.Awaitility.await
 import play.api.libs.json.JsArray
 import play.api.libs.json.JsObject
+import play.api.libs.json.JsString
 import play.api.libs.json.Json
 
 import java.time.*
@@ -25,52 +28,176 @@ import scala.concurrent.duration.SECONDS
 import scala.jdk.CollectionConverters.*
 
 class EventsAPISpec extends BaseAPISpec {
+  "Feature event decoding" should {
+    "retain textual project IDs while accepting historical events without one" in {
+      val base = Json.obj(
+        "eventId" -> 1,
+        "id" -> "flag-id",
+        "project" -> "project",
+        "tenant" -> "tenant",
+        "user" -> "user",
+        "origin" -> "NORMAL",
+        "authentication" -> "IZANAMI",
+        "feature" -> Json.obj("" -> Json.obj(
+          "id" -> "flag-id",
+          "name" -> "flag",
+          "project" -> "project",
+          "enabled" -> true,
+          "resultType" -> "boolean",
+          "conditions" -> Json.arr()
+        ))
+      )
+      for (
+        eventType <- Seq(
+          "FEATURE_CREATED",
+          "FEATURE_UPDATED",
+          "FEATURE_DELETED"
+        )
+      ) {
+        val event = base ++ Json.obj("type" -> eventType)
+        val oldEvent = EventService.eventFormat.reads(event).asOpt.collect {
+          case f: FeatureEvent => f
+        }
+        oldEvent.map(_.projectId) mustBe Some(None)
+        val newEvent = EventService.eventFormat.reads(
+          event ++ Json.obj("projectId" -> "custom-id")
+        )
+          .asOpt.collect { case f: FeatureEvent => f }
+        newEvent.map(_.projectId) mustBe Some(Some("custom-id"))
+      }
+    }
+  }
+
+  for {
+    batch <- Seq(false, true)
+    conditions <- Seq(false, true)
+  } {
+    s"Feature transfer SSE (batch=$batch, conditions=$conditions)" should {
+      "send the destination project ID for an explicitly selected feature" in {
+        val situation = TestSituationBuilder()
+          .loggedInWithAdminRights()
+          .withTenants(TestTenant(
+            "tenant"
+          ).withAllRightsKey("key").withProjects(
+            TestProject("source").withFeatureNames("flag"),
+            TestProject("destination")
+          )).build()
+        val featureId = situation.findFeatureId("tenant", "source", "flag").get
+        val destinationId = situation.findProjectId("tenant", "destination").get
+        val events =
+          new java.util.concurrent.ConcurrentLinkedQueue[ServerSentEvent]()
+        if (batch) {
+          situation.listenEventsWithBodyRequest(
+            key = "key",
+            features = Seq(featureId),
+            projects = Seq.empty,
+            consumer = event => { events.add(event); () },
+            conditions = conditions
+          )
+        } else {
+          situation.listenEvents(
+            key = "key",
+            features = Seq(featureId),
+            projects = Seq.empty,
+            consumer = event => { events.add(event); () },
+            conditions = conditions
+          )
+        }
+
+        situation.patchFeatures(
+          "tenant",
+          Seq(
+            TestFeaturePatch(
+              "replace",
+              s"/$featureId/project",
+              JsString("destination")
+            )
+          )
+        ).status mustBe 204
+        await atMost (10, SECONDS) until {
+          events.asScala.exists(_.eventType.contains("FEATURE_UPDATED"))
+        }
+        val event = Json.parse(
+          events.asScala.find(_.eventType.contains("FEATURE_UPDATED")).get.data
+        )
+        (event \ "id").as[String] mustBe featureId
+        (event \ "payload" \ "project").as[String] mustBe "destination"
+        (event \ "payload" \ "projectId").as[String] mustBe destinationId
+        (event \ "payload" \ "conditions").toOption.isDefined mustBe conditions
+      }
+    }
+  }
+
   for (batch <- Seq(false, true)) {
     s"Group targeting SSE (batch=$batch)" should {
       "evaluate groups in initial states refreshes and updates" in {
         val situation = TestSituationBuilder()
           .loggedInWithAdminRights()
-          .withTenants(TestTenant("tenant").withAllRightsKey("key").withProjects(
+          .withTenants(TestTenant(
+            "tenant"
+          ).withAllRightsKey("key").withProjects(
             TestProject("project").withFeatures(
-              TestFeature("flag", conditions = Set(TestCondition(
-                rule = TestUserListRule(Set.empty, Set("beta"))
-              )))
+              TestFeature(
+                "flag",
+                conditions = Set(TestCondition(
+                  rule = TestUserListRule(Set.empty, Set("beta"))
+                ))
+              )
             )
           )).build()
         val id = situation.findFeatureId("tenant", "project", "flag").get
-        val events = new java.util.concurrent.ConcurrentLinkedQueue[ServerSentEvent]()
+        val events =
+          new java.util.concurrent.ConcurrentLinkedQueue[ServerSentEvent]()
         if (batch) {
           situation.listenEventsWithBodyRequest(
-            key = "key", features = Seq(id), projects = Seq.empty,
+            key = "key",
+            features = Seq(id),
+            projects = Seq.empty,
             consumer = event => { events.add(event); () },
             groups = Seq("other,beta", "beta,support"),
-            conditions = false, refreshInterval = Duration.ofSeconds(1)
+            conditions = false,
+            refreshInterval = Duration.ofSeconds(1)
           )
         } else {
           situation.listenEvents(
-            key = "key", features = Seq(id), projects = Seq.empty,
+            key = "key",
+            features = Seq(id),
+            projects = Seq.empty,
             consumer = event => { events.add(event); () },
             groups = Seq("other,beta", "beta,support"),
-            conditions = false, refreshInterval = Duration.ofSeconds(1)
+            conditions = false,
+            refreshInterval = Duration.ofSeconds(1)
           )
         }
         await atMost (10, SECONDS) until {
           events.asScala.count(_.eventType.contains("FEATURE_STATES")) >= 2
         }
-        for (event <- events.asScala.filter(_.eventType.contains("FEATURE_STATES"))) {
-          (Json.parse(event.data) \ "payload" \ id \ "active").as[Boolean] mustBe true
+        for (
+          event <- events.asScala.filter(_.eventType.contains("FEATURE_STATES"))
+        ) {
+          (Json.parse(
+            event.data
+          ) \ "payload" \ id \ "active").as[Boolean] mustBe true
         }
         situation.updateFeatureByName(
-          "tenant", "project", "flag",
-          json => json ++ Json.obj("conditions" -> Json.arr(
-            Json.obj("rule" -> Json.obj("groups" -> Json.arr("support")))
-          ))
+          "tenant",
+          "project",
+          "flag",
+          json =>
+            json ++ Json.obj("conditions" -> Json.arr(
+              Json.obj("rule" -> Json.obj("groups" -> Json.arr("support")))
+            ))
         ).status mustBe 200
         await atMost (10, SECONDS) until {
           events.asScala.exists(_.eventType.contains("FEATURE_UPDATED"))
         }
-        val updated = events.asScala.find(_.eventType.contains("FEATURE_UPDATED")).get
-        (Json.parse(updated.data) \ "payload" \ "active").as[Boolean] mustBe true
+        val updated =
+          events.asScala.find(_.eventType.contains("FEATURE_UPDATED")).get
+        (Json.parse(
+          updated.data
+        ) \ "payload" \ "active").as[Boolean] mustBe true
+        (Json.parse(updated.data) \ "payload" \ "projectId").as[String] mustBe
+          situation.findProjectId("tenant", "project").get
       }
     }
   }
@@ -111,7 +238,10 @@ class EventsAPISpec extends BaseAPISpec {
       val maybeF1 = (Json.parse(evt.get.data) \ "payload" \ f1Id).as[JsObject]
       (maybeF1 \ "name").as[String] mustEqual "f1"
       (maybeF1 \ "active").as[Boolean] mustEqual true
-      (maybeF1 \ "projectId").as[String] mustEqual situation.findProjectId(tenant, "project").get
+      (maybeF1 \ "projectId").as[String] mustEqual situation.findProjectId(
+        tenant,
+        "project"
+      ).get
       (maybeF1 \ "conditions" \ "" \ "enabled").as[Boolean] mustEqual true
     }
 
@@ -151,7 +281,10 @@ class EventsAPISpec extends BaseAPISpec {
       val maybeF1 = (Json.parse(evt.get.data) \ "payload" \ f1Id).as[JsObject]
       (maybeF1 \ "name").as[String] mustEqual "f1"
       (maybeF1 \ "active").as[Boolean] mustEqual true
-      (maybeF1 \ "projectId").as[String] mustEqual situation.findProjectId(tenant, "project").get
+      (maybeF1 \ "projectId").as[String] mustEqual situation.findProjectId(
+        tenant,
+        "project"
+      ).get
       (maybeF1 \ "conditions").asOpt[JsObject] mustBe None
     }
 
@@ -282,8 +415,12 @@ class EventsAPISpec extends BaseAPISpec {
 
       val evt = evts.findLast(e => e.eventType.get == "FEATURE_CREATED").get
       val jsonData = Json.parse(evt.data)
-      val jsonFeature = (jsonData \ "payload").get
-      jsonFeature.toString mustEqual """{"name":"f3","active":false,"project":"project","conditions":{"":{"enabled":false,"conditions":[{"period":{"begin":"2020-01-01T01:00:00Z","end":"2120-01-01T01:00:00Z","hourPeriods":[{"startTime":"09:00:00","endTime":"12:00:00"},{"startTime":"14:00:00","endTime":"18:00:00"}],"activationDays":{"days":["MONDAY","TUESDAY"]},"timezone":"Europe/Paris"},"rule":{"users":["foo","bar"]}},{"period":null,"rule":{"percentage":60}}],"resultType":"boolean"}}}"""
+      val jsonFeature = (jsonData \ "payload").as[JsObject]
+      (jsonFeature \ "projectId").as[String] mustBe situation.findProjectId(
+        tenant,
+        "project"
+      ).get
+      (jsonFeature - "projectId").toString mustEqual """{"name":"f3","active":false,"project":"project","conditions":{"":{"enabled":false,"conditions":[{"period":{"begin":"2020-01-01T01:00:00Z","end":"2120-01-01T01:00:00Z","hourPeriods":[{"startTime":"09:00:00","endTime":"12:00:00"},{"startTime":"14:00:00","endTime":"18:00:00"}],"activationDays":{"days":["MONDAY","TUESDAY"]},"timezone":"Europe/Paris"},"rule":{"users":["foo","bar"]}},{"period":null,"rule":{"percentage":60}}],"resultType":"boolean"}}}"""
       val metadata = (jsonData \ "metadata").get
       (metadata \ "user").as[String] mustEqual "RESERVED_ADMIN_USER"
     }
@@ -349,8 +486,12 @@ class EventsAPISpec extends BaseAPISpec {
 
       val evt = evts.findLast(e => e.eventType.get == "FEATURE_CREATED").get
       val jsonData = Json.parse(evt.data)
-      val jsonFeature = (jsonData \ "payload").get
-      jsonFeature.toString mustEqual """{"name":"f3","active":false,"project":"project"}"""
+      val jsonFeature = (jsonData \ "payload").as[JsObject]
+      (jsonFeature \ "projectId").as[String] mustBe situation.findProjectId(
+        tenant,
+        "project"
+      ).get
+      (jsonFeature - "projectId").toString mustEqual """{"name":"f3","active":false,"project":"project"}"""
 
     }
 
@@ -403,6 +544,9 @@ class EventsAPISpec extends BaseAPISpec {
       val jsonFeature = (jsonData \ "payload" \ "conditions" \ "").get
 
       (jsonFeature \ "enabled").get.as[Boolean] mustBe false
+      (jsonData \ "payload" \ "projectId").as[
+        String
+      ] mustBe situation.findProjectId(tenant, "project").get
     }
 
     "should send feature_updated event when an overload is defined" in {
@@ -449,6 +593,9 @@ class EventsAPISpec extends BaseAPISpec {
 
       (conditions \ "prod" \ "enabled").get.as[Boolean] mustBe false
       (conditions \ "" \ "enabled").get.as[Boolean] mustBe true
+      (jsonData \ "payload" \ "projectId").as[
+        String
+      ] mustBe situation.findProjectId(tenant, "project").get
     }
 
     "should send feature_updated event when an overload is updated" in {
@@ -602,6 +749,12 @@ class EventsAPISpec extends BaseAPISpec {
       val evt = evts.findLast(e => e.eventType.get == "FEATURE_DELETED")
 
       (Json.parse(evt.get.data) \ "payload").as[String] mustEqual fid
+      (Json.parse(
+        evt.get.data
+      ) \ "details" \ "projectId").as[String] mustBe situation.findProjectId(
+        tenant,
+        "project"
+      ).get
 
     }
 
@@ -641,9 +794,14 @@ class EventsAPISpec extends BaseAPISpec {
         .get
       val evt = evts.findLast(s => s.eventType.get == "FEATURE_DELETED")
       (Json.parse(evt.get.data) \ "payload").as[String] mustEqual f1Id
+      (Json.parse(
+        evt.get.data
+      ) \ "details" \ "projectId").as[String] mustBe situation.findProjectId(
+        tenant,
+        "project"
+      ).get
     }
   }
-
 
   "event endpoint (with body payload)" should {
     "should send initial event" in {
@@ -670,7 +828,7 @@ class EventsAPISpec extends BaseAPISpec {
         }
       )
 
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.toSeq.exists(e => e.eventType.get == "FEATURE_STATES")
       }
 
@@ -681,7 +839,10 @@ class EventsAPISpec extends BaseAPISpec {
       val maybeF1 = (Json.parse(evt.get.data) \ "payload" \ f1Id).as[JsObject]
       (maybeF1 \ "name").as[String] mustEqual "f1"
       (maybeF1 \ "active").as[Boolean] mustEqual true
-      (maybeF1 \ "projectId").as[String] mustEqual situation.findProjectId(tenant, "project").get
+      (maybeF1 \ "projectId").as[String] mustEqual situation.findProjectId(
+        tenant,
+        "project"
+      ).get
       (maybeF1 \ "conditions" \ "" \ "enabled").as[Boolean] mustEqual true
     }
 
@@ -710,7 +871,7 @@ class EventsAPISpec extends BaseAPISpec {
         conditions = false
       )
 
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.toSeq.exists(e => e.eventType.get == "FEATURE_STATES")
       }
 
@@ -721,7 +882,10 @@ class EventsAPISpec extends BaseAPISpec {
       val maybeF1 = (Json.parse(evt.get.data) \ "payload" \ f1Id).as[JsObject]
       (maybeF1 \ "name").as[String] mustEqual "f1"
       (maybeF1 \ "active").as[Boolean] mustEqual true
-      (maybeF1 \ "projectId").as[String] mustEqual situation.findProjectId(tenant, "project").get
+      (maybeF1 \ "projectId").as[String] mustEqual situation.findProjectId(
+        tenant,
+        "project"
+      ).get
       (maybeF1 \ "conditions").asOpt[JsObject] mustBe None
     }
 
@@ -750,7 +914,7 @@ class EventsAPISpec extends BaseAPISpec {
         refreshInterval = Duration.ofSeconds(1L)
       )
 
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.size >= 5
       }
 
@@ -788,7 +952,7 @@ class EventsAPISpec extends BaseAPISpec {
         keepAliveInterval = Duration.ofSeconds(2)
       )
 
-      await atMost(35, SECONDS) until {
+      await atMost (35, SECONDS) until {
         evts.toSeq.exists(s => s.eventType.get === "KEEP_ALIVE")
       }
     }
@@ -848,14 +1012,18 @@ class EventsAPISpec extends BaseAPISpec {
           )
         )
       )
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.toSeq.exists(s => s.eventType.get == "FEATURE_CREATED")
       }
 
       val evt = evts.findLast(e => e.eventType.get == "FEATURE_CREATED").get
       val jsonData = Json.parse(evt.data)
-      val jsonFeature = (jsonData \ "payload").get
-      jsonFeature.toString mustEqual """{"name":"f3","active":false,"project":"project","conditions":{"":{"enabled":false,"conditions":[{"period":{"begin":"2020-01-01T01:00:00Z","end":"2120-01-01T01:00:00Z","hourPeriods":[{"startTime":"09:00:00","endTime":"12:00:00"},{"startTime":"14:00:00","endTime":"18:00:00"}],"activationDays":{"days":["MONDAY","TUESDAY"]},"timezone":"Europe/Paris"},"rule":{"users":["foo","bar"]}},{"period":null,"rule":{"percentage":60}}],"resultType":"boolean"}}}"""
+      val jsonFeature = (jsonData \ "payload").as[JsObject]
+      (jsonFeature \ "projectId").as[String] mustBe situation.findProjectId(
+        tenant,
+        "project"
+      ).get
+      (jsonFeature - "projectId").toString mustEqual """{"name":"f3","active":false,"project":"project","conditions":{"":{"enabled":false,"conditions":[{"period":{"begin":"2020-01-01T01:00:00Z","end":"2120-01-01T01:00:00Z","hourPeriods":[{"startTime":"09:00:00","endTime":"12:00:00"},{"startTime":"14:00:00","endTime":"18:00:00"}],"activationDays":{"days":["MONDAY","TUESDAY"]},"timezone":"Europe/Paris"},"rule":{"users":["foo","bar"]}},{"period":null,"rule":{"percentage":60}}],"resultType":"boolean"}}}"""
       val metadata = (jsonData \ "metadata").get
       (metadata \ "user").as[String] mustEqual "RESERVED_ADMIN_USER"
     }
@@ -915,14 +1083,18 @@ class EventsAPISpec extends BaseAPISpec {
           )
         )
       )
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.toSeq.exists(s => s.eventType.get == "FEATURE_CREATED")
       }
 
       val evt = evts.findLast(e => e.eventType.get == "FEATURE_CREATED").get
       val jsonData = Json.parse(evt.data)
-      val jsonFeature = (jsonData \ "payload").get
-      jsonFeature.toString mustEqual """{"name":"f3","active":false,"project":"project"}"""
+      val jsonFeature = (jsonData \ "payload").as[JsObject]
+      (jsonFeature \ "projectId").as[String] mustBe situation.findProjectId(
+        tenant,
+        "project"
+      ).get
+      (jsonFeature - "projectId").toString mustEqual """{"name":"f3","active":false,"project":"project"}"""
 
     }
 
@@ -966,7 +1138,7 @@ class EventsAPISpec extends BaseAPISpec {
         json = feature ++ Json.obj("enabled" -> false)
       )
 
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.toSeq.exists(s => s.eventType.get == "FEATURE_UPDATED")
       }
 
@@ -975,6 +1147,9 @@ class EventsAPISpec extends BaseAPISpec {
       val jsonFeature = (jsonData \ "payload" \ "conditions" \ "").get
 
       (jsonFeature \ "enabled").get.as[Boolean] mustBe false
+      (jsonData \ "payload" \ "projectId").as[
+        String
+      ] mustBe situation.findProjectId(tenant, "project").get
     }
 
     "should send feature_updated event when an overload is defined" in {
@@ -1011,7 +1186,7 @@ class EventsAPISpec extends BaseAPISpec {
         enabled = false
       )
 
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.toSeq.exists(s => s.eventType.get == "FEATURE_UPDATED")
       }
 
@@ -1021,6 +1196,9 @@ class EventsAPISpec extends BaseAPISpec {
 
       (conditions \ "prod" \ "enabled").get.as[Boolean] mustBe false
       (conditions \ "" \ "enabled").get.as[Boolean] mustBe true
+      (jsonData \ "payload" \ "projectId").as[
+        String
+      ] mustBe situation.findProjectId(tenant, "project").get
     }
 
     "should send feature_updated event when an overload is updated" in {
@@ -1065,7 +1243,7 @@ class EventsAPISpec extends BaseAPISpec {
         enabled = true
       )
 
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.count(s => s.eventType.get == "FEATURE_UPDATED") == 2
       }
 
@@ -1118,7 +1296,7 @@ class EventsAPISpec extends BaseAPISpec {
         feature = "f1"
       )
 
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.count(s => s.eventType.get == "FEATURE_UPDATED") == 2
       }
 
@@ -1167,13 +1345,19 @@ class EventsAPISpec extends BaseAPISpec {
           .get
       )
 
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.toSeq.exists(s => s.eventType.get == "FEATURE_DELETED")
       }
 
       val evt = evts.findLast(e => e.eventType.get == "FEATURE_DELETED")
 
       (Json.parse(evt.get.data) \ "payload").as[String] mustEqual fid
+      (Json.parse(
+        evt.get.data
+      ) \ "details" \ "projectId").as[String] mustBe situation.findProjectId(
+        tenant,
+        "project"
+      ).get
 
     }
 
@@ -1204,7 +1388,7 @@ class EventsAPISpec extends BaseAPISpec {
       )
 
       situation.deleteProject(project = "project", tenant = tenant)
-      await atMost(10, SECONDS) until {
+      await atMost (10, SECONDS) until {
         evts.toSeq.exists(s => s.eventType.get == "FEATURE_DELETED")
       }
 
@@ -1213,6 +1397,12 @@ class EventsAPISpec extends BaseAPISpec {
         .get
       val evt = evts.findLast(s => s.eventType.get == "FEATURE_DELETED")
       (Json.parse(evt.get.data) \ "payload").as[String] mustEqual f1Id
+      (Json.parse(
+        evt.get.data
+      ) \ "details" \ "projectId").as[String] mustBe situation.findProjectId(
+        tenant,
+        "project"
+      ).get
     }
   }
 }

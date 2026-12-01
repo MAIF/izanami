@@ -183,7 +183,18 @@ class EventController(
 
   def processForLegacyEndpoint(event: FeatureEvent): JsObject = {
     event match {
-      case FeatureCreated(_, _, _, _, _, Some(strategiesByContext), _, _, _) =>
+      case FeatureCreated(
+            _,
+            _,
+            _,
+            _,
+            _,
+            Some(strategiesByContext),
+            _,
+            _,
+            _,
+            _
+          ) =>
         createEvent(
           event.id,
           FeatureFormats.writeFeatureInLegacyFormat(strategiesByContext(""))
@@ -195,6 +206,7 @@ class EventController(
             _,
             _,
             Some(strategiesByContext),
+            _,
             _,
             _,
             _,

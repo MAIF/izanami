@@ -262,6 +262,7 @@ sealed trait FeatureEvent extends IzanamiEvent {
   override val eventId: Long
   val id: String
   val project: String
+  val projectId: Option[String]
   val tenant: String
   override val user: String
   val origin: EventOrigin
@@ -284,7 +285,8 @@ case class FeatureCreated(
     conditionByContext: Option[Map[String, LightWeightFeature]] = None,
     override val emittedAt: Option[Instant],
     origin: EventOrigin,
-    authentication: EventAuthentication
+    authentication: EventAuthentication,
+    projectId: Option[String] = None
 ) extends ConditionFeatureEvent
 
 case class FeatureUpdated(
@@ -297,7 +299,8 @@ case class FeatureUpdated(
     previous: Option[Map[String, LightWeightFeature]] = None,
     override val emittedAt: Option[Instant],
     origin: EventOrigin,
-    authentication: EventAuthentication
+    authentication: EventAuthentication,
+    projectId: Option[String] = None
 ) extends ConditionFeatureEvent
 
 case class FeatureDeleted(
@@ -309,7 +312,8 @@ case class FeatureDeleted(
     override val emittedAt: Option[Instant],
     name: String,
     origin: EventOrigin,
-    authentication: EventAuthentication
+    authentication: EventAuthentication,
+    projectId: Option[String] = None
 ) extends FeatureEvent
 
 case class TenantDeleted(
@@ -878,7 +882,8 @@ object EventService {
               conditions,
               emittedAt,
               origin,
-              authentication
+              authentication,
+              _
             ) =>
           Json
             .obj(
@@ -906,7 +911,8 @@ object EventService {
               previous,
               emittedAt,
               origin,
-              authentication
+              authentication,
+              _
             ) =>
           Json
             .obj(
@@ -934,7 +940,8 @@ object EventService {
               emittedAt,
               name,
               origin,
-              authentication
+              authentication,
+              _
             ) =>
           Json
             .obj(
@@ -1072,7 +1079,8 @@ object EventService {
                   Some(conditions),
                   emissionDate,
                   origin = origin,
-                  authentication = authentication
+                  authentication = authentication,
+                  projectId = (json \ "projectId").asOpt[String]
                 )
               } else {
                 FeatureUpdated(
@@ -1088,7 +1096,8 @@ object EventService {
                     ),
                   emittedAt = emissionDate,
                   origin = origin,
-                  authentication = authentication
+                  authentication = authentication,
+                  projectId = (json \ "projectId").asOpt[String]
                 )
               }
           }
@@ -1114,7 +1123,8 @@ object EventService {
               emittedAt = emissionDate,
               name = (json \ "name").asOpt[String].getOrElse(""),
               origin = origin,
-              authentication = authentication
+              authentication = authentication,
+              projectId = (json \ "projectId").asOpt[String]
             )
         case "TENANT_DELETED" =>
           for (
@@ -1289,13 +1299,11 @@ class EventService(
           fd.id,
           fd.user,
           project = fd.project,
-          name = fd.name
+          name = fd.name,
+          projectId = fd.projectId
         )))
       case f: ConditionFeatureEvent => {
-        val maybeContextmap = f match {
-          case FeatureCreated(_, _, _, _, _, map, _, _, _)    => map
-          case FeatureUpdated(_, _, _, _, _, map, _, _, _, _) => map
-        }
+        val maybeContextmap = f.conditionByContext
         featureService
           .processMultipleStrategyResult(
             maybeContextmap.get,
@@ -1309,18 +1317,27 @@ class EventService(
               None
             }
             case Right(json) => {
+              val payload = json.applyOnWithOpt(f.projectId)((obj, projectId) =>
+                obj + ("projectId" -> JsString(projectId))
+              )
               f match {
-                case FeatureCreated(_, id, _, _, _, _, _, _, _) =>
-                  Some(createEventV2(json, user) ++ Json.obj("id" -> id))
-                case FeatureUpdated(_, id, _, _, _, _, previous, _, _, _) => {
-                  val maybePrevious = previous
+                case created: FeatureCreated =>
+                  Some(createEventV2(
+                    payload,
+                    user
+                  ) ++ Json.obj("id" -> created.id))
+                case updated: FeatureUpdated => {
+                  val maybePrevious = updated.previous
                     .filter(_ => conditions)
                     .map(ctxs => writeStrategiesForEvent(ctxs))
                   val finalJson = maybePrevious
-                    .map(js => json ++ Json.obj("previousConditions" -> js))
-                    .getOrElse(json)
+                    .map(js => payload ++ Json.obj("previousConditions" -> js))
+                    .getOrElse(payload)
                   val finalEvent =
-                    updateEventV2(finalJson, user) ++ Json.obj("id" -> id)
+                    updateEventV2(
+                      finalJson,
+                      user
+                    ) ++ Json.obj("id" -> updated.id)
                   Some(finalEvent)
                 }
               }
@@ -1340,11 +1357,10 @@ class EventService(
     val now = OffsetDateTime.now()
 
     val futureEvt: Future[SourceIzanamiEvent] = event match {
-      case event: SourceFeatureEvent =>
+      case event: SourceFeatureEvent if event.projectId.isEmpty =>
         projectDatastore
           .findProjectId(event.tenant, event.project, conn = Some(conn))
-          .map(maybeId => maybeId.map(_.toString).orNull)
-          .map(id => event.withProjectId(id))
+          .map(maybeId => maybeId.fold(event)(id => event.withProjectId(id)))
       case e => Future.successful(e)
     }
     futureEvt

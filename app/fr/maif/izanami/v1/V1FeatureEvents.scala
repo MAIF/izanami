@@ -58,14 +58,19 @@ object V2FeatureEvents {
       id: String,
       user: String,
       project: String,
-      name: String
+      name: String,
+      projectId: Option[String]
   ): JsObject = {
+    val details =
+      projectId.fold(Json.obj("name" -> name, "project" -> project))(id =>
+        Json.obj("name" -> name, "project" -> project, "projectId" -> id)
+      )
     Json.obj(
       "_id" -> gen.nextId(),
       "timestamp" -> Instant.now(),
       "type" -> "FEATURE_DELETED",
       "payload" -> id,
-      "details" -> Json.obj("name" -> name, "project" -> project),
+      "details" -> details,
       "metadata" -> Json.obj("user" -> user)
     )
   }

@@ -19,7 +19,6 @@ import io.vertx.pgclient.PgException
 import io.vertx.sqlclient.{Row, SqlConnection}
 import play.api.libs.json.JsObject
 
-import java.util.UUID
 import java.util.regex.Pattern
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -32,14 +31,14 @@ class ProjectsDatastore(
       tenant: String,
       projectName: String,
       conn: Option[SqlConnection] = None
-  ): Future[Option[UUID]] = {
+  ): Future[Option[String]] = {
     Tenant.isTenantValid(tenant)
     postgresql
       .queryOne(
         s"""SELECT id FROM "${tenant}".projects WHERE name=$$1""",
         List(projectName),
         conn = conn
-      ) { row => row.optUUID("id") }
+      ) { row => row.optString("id") }
   }
 
   def createProjects(
@@ -291,7 +290,7 @@ class ProjectsDatastore(
                   })
               )
 
-            for (projectId <- row.optUUID("id"))
+            for (projectId <- row.optString("id"))
               yield (featureInfos.getOrElse(Seq()), projectId)
           }
         }
@@ -303,7 +302,7 @@ class ProjectsDatastore(
               tenant,
               SourceProjectDeleted(
                 tenant = tenant,
-                id = projectId.toString,
+                id = projectId,
                 name = project,
                 user = user.username,
                 origin = NormalOrigin,
@@ -321,6 +320,7 @@ class ProjectsDatastore(
                           project = project,
                           tenant = tenant,
                           user = user.username,
+                          projectId = Some(projectId),
                           name = name,
                           authentication = user.authentication,
                           origin = NormalOrigin
