@@ -1,0 +1,86 @@
+.sidebar {
+  background-color: var(--bg-color_level2);
+  position: fixed;
+  top: 50px;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  display: block;
+  padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: none;
+  height: calc(100vh - 50px);
+}
+@media screen and (max-width: 992px) {
+  .sidebar {
+    display: none;
+    top: 110px;
+    width: 100%;
+  }
+}
+.sidebar a {
+  color: var(--color_level2);
+}
+.sidebar .active > a {
+  color: #dc5f9f;
+}
+.sidebar .icon-context {
+  fill: var(--color_level2) !important;
+}
+.sidebar .active svg.icon-context {
+  fill: #dc5f9f !important;
+  transition: 1s;
+}
+.sidebar h2 a,
+.sidebar h3 {
+  color: #dc5f9f;
+  font-size: 15px;
+  text-transform: uppercase;
+  margin-left: 10px;
+}
+.sidebar i {
+  margin-right: 5px;
+}
+
+.sidebar__container {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.sidebar__content {
+  flex-grow: 1;
+}
+
+.nav-sidebar {
+  margin-right: -21px;
+  margin-left: -20px;
+  margin-bottom: 20px;
+}
+.nav-sidebar > li > a {
+  padding: 5px 10px 5px 36px;
+}
+.nav-sidebar > li > a.active {
+  color: #dc5f9f;
+}
+
+.nav-sidebar-plus {
+  padding-left: 20px;
+  margin-top: -15px;
+}
+.nav-sidebar-plus > li > a {
+  padding: 5px 10px 5px 36px;
+}
+.nav-sidebar-plus > li > a:hover {
+  margin-left: -20px;
+  padding-left: 56px;
+}
+.sidebar__project-selector {
+  padding-left: 10px;
+  padding-bottom: 10px;
+}
+
+.sidebar__project-menu {
+  margin-left: 36px;
+}

@@ -16,7 +16,7 @@ const CustomOption = (props: any) => {
     <>
       {/* @ts-expect-error("this works") */}
       <components.Option {...props}>
-        <span style={{ marginRight: 1 }}>{props.data.icon}</span>
+        <span className="search-filter__icon">{props.data.icon}</span>
         {props.data.label}
       </components.Option>
     </>
@@ -40,8 +40,7 @@ export function SearchAction({
       <div className="d-flex flex-row gap-1 mb-2 mb-md-0">
         <button
           onClick={() => setModalStatus({ all: true })}
-          className={`btn btn-secondary${modalStatus.all ? " search-form-button-selected" : ""}`}
-          style={{ backgroundColor: "var(--color-blue) !important" }}
+          className={`btn btn-secondary search-filter__all${modalStatus.all ? " btn--search-selected" : ""}`}
           value="all"
           aria-pressed={modalStatus.all}
         >
@@ -52,9 +51,7 @@ export function SearchAction({
             <button
               onClick={() => setModalStatus({ all: false, tenant })}
               className={`btn btn-secondary${
-                !modalStatus.all && modalStatus.tenant === tenant
-                  ? " search-form-button-selected"
-                  : ""
+                !modalStatus.all && modalStatus.tenant === tenant ? " btn--search-selected" : ""
               }`}
               value={tenant}
               aria-pressed={!modalStatus.all && modalStatus.tenant === tenant}

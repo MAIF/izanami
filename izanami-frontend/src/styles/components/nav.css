@@ -1,20 +1,17 @@
-@use "../variables.module";
-
 .nav > li > a {
   transition-duration: 1s;
   padding: 5px 10px 5px 36px;
   position: relative;
   display: block;
   border-radius: 5px;
-
-  &:hover {
-    background-color: variables.$color-dark-3;
-    color: #fff;
-    svg .icon_context {
-      fill: #fff !important;
-      transition-duration: 1s;
-    }
-  }
+}
+.nav > li > a:hover {
+  background-color: #9e9e9e;
+  color: #fff;
+}
+.nav > li > a:hover svg .icon-context {
+  fill: #fff !important;
+  transition-duration: 1s;
 }
 
 .nav > li > h3 > a {
@@ -22,13 +19,12 @@
   margin-left: -30px;
   display: block;
   transition-duration: 1s;
-
-  &:focus,
-  &:hover {
-    text-decoration: none;
-    background-color: variables.$color-dark-3;
-    color: #fff;
-  }
+}
+.nav > li > h3 > a:focus,
+.nav > li > h3 > a:hover {
+  text-decoration: none;
+  background-color: #9e9e9e;
+  color: #fff;
 }
 
 .navbar-brand,

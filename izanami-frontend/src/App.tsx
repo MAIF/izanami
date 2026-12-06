@@ -372,14 +372,7 @@ const router = createBrowserRouter([
     path: "*",
     element: (
       <div className="d-flex flex-column justify-content-center align-items-center">
-        <img
-          alt="Logo Izanami"
-          src={Logo}
-          style={{
-            marginBottom: 48,
-            height: 300,
-          }}
-        />
+        <img alt="Logo Izanami" src={Logo} className="auth-logo" />
         <h3>Page not found</h3>
         <p>The page you are looking for doesn't exist.</p>
       </div>
@@ -422,57 +415,51 @@ function RightUpdateMessage({ rightUpdates }: { rightUpdates: RightUpdate }) {
           <>
             {changes?.levelRight && (
               <li>
-                Your right for tenant <span style={{ fontWeight: "bold" }}>{tenant}</span> has been
-                updated from <span style={{ fontWeight: "bold" }}>{changes.levelRight.before}</span>{" "}
-                to <span style={{ fontWeight: "bold" }}>{changes.levelRight.after}</span>
+                Your right for tenant <span className="fw-bold">{tenant}</span> has been updated
+                from <span className="fw-bold">{changes.levelRight.before}</span> to{" "}
+                <span className="fw-bold">{changes.levelRight.after}</span>
               </li>
             )}
             {changes.defaultProject && (
               <li>
-                Tenant {tenant}: your{" "}
-                <span style={{ fontWeight: "bold" }}>default project right</span> has been updated
-                from <span style={{ fontWeight: "bold" }}>{changes.defaultProject.before}</span> to{" "}
-                <span style={{ fontWeight: "bold" }}>{changes.defaultProject.after}</span>
+                Tenant {tenant}: your <span className="fw-bold">default project right</span> has
+                been updated from <span className="fw-bold">{changes.defaultProject.before}</span>{" "}
+                to <span className="fw-bold">{changes.defaultProject.after}</span>
               </li>
             )}
             {changes.defaultKey && (
               <li>
-                Tenant {tenant}: your <span style={{ fontWeight: "bold" }}>default key right</span>{" "}
-                has been updated from{" "}
-                <span style={{ fontWeight: "bold" }}>{changes.defaultKey.before}</span> to{" "}
-                <span style={{ fontWeight: "bold" }}>{changes.defaultKey.after}</span>
+                Tenant {tenant}: your <span className="fw-bold">default key right</span> has been
+                updated from <span className="fw-bold">{changes.defaultKey.before}</span> to{" "}
+                <span className="fw-bold">{changes.defaultKey.after}</span>
               </li>
             )}
             {changes.defaultWebhook && (
               <li>
-                Tenant {tenant}: your{" "}
-                <span style={{ fontWeight: "bold" }}>default webhook right</span> has been updated
-                from <span style={{ fontWeight: "bold" }}>{changes.defaultWebhook.before}</span> to{" "}
-                <span style={{ fontWeight: "bold" }}>{changes.defaultWebhook.after}</span>
+                Tenant {tenant}: your <span className="fw-bold">default webhook right</span> has
+                been updated from <span className="fw-bold">{changes.defaultWebhook.before}</span>{" "}
+                to <span className="fw-bold">{changes.defaultWebhook.after}</span>
               </li>
             )}
             {Object.entries(changes.projects).map(([name, projectChange]) => (
               <li key={`${tenant}-${name}`}>
-                Tenant {tenant}: your right on project{" "}
-                <span style={{ fontWeight: "bold" }}>{name}</span> has been updated from{" "}
-                <span style={{ fontWeight: "bold" }}>{projectChange.before}</span> to{" "}
-                <span style={{ fontWeight: "bold" }}>{projectChange.after}</span>
+                Tenant {tenant}: your right on project <span className="fw-bold">{name}</span> has
+                been updated from <span className="fw-bold">{projectChange.before}</span> to{" "}
+                <span className="fw-bold">{projectChange.after}</span>
               </li>
             ))}
             {Object.entries(changes.keys).map(([name, keyChange]) => (
               <li key={`${tenant}-${name}`}>
-                Tenant {tenant}: your right on key{" "}
-                <span style={{ fontWeight: "bold" }}>{name}</span> has been updated from{" "}
-                <span style={{ fontWeight: "bold" }}>{keyChange.before}</span> to{" "}
-                <span style={{ fontWeight: "bold" }}>{keyChange.after}</span>
+                Tenant {tenant}: your right on key <span className="fw-bold">{name}</span> has been
+                updated from <span className="fw-bold">{keyChange.before}</span> to{" "}
+                <span className="fw-bold">{keyChange.after}</span>
               </li>
             ))}
             {Object.entries(changes.webhooks).map(([name, webhookChange]) => (
               <li key={`${tenant}-${name}`}>
-                Tenant {tenant}: your right on webhook{" "}
-                <span style={{ fontWeight: "bold" }}>{name}</span> has been updated from{" "}
-                <span style={{ fontWeight: "bold" }}>{webhookChange.before}</span> to{" "}
-                <span style={{ fontWeight: "bold" }}>{webhookChange.after}</span>
+                Tenant {tenant}: your right on webhook <span className="fw-bold">{name}</span> has
+                been updated from <span className="fw-bold">{webhookChange.before}</span> to{" "}
+                <span className="fw-bold">{webhookChange.after}</span>
               </li>
             ))}
           </>
@@ -570,18 +557,7 @@ export function Layout() {
       return <Loader message="Loading..." />;
     case "Error":
       return (
-        <div
-          className="text-danger"
-          style={{
-            width: "100%",
-            height: "30vh",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "end",
-            fontSize: "1.4rem",
-            textAlign: "center",
-          }}
-        >
+        <div className="text-danger app-loading-error">
           Something went wrong while loading Izanami.
           <br /> Please check browser / backend logs
         </div>
@@ -596,7 +572,7 @@ export function Layout() {
                 <NavLink className="navbar-brand w-100" to="/home">
                   <div className="d-flex flex-column justify-content-center align-items-center  w-100">
                     Izanami
-                    <span style={{ fontSize: "0.7rem" }}>{version}</span>
+                    <span className="navbar__version">{version}</span>
                   </div>
                 </NavLink>
                 <button
@@ -616,11 +592,10 @@ export function Layout() {
                 {(tenant || user?.admin || Object.keys(user?.rights.tenants || {}).length > 0) && (
                   <li className="me-2 d-flex align-items-center justify-content-end my-1">
                     <button
-                      className="btn btn-secondary"
+                      className="btn btn-secondary navbar__search"
                       id="btnSearch"
                       type="button"
                       onClick={() => setIsOpenModal(true)}
-                      style={{ opacity: "0.7" }}
                     >
                       <span className="fa fa-search"></span>
                       <span className="text-searchbutton d-none d-md-inline">
@@ -635,11 +610,10 @@ export function Layout() {
                 >
                   <i
                     id="lightMode"
-                    className={`${mode === Modes.light ? "fa fa-lightbulb" : "fa fa-moon"}`}
-                    style={{ color: "var(--color_level2)", cursor: "pointer" }}
+                    className={`${mode === Modes.light ? "fa fa-lightbulb" : "fa fa-moon"} navbar__theme`}
                   />
                 </li>
-                <li className="nav-item dropdown d-flex align-items-center userManagement me-2">
+                <li className="nav-item dropdown d-flex align-items-center user-management me-2">
                   <a
                     className="nav-link"
                     href="#"

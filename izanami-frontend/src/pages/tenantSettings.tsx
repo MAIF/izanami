@@ -214,7 +214,7 @@ export function TenantSettings(props: { tenant: string }) {
                   .then(() => setV1ImportDisplayed(false))
                   .catch((err) => {
                     askConfirmation(
-                      <span className="error-message">
+                      <span className="form-error-message">
                         An error occured :{" "}
                         {typeof err === "string" ? err : (err?.message ?? JSON.stringify(err))}
                       </span>,
@@ -328,11 +328,7 @@ function ImportError(props: { details?: ImportErrorDetails; message?: string }) 
       .map(([name, { failures }], index) => {
         return (
           <>
-            <div
-              className="fw-bold mb-1"
-              style={{ fontSize: "1.2rem", marginTop: "0.5rem" }}
-              key={index}
-            >
+            <div className="fw-bold mb-1 tenant-import__failure-heading" key={index}>
               {name} failures
             </div>
             {failures.map(({ row, error }, index) => {
@@ -413,7 +409,7 @@ function ImportForm(props: {
   return (
     <FormProvider {...methods}>
       <form
-        className="sub_container d-flex flex-column"
+        className="sub-container d-flex flex-column"
         onSubmit={handleSubmit((data) => submit(data))}
       >
         <h3 className="mt-3">Import data</h3>
@@ -456,7 +452,7 @@ function ImportForm(props: {
           />
         </label>
         {getValues("fineTuneFeatureConflict") && (
-          <div style={{ marginLeft: "2rem", marginRight: "2rem" }}>
+          <div className="tenant-import__conflicts">
             <FeatureConflictFormPart />
           </div>
         )}
@@ -470,26 +466,8 @@ function ImportForm(props: {
           />
           <ErrorDisplay error={errors?.file} />
         </label>
-        <div
-          className="mt-3 d-flex justify-content-end align-items-center align-self-end"
-          style={{
-            position: "sticky",
-            bottom: "0",
-            zIndex: "1",
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: "var(--bg-color_level2)",
-              width: "185px",
-              height: "55px",
-              position: "absolute",
-              top: "0",
-              right: "0",
-              zIndex: "-1",
-              borderRadius: "10px",
-            }}
-          ></div>
+        <div className="mt-3 d-flex justify-content-end align-items-center align-self-end tenant-transfer__actions">
+          <div className="tenant-transfer__actions-background"></div>
           <button type="button" className="btn btn-danger m-2" onClick={() => cancel()}>
             Cancel
           </button>
@@ -627,7 +605,7 @@ function TenantModification(props: { tenant: TenantType; onDone: () => void }) {
       }),
   });
   return (
-    <div className="sub_container">
+    <div className="sub-container">
       <Form
         schema={{
           name: {
@@ -722,10 +700,7 @@ function ExportForm(props: {
       <FormProvider {...methods}>
         <form
           onSubmit={handleSubmit((data) => submit(data))}
-          className="sub_container d-flex flex-column"
-          style={{
-            paddingLeft: "12px",
-          }}
+          className="sub-container d-flex flex-column tenant-transfer__form"
         >
           <h3 className="mt-3">Export data</h3>
           <label className="mt-3">
@@ -766,7 +741,7 @@ function ExportForm(props: {
                 />
               </label>
             ) : projectQuery.isError ? (
-              <div className="error-message">Failed to fetch projects</div>
+              <div className="form-error-message">Failed to fetch projects</div>
             ) : (
               <Loader message="Loading projects" />
             ))}
@@ -808,7 +783,7 @@ function ExportForm(props: {
                 />
               </label>
             ) : keyQuery.isError ? (
-              <div className="error-message">Failed to fetch keys</div>
+              <div className="form-error-message">Failed to fetch keys</div>
             ) : (
               <Loader message="Loading keys" />
             ))}
@@ -850,7 +825,7 @@ function ExportForm(props: {
                 />
               </label>
             ) : webhookQuery.isError ? (
-              <div className="error-message">Failed to fetch webhookQuery</div>
+              <div className="form-error-message">Failed to fetch webhookQuery</div>
             ) : (
               <Loader message="Loading keys" />
             ))}
@@ -866,26 +841,8 @@ function ExportForm(props: {
             </Tooltip>
             <input type="checkbox" className="izanami-checkbox" {...register("userRights")} />
           </label>
-          <div
-            className="d-flex justify-content-end align-items-center align-self-end"
-            style={{
-              position: "sticky",
-              bottom: "0",
-              zIndex: "1",
-            }}
-          >
-            <div
-              style={{
-                backgroundColor: "var(--bg-color_level2)",
-                width: "185px",
-                height: "55px",
-                position: "absolute",
-                top: "0",
-                right: "0",
-                zIndex: "-1",
-                borderRadius: "10px",
-              }}
-            ></div>
+          <div className="d-flex justify-content-end align-items-center align-self-end tenant-transfer__actions">
+            <div className="tenant-transfer__actions-background"></div>
             <button type="button" className="btn btn-danger m-2" onClick={() => cancel()}>
               Cancel
             </button>
@@ -943,7 +900,7 @@ function IzanamiV1ImportForm(props: {
       <FormProvider {...methods}>
         <form
           onSubmit={handleSubmit((data) => submit(data))}
-          className="d-flex flex-column flex-shrink-1 fieldset-form"
+          className="d-flex flex-column flex-shrink-1 form-fieldset"
         >
           <fieldset>
             <legend>General</legend>
@@ -1124,26 +1081,8 @@ function IzanamiV1ImportForm(props: {
               <input className="form-control" type="file" {...register("scriptFiles")} />
             </label>
           </fieldset>
-          <div
-            className="d-flex justify-content-end align-items-center"
-            style={{
-              position: "sticky",
-              bottom: "0",
-              zIndex: "1",
-            }}
-          >
-            <div
-              style={{
-                backgroundColor: "var(--bg-color_level2)",
-                width: "185px",
-                height: "55px",
-                position: "absolute",
-                top: "0",
-                right: "0",
-                zIndex: "-1",
-                borderRadius: "10px",
-              }}
-            ></div>
+          <div className="d-flex justify-content-end align-items-center tenant-transfer__actions">
+            <div className="tenant-transfer__actions-background"></div>
             <button type="button" className="btn btn-danger m-2" onClick={() => cancel()}>
               Cancel
             </button>
@@ -1182,14 +1121,7 @@ export function FeatureConflictFormPart() {
             { name: "tags" },
           ] as const
         ).map(({ name }) => (
-          <div
-            style={{
-              width: "30%",
-              minWidth: "300px",
-              margin: "0.5rem 1rem",
-            }}
-            key={name}
-          >
+          <div className="tenant-import__conflict" key={name}>
             <ConflictStrategySelect name={name} />
           </div>
         ))}
@@ -1207,7 +1139,7 @@ export function ConflictStrategySelect({
 }) {
   const { control } = useFormContext();
   return (
-    <label style={{ width: "100%" }}>
+    <label className="w-100">
       {String(name).charAt(0).toUpperCase() + String(name).slice(1)}
       {tooltip && <Tooltip id={`${name}-conflict-selection`}>{tooltip}</Tooltip>}
       <Controller

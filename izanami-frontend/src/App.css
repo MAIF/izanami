@@ -1,10 +1,166 @@
-.col.sortable {
+.col.table__column--sortable {
   cursor: pointer;
 }
 
-.table-filter {
+.table__filter {
   max-width: 150px;
   width: 100%;
+}
+
+.feature-table__name {
+  word-break: break-all;
+}
+
+.feature-table__name-text {
+  text-overflow: ellipsis;
+}
+
+.feature-table__toggle {
+  cursor: pointer;
+}
+
+.context-label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.context-tree__actions {
+  padding: 2px 3px 0;
+}
+
+.context-tree__icon--inactive {
+  opacity: 0.5;
+}
+
+.string-icon {
+  margin-top: -3px;
+}
+
+.string-icon__path {
+  font-style: oblique;
+  font-weight: bold;
+  font-size: 5.64444px;
+  font-family: Helvetica;
+  stroke-width: 0.264583;
+}
+
+.result-type__number {
+  margin-top: -2px;
+}
+
+.result-type__boolean {
+  font-size: 14px;
+}
+
+.context-overloads {
+  margin-top: 10px;
+}
+
+.query-builder__import {
+  flex-basis: fit-content;
+}
+
+.query-builder__sidebar {
+  min-width: 300px;
+}
+
+.user-warning {
+  color: #d5443f;
+}
+
+.home__no-rights {
+  font-size: 21px;
+}
+
+.password-reset__success {
+  font-size: 4rem;
+}
+
+.loader__icon {
+  font-size: 30px;
+}
+
+.audit-log__period-start {
+  margin-right: 24px;
+}
+
+.feature-pill {
+  color: var(--color-level-3);
+  margin-top: -0.5rem;
+  cursor: auto;
+}
+
+.feature-pill--button {
+  cursor: pointer;
+}
+
+.tooltip-badge {
+  color: var(--color-level-3);
+}
+
+.tenant-empty__action {
+  width: 215px;
+}
+
+.tenant-empty__action--create {
+  margin-bottom: 12px;
+}
+
+.project__create-heading {
+  margin-bottom: 0;
+  padding: 0.5rem 0.5rem 0.5rem 0;
+  display: inline-block;
+}
+
+.audit-log__heading {
+  font-size: 1.2rem;
+}
+
+.audit-log__change-arrow {
+  font-size: 60px;
+  margin: 0 48px;
+}
+
+.audit-log__conditions-heading {
+  margin-top: 8px;
+}
+
+.tenant-import__failure-heading {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.tenant-import__conflicts {
+  margin-left: 2rem;
+  margin-right: 2rem;
+}
+
+.tenant-import__conflict {
+  width: 30%;
+  min-width: 300px;
+  margin: 0.5rem 1rem;
+}
+
+.tenant-transfer__actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+.tenant-transfer__form {
+  padding-left: 12px;
+}
+
+.tenant-transfer__actions-background {
+  background-color: var(--bg-color_level2);
+  width: 185px;
+  height: 55px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  border-radius: 10px;
 }
 
 header {
@@ -38,11 +194,11 @@ header .nav-link {
   margin-bottom: 4px;
 }
 
-.error-message {
+.form-error-message {
   color: var(--color-red);
 }
 
-.fieldset-form fieldset {
+.form-fieldset fieldset {
   background-color: var(--bg-color_level2);
   color: var(--color_level2);
   border-radius: 10px;
@@ -50,18 +206,18 @@ header .nav-link {
   margin-bottom: 12px;
 }
 
-.fieldset-form fieldset:disabled {
+.form-fieldset fieldset:disabled {
   opacity: 0.5;
 }
 
-.item-block {
+.empty-state {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   margin-top: 10%;
 }
-.item-text {
+.empty-state__text {
   font-size: 21px;
   margin-bottom: 24px;
 }

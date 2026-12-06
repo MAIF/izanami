@@ -113,7 +113,7 @@ export function FeatureContexts(props: {
           )}
         </div>
         {creating && (
-          <div className="sub_container anim__rightToLeft">
+          <div className="sub-container animation-right-to-left">
             <h4>Create new context</h4>
             <Form
               schema={{
@@ -139,8 +139,8 @@ export function FeatureContexts(props: {
           </div>
         )}
         {contextQuery.data.length === 0 && !creating && (
-          <div className="item-block">
-            <div className="item-text">
+          <div className="empty-state">
+            <div className="empty-state__text">
               There is no {allowGlobalContextDelete ? "global" : ""} context
               {modificationRight ? "" : " you can see"} for this{" "}
               {allowGlobalContextDelete ? "tenant" : "project"}.
@@ -194,17 +194,12 @@ function Overloads({
   overloadRender: TOverloadRender;
 }) {
   const [overloadDisplayed, setOverloadDisplay] = useState(defaultOpen);
-  const icon = overloadDisplayed ? "bi-caret-down-fill anim__rotate" : "bi-caret-right-fill";
+  const icon = overloadDisplayed ? "bi-caret-down-fill animation-rotate" : "bi-caret-right-fill";
   const { hasUpdateDeleteRight } = React.useContext(LocalContext);
   const overloads = context.overloads;
 
   return (
-    <div
-      style={{
-        marginLeft: `${spacing}px`,
-        marginTop: `10px`,
-      }}
-    >
+    <div className="context-overloads" style={{ marginLeft: `${spacing}px` }}>
       <a
         href="#"
         onClick={(e) => {
@@ -267,7 +262,7 @@ function FeatureContextTree(props: {
                       form: (submit: any, cancel: any) => {
                         const { createSubContextCallback } = React.useContext(LocalContext);
                         return (
-                          <div className="sub_container anim__popUp mt-2">
+                          <div className="sub-container animation-pop-up mt-2">
                             <h4>Add subcontext</h4>
                             <Form
                               schema={{
@@ -292,7 +287,7 @@ function FeatureContextTree(props: {
                                   <div className="d-flex justify-content-end">
                                     <button
                                       type="button"
-                                      className="btn btn-danger-light m-2"
+                                      className="btn btn--danger-light m-2"
                                       onClick={() => cancel()}
                                     >
                                       Cancel
@@ -407,7 +402,7 @@ function FeatureContextTree(props: {
           <></>
         );
         return (
-          <span style={{ display: "flex", gap: "5px", alignItems: "center" }}>
+          <span className="context-label">
             {node.name}
             {node.payload.context.global && <GlobalContextIcon />}
             {protectedIcon}
@@ -500,7 +495,7 @@ function EditableTree<T>({
     () => defaultForm,
   );
 
-  const icon = isOpen ? "bi-caret-down anim__rotate" : "bi-caret-right";
+  const icon = isOpen ? "bi-caret-down animation-rotate" : "bi-caret-right";
   const isOpenable = Boolean(payloadRender || node?.children?.length > 0);
 
   return (
@@ -526,8 +521,7 @@ function EditableTree<T>({
             }}
           >
             <i
-              className={`bi ${icon}`}
-              style={isOpenable ? {} : { opacity: "0.5" }}
+              className={`bi ${icon} ${isOpenable ? "" : "context-tree__icon--inactive"}`}
               aria-hidden
             ></i>{" "}
             {labelRender ? labelRender(node) : name}
@@ -535,13 +529,7 @@ function EditableTree<T>({
           {node.options?.length > 0 && (
             <div className="dropdown d-inline-block">
               <button
-                style={{
-                  paddingBottom: "0px",
-                  paddingTop: "2px",
-                  paddingRight: "3px",
-                  paddingLeft: "3px",
-                }}
-                className="btn btn-secondary dropdown-toggle"
+                className="btn btn-secondary dropdown-toggle context-tree__actions"
                 type="button"
                 data-bs-toggle="dropdown"
                 aria-expanded="false"

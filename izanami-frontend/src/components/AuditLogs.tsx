@@ -240,7 +240,7 @@ export function AuditLog(props: AuditLogProps) {
         }}
       />
       {status === "error" ? (
-        <div className="error-message">Error while fetching logs</div>
+        <div className="form-error-message">Error while fetching logs</div>
       ) : status === "pending" ? (
         <div>Loading...</div>
       ) : (
@@ -265,7 +265,7 @@ export function AuditLog(props: AuditLogProps) {
               </div>
             )}
             {!data?.pages?.[page]?.events?.length ? (
-              <div className="d-flex justify-content-center fw-bold" style={{ fontSize: "1.2rem" }}>
+              <div className="d-flex justify-content-center fw-bold audit-log__heading">
                 No more data to display
               </div>
             ) : (
@@ -447,7 +447,7 @@ function PageSelector(props: {
   return (
     <div className="d-flex flex-column align-items-end">
       <span>
-        <span className="fw-bold log-result-count">{total} results</span>
+        <span className="fw-bold log-results-count">{total} results</span>
         <Tooltip id="result-explanation">
           Result count is computed once initially, therefore it can become incorrect if new events
           are emitted after that.
@@ -471,7 +471,7 @@ function PageSelector(props: {
             return (
               <li className="page-item" key={`page-${p}`}>
                 <a
-                  className="page-link log-page"
+                  className="page-link page-link--log"
                   href="#"
                   onClick={() => {
                     onChange(p - 1);
@@ -483,7 +483,7 @@ function PageSelector(props: {
             );
           })}
           <li className="page-item disabled">
-            <a className="page-link log-page current-page" href="#">
+            <a className="page-link page-link--log page-link--current" href="#">
               {page + 1}
             </a>
           </li>
@@ -491,7 +491,7 @@ function PageSelector(props: {
             return (
               <li className="page-item" key={`next-${p}`}>
                 <a
-                  className="page-link log-page"
+                  className="page-link page-link--log"
                   href="#"
                   onClick={() => {
                     onChange(p - 1);
@@ -621,11 +621,7 @@ function SearchCriterions(props: {
           </label>
           <div className="col-12 col-xl-6 mb-4">
             <div className="d-flex flex-row flex-wrap">
-              <label
-                style={{
-                  marginRight: "24px",
-                }}
-              >
+              <label className="audit-log__period-start">
                 <div>Period start</div>
                 <Controller
                   name="start"
@@ -714,7 +710,7 @@ function LogFeatureDetails(props: {
       <ProjectUpdatedLogFeatureDetails details={props.details} onClose={() => props.onClose()} />
     );
   } else {
-    return <div className="error-message">Unknown event type {type}</div>;
+    return <div className="form-error-message">Unknown event type {type}</div>;
   }
 }
 
@@ -727,8 +723,8 @@ function FeatureCreatedLogFeatureDetails(props: { details: FeatureCreated; onClo
         Display raw event
         <input
           type="checkbox"
-          className="izanami-checkbox"
-          style={{ marginTop: 0 }}
+          className="izanami-checkbox mt-0"
+
           onChange={(e) => setJson(e.target.checked)}
         />
       </label>
@@ -769,8 +765,8 @@ function FeatureUpdatedLogFeatureDetails(props: { details: FeatureUpdated; onClo
         Display JSON diff
         <input
           type="checkbox"
-          className="izanami-checkbox"
-          style={{ marginTop: 0 }}
+          className="izanami-checkbox mt-0"
+
           onChange={(e) => {
             setJson(e.target.checked);
           }}
@@ -800,8 +796,8 @@ function ProjectUpdatedLogFeatureDetails(props: { details: ProjectUpdated; onClo
         Display JSON event
         <input
           type="checkbox"
-          className="izanami-checkbox"
-          style={{ marginTop: 0 }}
+          className="izanami-checkbox mt-0"
+
           onChange={(e) => {
             setJson(e.target.checked);
           }}
@@ -825,10 +821,7 @@ function ProjectUpdatedLogFeatureDetails(props: { details: ProjectUpdated; onClo
             <h5>Before</h5>
             Name was {details.previous.name}
           </div>
-          <div
-            className="d-flex justify-content-center align-items-center"
-            style={{ fontSize: 60, margin: "0px 48px" }}
-          >
+          <div className="d-flex justify-content-center align-items-center audit-log__change-arrow">
             <i className="fa-solid fa-arrow-right"></i>
           </div>
           <div>
@@ -913,11 +906,11 @@ export function ConditionDiff(props: {
             {oldConditions.enabled ? <div className="fw-bold">Enabled</div> : <div>Disabled</div>}
             <>
               {oldConditions.resultType === "boolean" ? (
-                <div style={{ marginTop: "8px" }}>
+                <div className="audit-log__conditions-heading">
                   <h6>Activation conditions</h6>
                 </div>
               ) : (
-                <div style={{ marginTop: "8px" }}>
+                <div className="audit-log__conditions-heading">
                   <h6>Possible values</h6>
                 </div>
               )}
@@ -928,10 +921,7 @@ export function ConditionDiff(props: {
           <span className="fst-italic">No specific strategy</span>
         )}
       </div>
-      <div
-        className="d-flex justify-content-center align-items-center"
-        style={{ fontSize: 60, margin: "0px 48px" }}
-      >
+      <div className="d-flex justify-content-center align-items-center audit-log__change-arrow">
         <i className="fa-solid fa-arrow-right"></i>
       </div>
       <div>
@@ -943,11 +933,11 @@ export function ConditionDiff(props: {
               {newConditions.enabled ? <div className="fw-bold">Enabled</div> : <div>Disabled</div>}
               <>
                 {newConditions.resultType === "boolean" ? (
-                  <div style={{ marginTop: "8px" }}>
+                  <div className="audit-log__conditions-heading">
                     <h6>Activation conditions</h6>
                   </div>
                 ) : (
-                  <div style={{ marginTop: "8px" }}>
+                  <div className="audit-log__conditions-heading">
                     <h6>Possible values</h6>
                   </div>
                 )}

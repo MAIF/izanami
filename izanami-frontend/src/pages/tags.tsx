@@ -63,8 +63,8 @@ export function Tags(props: { tenant: string }) {
   if (tagsQuery.error)
     return (
       <>
-        <div className="item-block">
-          <div className="item-text">There was an error fetching data for Tags.</div>
+        <div className="empty-state">
+          <div className="empty-state__text">There was an error fetching data for Tags.</div>
         </div>
       </>
     );
@@ -84,7 +84,7 @@ export function Tags(props: { tenant: string }) {
           )}
         </div>
         {creating && (
-          <div className="sub_container anim__rightToLeft">
+          <div className="sub-container animation-right-to-left">
             <h4>Create new tag</h4>
             <Form
               schema={{
@@ -119,8 +119,8 @@ export function Tags(props: { tenant: string }) {
         )}
         {tagsQuery.data.length === 0
           ? !creating && (
-              <div className="item-block">
-                <div className="item-text">
+              <div className="empty-state">
+                <div className="empty-state__text">
                   There is no tag{hasTenantWriteRight ? "" : " you can see"} for this tenant.
                 </div>
                 {hasTenantWriteRight && (

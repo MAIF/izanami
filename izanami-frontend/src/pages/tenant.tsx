@@ -73,8 +73,8 @@ function ProjectList(props: { tenant: TenantType }) {
         )}
       </div>
       {noProjects && !creating && (
-        <div className="item-block">
-          <div className="item-text">
+        <div className="empty-state">
+          <div className="empty-state__text">
             This tenant does not have any project
             {hasTenantWriteRight ? " yet" : " you can see"}.
           </div>
@@ -82,21 +82,14 @@ function ProjectList(props: { tenant: TenantType }) {
             <>
               <button
                 type="button"
-                className="btn btn-primary btn-lg"
-                style={{
-                  marginBottom: "12px",
-                  width: "215px",
-                }}
+                className="btn btn-primary btn-lg tenant-empty__action tenant-empty__action--create"
                 onClick={() => setCreating(true)}
               >
                 Create new project
               </button>
               <button
                 type="button"
-                className="btn btn-secondary"
-                style={{
-                  width: "215px",
-                }}
+                className="btn btn-secondary tenant-empty__action"
                 onClick={() => navigate(`/tenants/${tenant.name}/settings`)}
               >
                 Import data
@@ -108,7 +101,7 @@ function ProjectList(props: { tenant: TenantType }) {
       <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3 nav mt-4">
         {creating && (
           <div className="col" key="new-project">
-            <div className="card shadow-sm anim__popUp">
+            <div className="card shadow-sm animation-pop-up">
               <div className="card-body">
                 <Form
                   schema={projectCreationSchema}
@@ -137,7 +130,7 @@ function ProjectCard(props: { project: TenantProjectType; tenantName: string }) 
   return (
     <div className="col" key={project.name}>
       <div className="card shadow-sm">
-        <div className="card-body position-relative card-project">
+        <div className="card-body position-relative card-body--project">
           <h2>
             <NavLink
               className={() => "card-title stretched-link"}

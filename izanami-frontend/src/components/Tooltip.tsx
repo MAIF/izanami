@@ -38,11 +38,8 @@ export function Tooltip(
   if (borderStyle) {
     return (
       <span
-        className={`top-10 align-self-start badge rounded-pill bg-primary-outline ${borderStyle}`}
+        className={`top-10 align-self-start badge rounded-pill badge--primary-outline tooltip-badge ${borderStyle}`}
         role="tooltip"
-        style={{
-          color: "var(--color-level-3)",
-        }}
       >
         {content}
       </span>

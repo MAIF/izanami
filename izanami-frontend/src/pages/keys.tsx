@@ -156,7 +156,7 @@ export default function Keys(props: { tenant: string }) {
         info.getValue() ? (
           <span className="activation-status">Enabled</span>
         ) : (
-          <span className="activation-status disabled-status">Disabled</span>
+          <span className="activation-status activation-status--disabled">Disabled</span>
         ),
       header: () => "Status",
       minSize: 150,
@@ -170,29 +170,9 @@ export default function Keys(props: { tenant: string }) {
       header: () => "Client ID",
       cell: (info: any) => {
         return (
-          <div
-            style={{
-              position: "relative",
-            }}
-          >
-            <div
-              style={{
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                maxWidth: "110px",
-              }}
-            >
-              {info.getValue()}
-            </div>
-            <div
-              style={{
-                position: "absolute",
-                right: 0,
-                top: "50%",
-                transform: "translateY(-50%)",
-              }}
-            >
+          <div className="key-cell">
+            <div className="key-cell__value key-cell__value--client-id">{info.getValue()}</div>
+            <div className="key-cell__copy">
               <CopyButton icon secondary value={info.getValue()} />
             </div>
           </div>
@@ -208,30 +188,11 @@ export default function Keys(props: { tenant: string }) {
       size: 15,
       cell: (info: any) => {
         return (
-          <div
-            className="copiable-cell"
-            style={{
-              position: "relative",
-            }}
-          >
-            <div
-              style={{
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                maxWidth: "75px",
-              }}
-            >
+          <div className="copiable-cell key-cell">
+            <div className="key-cell__value key-cell__value--secret">
               {info.row.original.clientSecret}
             </div>
-            <div
-              style={{
-                position: "absolute",
-                right: 0,
-                top: "50%",
-                transform: "translateY(-50%)",
-              }}
-            >
+            <div className="key-cell__copy">
               <CopyButton icon secondary value={info.row.original.clientSecret} />
             </div>
           </div>
@@ -267,7 +228,7 @@ export default function Keys(props: { tenant: string }) {
           return info.row.original.projects.map((p: string) => {
             return (
               <>
-                <ProjectLink key={p} tenant={tenant} project={p} className="table-link" />
+                <ProjectLink key={p} tenant={tenant} project={p} className="table__link" />
                 <br />
               </>
             );
@@ -282,14 +243,7 @@ export default function Keys(props: { tenant: string }) {
       size: 35,
       cell: (info: any) => {
         return (
-          <div
-            style={{
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              maxWidth: "150px",
-            }}
-          >
+          <div className="key-cell__value key-cell__value--description">
             {info.row.original.description}
           </div>
         );
@@ -315,7 +269,7 @@ export default function Keys(props: { tenant: string }) {
           )}
         </div>
         {creating && (
-          <div className="sub_container anim__rightToLeft">
+          <div className="sub-container animation-right-to-left">
             <h4>Create new key</h4>
             <Form
               schema={editionSchema(tenant)}
@@ -334,8 +288,8 @@ export default function Keys(props: { tenant: string }) {
         )}
         {keyQuery.data.length === 0 ? (
           !creating && (
-            <div className="item-block">
-              <div className="item-text">
+            <div className="empty-state">
+              <div className="empty-state__text">
                 There is no key{hasTenantWriteRight ? "" : " you can see"} for this tenant.
               </div>
               {hasTenantWriteRight && (

@@ -208,7 +208,7 @@ export function TokenForm(props: {
         <div className="d-flex justify-content-end">
           <button
             type="button"
-            className="btn btn-danger-light m-2"
+            className="btn btn--danger-light m-2"
             onClick={() => props.onCancel()}
           >
             Cancel
@@ -237,12 +237,7 @@ function TenantRightSelector(props: {
         {value.map(([tenant, rs], index) => {
           return (
             <div className="d-flex w-100" key={`right-${tenant}`}>
-              <div
-                className="flex-grow-1"
-                style={{
-                  marginRight: "12px",
-                }}
-              >
+              <div className="flex-grow-1 token-form__rights">
                 <UnitTenantRightSelector
                   key={`rights-${tenant}`}
                   options={tenantQuery.data
@@ -285,7 +280,7 @@ function TenantRightSelector(props: {
       </>
     );
   } else if (tenantQuery.error) {
-    return <div className="error-message">Failed to fetch tenants</div>;
+    return <div className="form-error-message">Failed to fetch tenants</div>;
   } else {
     return <Loader message="Loading tenants" />;
   }

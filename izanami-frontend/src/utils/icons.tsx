@@ -3,7 +3,7 @@ import * as React from "react";
 export function GlobalContextIcon(props: { className?: string }) {
   return (
     <svg
-      className={`icon_context ${props.className ? props.className : ""}`}
+      className={`icon-context ${props.className ? props.className : ""}`}
       height="16px"
       viewBox="0 0 512 512"
     >
@@ -14,7 +14,7 @@ export function GlobalContextIcon(props: { className?: string }) {
 
 export function StringIcon() {
   return (
-    <svg style={{ marginTop: "-3px" }} height="10px" viewBox="0 0 8.3977594 4.1816964">
+    <svg className="string-icon" height="10px" viewBox="0 0 8.3977594 4.1816964">
       <use xlinkHref="#string-icon"></use>
     </svg>
   );

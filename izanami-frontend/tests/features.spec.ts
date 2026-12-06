@@ -234,11 +234,16 @@ test.describe("Project screen should", () => {
 
     await expect(page.getByRole("row", { name: "myname" })).toBeVisible();
     await expect(page.getByRole("cell", { name: "Enabled" })).toHaveCount(0);
+    await expect(page.getByText("Disabled", { exact: true })).toHaveCSS("opacity", "0.5");
 
     await featureAction(page, "Edit");
     await page.getByLabel("Enabled").check();
     await page.getByRole("button", { name: "Save" }).click();
     await expect(page.getByRole("cell", { name: "Enabled" })).toBeVisible();
+    await expect(page.getByText("Enabled", { exact: true })).toHaveCSS(
+      "color",
+      "rgb(220, 95, 159)",
+    );
   });
 
   test("allow to update time conditions", async ({ page, tenantName }) => {

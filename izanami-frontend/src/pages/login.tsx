@@ -92,17 +92,9 @@ function LoginForm(props: { req?: string }) {
 
   return (
     <div className="d-flex flex-column justify-content-center align-items-center">
-      <img
-        src={Logo}
-        style={{
-          marginBottom: 48,
-          height: 300,
-        }}
-        role="presentation"
-      />
+      <img src={Logo} className="auth-logo" role="presentation" />
       <form
-        className="d-flex flex-column container-fluid"
-        style={{ maxWidth: "400px" }}
+        className="d-flex flex-column container-fluid login__form"
         onSubmit={(e) => {
           e.preventDefault();
           if (error) {
@@ -187,11 +179,7 @@ function LoginForm(props: { req?: string }) {
             <button value="Login" className="btn btn-primary">
               Login
             </button>
-            {error && (
-              <div className="error-message" style={{ width: "100%" }}>
-                {error}
-              </div>
-            )}
+            {error && <div className="form-error-message w-100">{error}</div>}
 
             {integrations?.oidc && (
               <>

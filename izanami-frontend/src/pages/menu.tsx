@@ -111,7 +111,7 @@ export function Menu(props: {
                         props?.location?.pathname || "",
                       )) &&
                       projects.length > 0 && (
-                        <div style={{ paddingLeft: "10px", paddingBottom: "10px" }}>
+                        <div className="sidebar__project-selector">
                           <Select
                             options={projects.map((t) => ({
                               value: t.name,
@@ -142,7 +142,7 @@ export function Menu(props: {
                   { path: "/tenants/:tenant/projects/:project/*" },
                   props?.location?.pathname || "",
                 ) ? (
-                  <ul className="nav flex-column" style={{ marginLeft: "36px" }}>
+                  <ul className="nav flex-column sidebar__project-menu">
                     <li
                       className={
                         matchPath(

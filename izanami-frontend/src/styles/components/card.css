@@ -1,5 +1,3 @@
-@use "../variables.module";
-
 .card {
   background-color: var(--bg-color_level2);
 }
@@ -10,11 +8,13 @@
 .card-body label {
   color: var(--color_level2);
 }
+
 .card-body a:hover {
-  color: variables.$primaryColor;
+  color: #dc5f9f;
 }
 
-@mixin icon-background {
+.card--tenant::before {
+  content: "\f0c2";
   font-family: FontAwesome;
   top: 0px;
   position: absolute;
@@ -23,12 +23,12 @@
   opacity: 0.1;
 }
 
-.card-tenant::before {
-  content: "\f0c2";
-  @include icon-background;
-}
-
-.card-project::before {
+.card-body--project::before {
   content: "\f1ad";
-  @include icon-background;
+  font-family: FontAwesome;
+  top: 0px;
+  position: absolute;
+  right: 10px;
+  font-size: 40px;
+  opacity: 0.1;
 }

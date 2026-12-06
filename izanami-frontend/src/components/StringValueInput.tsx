@@ -36,12 +36,10 @@ export function StringValueInput(props: {
           const preview = text.length > 80 ? `${text.slice(0, 80)}...` : text;
           return (
             <span className="d-block text-truncate" title={choice}>
-              {!labeled && (
-                <span style={{ opacity: 0.6, pointerEvents: "none" }}>{"<no label> "}</span>
-              )}
+              {!labeled && <span className="string-value__empty-label">{"<no label> "}</span>}
               {needsPreview && !labeled ? (
                 <>
-                  <span style={{ opacity: 0.6, pointerEvents: "none" }}>
+                  <span className="string-value__empty-label">
                     {allowedValues.findIndex((item) => item.value === choice) + 1}.{" "}
                   </span>
                   {preview}

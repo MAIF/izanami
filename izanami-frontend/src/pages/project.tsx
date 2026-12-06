@@ -75,18 +75,8 @@ export function Project({ project, tenant }: { project: string; tenant: string }
           </div>
         )}
         {creating && (
-          <div className="sub_container anim__rightToLeft">
-            <h4
-              style={{
-                marginBottom: "0px",
-                paddingBottom: ".5rem",
-                paddingTop: ".5rem",
-                paddingRight: ".5rem",
-                display: "inline-block",
-              }}
-            >
-              Create a new feature
-            </h4>
+          <div className="sub-container animation-right-to-left">
+            <h4 className="project__create-heading">Create a new feature</h4>
             <br />
             <FeatureForm
               submit={(feature) => {
@@ -104,16 +94,8 @@ export function Project({ project, tenant }: { project: string; tenant: string }
         )}
         {projectData.features.length === 0 ? (
           !creating && (
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                marginTop: "10%",
-              }}
-            >
-              <div className="item-text">There is no feature for this project.</div>
+            <div className="empty-state">
+              <div className="empty-state__text">There is no feature for this project.</div>
               <button
                 type="button"
                 className="btn btn-primary btn-lg"

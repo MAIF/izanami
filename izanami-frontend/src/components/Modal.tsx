@@ -11,6 +11,7 @@ export function Modal(props: {
   children: ReactElement | ReactElement[] | string;
   position?: "top" | "center";
   style?: React.CSSProperties;
+  bodyClassName?: string;
   isLoading: boolean;
 }) {
   const {
@@ -23,6 +24,7 @@ export function Modal(props: {
     confirmButtonText,
     position,
     style,
+    bodyClassName,
   } = props;
 
   React.useEffect(() => {
@@ -45,14 +47,14 @@ export function Modal(props: {
             <h5 className="modal-title">{title}</h5>
           </div>
         )}
-        <div className="modal-body" style={style}>
+        <div className={`modal-body ${bodyClassName ?? ""}`} style={style}>
           {children}
         </div>
 
         <div className="modal-footer">
           <button
             type="button"
-            className={`btn ${!closeButtonText && !onConfirm ? "btn-danger" : "btn-danger-light"}`}
+            className={`btn ${!closeButtonText && !onConfirm ? "btn-danger" : "btn--danger-light"}`}
             data-bs-dismiss="modal"
             onClick={() => onClose()}
           >
@@ -88,14 +90,10 @@ export function RawModal(props: {
     <>
       <div
         id="modal"
-        className="modal"
+        className="modal modal--overlay"
         tabIndex={-1}
         aria-hidden={visible ? "false" : "true"}
-        style={{
-          display: visible ? "block" : "none",
-          backgroundColor: "#0008",
-          width: "100%",
-        }}
+        style={{ display: visible ? "block" : "none" }}
       >
         <div
           className={`modal-dialog ${

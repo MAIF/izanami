@@ -8,7 +8,7 @@ const NumberTypeIcon = () => (
     viewBox="0 0 301.95 240.38"
     width="12"
     height="12"
-    style={{ marginTop: "-2px" }}
+    className="result-type__number"
   >
     <g id="Calque_2" data-name="Calque 2">
       <g id="Calque_1-2" data-name="Calque 1">
@@ -74,7 +74,7 @@ export const ResultTypeIcon = (props: {
   return (
     <div className="custom-badge" style={{ fill: color }} aria-hidden>
       {rs === "boolean" ? (
-        <i style={{ fontSize: "14px", color: color }} className="fa-solid fa-toggle-off"></i>
+        <i style={{ color: color }} className="fa-solid fa-toggle-off result-type__boolean"></i>
       ) : rs === "string" ? (
         <StringIcon />
       ) : rs === "number" ? (

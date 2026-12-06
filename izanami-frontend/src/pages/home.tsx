@@ -48,10 +48,10 @@ export function HomePage() {
         </div>
         <div className="container mt-4">
           {empty && (
-            <div className="item-block">
+            <div className="empty-state">
               {user?.admin ? (
                 <>
-                  <div className="item-text">Izanami doesn't have any tenant yet.</div>
+                  <div className="empty-state__text">Izanami doesn't have any tenant yet.</div>
                   <button
                     type="button"
                     className="btn btn-primary btn-lg"
@@ -61,14 +61,14 @@ export function HomePage() {
                   </button>
                 </>
               ) : (
-                <div style={{ fontSize: "21px" }}>You don't have rights on any tenant.</div>
+                <div className="home__no-rights">You don't have rights on any tenant.</div>
               )}
             </div>
           )}
           <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3 nav">
             {creating && (
               <div className="col" key="new-tenant">
-                <div className="card shadow-sm anim__popUp">
+                <div className="card shadow-sm animation-pop-up">
                   <div className="card-body">
                     <Form
                       schema={tenantCreationSchema}
@@ -86,7 +86,7 @@ export function HomePage() {
             )}
             {tenantQuery.data.map(({ name, description }) => (
               <div className="col" key={name}>
-                <div className="card shadow-sm card-tenant">
+                <div className="card shadow-sm card--tenant">
                   <div className="card-body position-relative">
                     <h2>
                       <NavLink

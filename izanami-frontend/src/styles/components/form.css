@@ -1,0 +1,204 @@
+.form-control[disabled],
+.form-control[readonly],
+fieldset[disabled] .form-control {
+  background: none;
+  border: 1px solid #6b6b6b;
+  color: #858585;
+}
+
+.form-control:focus {
+  color: #e6e6e6;
+  border-color: #dc5f9f;
+  box-shadow: none;
+}
+
+form.service-form {
+  align-content: center;
+  margin-left: 10px;
+  margin-right: -10px;
+}
+
+.form-addon {
+  margin-left: 23px;
+  width: 98%;
+}
+
+label {
+  color: var(--color_level1);
+}
+
+.sub-container label {
+  color: var(--color_level2);
+}
+
+.sub-container--lighter label {
+  color: var(--color_level3) !important;
+  border-color: var(--color_level2) !important;
+}
+
+.has-error .col-form-label {
+  color: var(--color-red);
+}
+
+.has-error .form-control {
+  border-color: var(--color-red);
+}
+
+input[readonly] {
+  color: #757575 !important;
+  cursor: default;
+}
+input[readonly]:focus-visible {
+  outline: none;
+}
+
+.dark-input .fas,
+.dark-input .far {
+  color: #e6e6e6;
+}
+.dark-input .input-group-prepend,
+.dark-input .input-group-text {
+  background-color: #494948;
+  box-shadow: inset 0px 1px 0 rgba(0, 0, 0, 0.075);
+}
+.dark-input .input-group-text {
+  border: none;
+}
+.dark-input input {
+  border-left: none !important;
+  box-shadow: inset 0px 1px 0 rgba(0, 0, 0, 0.075);
+}
+
+.feature-form__background {
+  background-color: #494948;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.feature-form__conditions {
+  margin-right: 32px;
+}
+
+.feature-form__legacy {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.feature-form__actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  width: 170px;
+  border-radius: 10px;
+  align-self: end;
+  background-color: var(--bg-color_level2);
+}
+
+form .form-error-message {
+  border: 1px solid var(--color-red);
+  color: var(--color_level2);
+  flex-grow: 0;
+  align-self: flex-start;
+  border-radius: 0.25rem;
+  padding: 5px 12px 4px 12px;
+  margin-top: 4px;
+}
+
+.form-check-input:checked {
+  background-color: #dc5f9f;
+}
+
+input.form-control[type="datetime-local"] {
+  width: initial;
+}
+
+.text-bg-success {
+  background-color: var(--color-primary) !important;
+}
+
+.text-bg-danger {
+  background-color: var(--color-red) !important;
+}
+
+.feature-test__column {
+  width: 45%;
+}
+
+.feature-test__separator {
+  width: 10%;
+}
+
+.feature-test__separator-line {
+  border-right: 2px solid var(--color_level2);
+  height: 100%;
+}
+
+.webhook-editor__event {
+  width: 49%;
+}
+
+.webhook-editor__template {
+  width: 50%;
+}
+
+.webhook-editor__result {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  margin-top: 8px;
+  flex-direction: column;
+}
+
+.form-error-message.webhook-editor__result {
+  margin-top: 8px;
+}
+
+.webhook-editor__test {
+  margin-right: 2%;
+  margin-left: 2%;
+}
+
+.form-loader {
+  display: flex;
+  width: 75px;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-loader__indicator {
+  width: 30px;
+  height: 30px;
+}
+
+.condition-summary {
+  padding-left: 8px;
+}
+
+.condition-input__hour-period {
+  margin-right: 24px;
+  margin-left: 10px;
+  border: none;
+}
+
+.settings__form {
+  max-width: 700px;
+}
+
+.token-form__rights {
+  margin-right: 12px;
+}
+
+.multi-select__label {
+  margin-left: 5px;
+}
+
+.webhook-editor__event-picker {
+  margin-bottom: 4px;
+}
+
+.string-value__empty-label {
+  opacity: 0.6;
+  pointer-events: none;
+}

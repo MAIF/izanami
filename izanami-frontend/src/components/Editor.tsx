@@ -19,19 +19,8 @@ export function WebhookTransformationEditor(props: {
   const [event, setEvent] = useState(events.get("FEATURE_UPDATED"));
   return (
     <>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-between",
-          width: "100%",
-        }}
-      >
-        <div
-          style={{
-            width: "49%",
-          }}
-        >
+      <div className="d-flex flex-row justify-content-between w-100">
+        <div className="webhook-editor__event">
           <EventPicker
             defaultEvent="FEATURE_UPDATED"
             onChange={(event) => {
@@ -40,11 +29,7 @@ export function WebhookTransformationEditor(props: {
             }}
           />
         </div>
-        <div
-          style={{
-            width: "50%",
-          }}
-        >
+        <div className="webhook-editor__template">
           <Editor
             errors={
               result && "error" in result
@@ -73,37 +58,16 @@ export function WebhookTransformationEditor(props: {
             />
           </>
         ) : result && "error" in result ? (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "stretch",
-              marginTop: "8px",
-              flexDirection: "column",
-            }}
-            className="error-message"
-          >
+          <div className="form-error-message webhook-editor__result">
             An error occured while applying handlebar template, see editor above for details
           </div>
         ) : (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "stretch",
-              marginTop: "8px",
-              flexDirection: "column",
-            }}
-          ></div>
+          <div className="webhook-editor__result"></div>
         )}
         <div className="d-flex flex-column mt-2">
           <button
             type="button"
-            className="btn btn-primary"
-            style={{
-              marginRight: "2%",
-              marginLeft: "2%",
-            }}
+            className="btn btn-primary webhook-editor__test"
             onClick={() => {
               testHandlebarTemplate(template, event)
                 .then((result) => {
@@ -336,7 +300,7 @@ function EventPicker(props: { defaultEvent: string; onChange: (v: string) => voi
           <br /> it works as expected on various events.
         </Tooltip>
       </label>
-      <div style={{ marginBottom: "4px" }}>
+      <div className="webhook-editor__event-picker">
         <Select
           defaultValue={defaultEvent ? { label: defaultEvent, value: defaultEvent } : null}
           options={[...events.keys()].map((key) => ({

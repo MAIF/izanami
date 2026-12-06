@@ -326,6 +326,11 @@ test.describe("non protected overload update", async () => {
       - textbox "Type feature name below to confirm."
       `);
 
+    await expect(
+      page.locator("#modal label").filter({
+        has: page.getByRole("textbox", { name: "Type feature name below to" }),
+      }),
+    ).toHaveCSS("font-size", "16px");
     await page.getByRole("textbox", { name: "Type feature name below to" }).click();
     await page.getByRole("textbox", { name: "Type feature name below to" }).fill("f1");
     await page.getByRole("button", { name: "Confirm" }).click();

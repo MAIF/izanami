@@ -148,7 +148,7 @@ function RightLevelModification(props: {
   const { level, cancel, submit, title } = props;
   const [newLevel, setNewLevel] = React.useState(level);
   return (
-    <div className="sub_container">
+    <div className="sub-container">
       <h3>{title}</h3>
       <Select
         menuPlacement="top"

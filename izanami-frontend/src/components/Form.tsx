@@ -93,22 +93,15 @@ export function Form<T extends TBaseObject>(props: FormProps<T>) {
             {props.onClose && (
               <button
                 type="button"
-                className="btn btn-danger-light m-2"
+                className="btn btn--danger-light m-2"
                 onClick={() => props?.onClose?.()}
               >
                 Cancel
               </button>
             )}
             {loading ? (
-              <div
-                style={{
-                  display: "flex",
-                  width: "75px",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <div style={{ width: "30px", height: "30px" }}>
+              <div className="form-loader">
+                <div className="form-loader__indicator">
                   <Loader />
                 </div>
               </div>

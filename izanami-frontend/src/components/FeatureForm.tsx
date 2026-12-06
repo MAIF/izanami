@@ -209,7 +209,7 @@ export function ErrorDisplay(props: ErrorDisplayProps) {
       return <></>;
     } else {
       return (
-        <div className="error-message">
+        <div className="form-error-message">
           <i className="fa-solid fa-circle-exclamation" aria-hidden />
           &nbsp;
           {props.error.message || "Incorrect value"}
@@ -221,7 +221,7 @@ export function ErrorDisplay(props: ErrorDisplayProps) {
       return <></>;
     } else {
       return (
-        <div className="error-message">
+        <div className="form-error-message">
           <i className="fa-solid fa-circle-exclamation" aria-hidden />
           &nbsp;
           <ErrorMessage errors={props.errors} name={props.name} />
@@ -285,8 +285,7 @@ function LegacyFeatureForm(props: {
               }
               props.submit(data);
             })}
-            className="d-flex flex-column col-8 flex-shrink-1"
-            style={{ marginRight: "32px" }}
+            className="d-flex flex-column col-8 flex-shrink-1 feature-form__conditions"
           >
             <label>
               ID*
@@ -718,19 +717,11 @@ export function FeatureForm(props: {
             </Tooltip>
           </label>
         ) : !defaultValue ? (
-          <label
-            style={{
-              display: "flex",
-              alignItems: "center",
-              marginTop: "10px",
-              marginBottom: "10px",
-            }}
-          >
+          <label className="feature-form__legacy">
             Create legacy feature&nbsp;
             <input
               type="checkbox"
-              className="izanami-checkbox"
-              style={{ display: "inline-flex", marginTop: 0 }}
+              className="izanami-checkbox d-inline-flex mt-0"
               checked={legacy}
               onChange={(e) => {
                 setLegacy(e.target.checked);
@@ -1002,8 +993,7 @@ export function V2FeatureForm(props: {
               }
               submit(data);
             })}
-            className="d-flex flex-column col-8 flex-shrink-1"
-            style={{ marginRight: "32px" }}
+            className="d-flex flex-column col-8 flex-shrink-1 feature-form__conditions"
           >
             <label>
               Name*
@@ -1120,7 +1110,7 @@ export function V2FeatureForm(props: {
                   )}
                 />
                 {predefinedValuesMutation.isError && (
-                  <p className="error-message" role="alert">
+                  <p className="form-error-message" role="alert">
                     Failed to load existing values. Select predefined values again to retry.
                   </p>
                 )}
@@ -1362,19 +1352,8 @@ export function V2FeatureForm(props: {
             )}
             {type === "Existing WASM script" && <ExistingScript />}
             {type === "New WASM script" && <WasmInput />}
-            <div
-              className="d-flex justify-content-end"
-              style={{
-                position: "sticky",
-                bottom: "0px",
-                zIndex: "1",
-                width: "170px",
-                borderRadius: "10px",
-                alignSelf: "end",
-                backgroundColor: "var(--bg-color_level2)",
-              }}
-            >
-              <button type="button" className="btn btn-danger-light m-2" onClick={() => cancel()}>
+            <div className="d-flex justify-content-end feature-form__actions">
+              <button type="button" className="btn btn--danger-light m-2" onClick={() => cancel()}>
                 Cancel
               </button>
               <button className="btn btn-primary m-2" disabled={predefinedValuesMutation.isPending}>
@@ -1517,7 +1496,7 @@ function FeatureTestForm(props: { feature: TCompleteFeature; cancel?: () => any 
       </label>
       <div className="d-flex justify-content-end  mt-3">
         {props.cancel && (
-          <button type="button" className="btn btn-danger-light" onClick={() => props.cancel?.()}>
+          <button type="button" className="btn btn--danger-light" onClick={() => props.cancel?.()}>
             Cancel
           </button>
         )}
@@ -1549,7 +1528,7 @@ function CustomTestForm() {
   const { getValues } = useFormContext<TCompleteFeature>();
   useWatch();
   return (
-    <div className="sub_container sub_container-bglighter ">
+    <div className="sub-container sub-container--lighter ">
       <h5>Test it</h5>
       <FeatureTestForm feature={getValues()} />
     </div>

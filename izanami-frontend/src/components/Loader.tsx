@@ -4,13 +4,9 @@ export function Loader(props: { message?: string }) {
   return (
     <>
       <div className="d-flex justify-content-center">
-        <i className="fas fa-cog fa-spin" style={{ fontSize: "30px" }} />
+        <i className="fas fa-cog fa-spin loader__icon" />
       </div>
-      {props.message && (
-        <h5 style={{ textAlign: "center" }} className="mt-3">
-          {props.message}
-        </h5>
-      )}
+      {props.message && <h5 className="mt-3 text-center">{props.message}</h5>}
     </>
   );
 }

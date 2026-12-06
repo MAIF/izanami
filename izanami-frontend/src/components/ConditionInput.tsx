@@ -49,7 +49,7 @@ export function ConditionsInput(props: {
           Object.entries(condition).filter(([, value]) => value !== "").length === 0;
 
         return (
-          <div className="accordion accordion-dark" id={`${id}-accordion`} key={id}>
+          <div className="accordion accordion--dark" id={`${id}-accordion`} key={id}>
             <div className="accordion-item mt-3">
               <h3 className="accordion-header">
                 <button
@@ -159,12 +159,7 @@ function ConditionSummary(props: { condition: TClassicalCondition }) {
   const { period, rule } = props.condition;
 
   return (
-    <div
-      className="d-flex flex-column border-start border-2"
-      style={{
-        paddingLeft: "8px",
-      }}
-    >
+    <div className="d-flex flex-column border-start border-2 condition-summary">
       {period && <PeriodDetails period={period as any} />}
       {rule && <Rule rule={rule} />}
     </div>
@@ -210,7 +205,7 @@ function ConditionInput(props: {
 
   return (
     <>
-      <fieldset style={{ border: "none" }}>
+      <fieldset className="border-0">
         {resultType !== "boolean" && (
           <>
             <legend>
@@ -303,7 +298,7 @@ function ConditionInput(props: {
         </div>
         {specificPeriods && <Period index={index} />}
       </fieldset>
-      <fieldset style={{ border: "none" }} className="mt-3">
+      <fieldset className="mt-3 border-0">
         <legend>
           <h5>User rule</h5>
         </legend>
@@ -568,12 +563,9 @@ function HourRanges(props: { index: number }) {
           Add
         </button>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", flexWrap: "wrap" }}>
+      <div className="d-flex flex-column flex-wrap">
         {fields.map((hourRange, index) => (
-          <fieldset
-            key={`period-${index}`}
-            style={{ marginRight: "24px", marginLeft: "10px", border: "none" }}
-          >
+          <fieldset key={`period-${index}`} className="condition-input__hour-period">
             <div className="d-flex align-items-center">
               <label className="me-2" htmlFor={`date-range-start-${index}`}>
                 From

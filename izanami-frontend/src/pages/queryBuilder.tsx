@@ -105,8 +105,7 @@ export function QueryBuilder() {
         <div className="container">
           <div className="row mt-4">
             <button
-              className="ms-2 my-3 d-flex btn btn-secondary btn-sm"
-              style={{ flexBasis: "fit-content" }}
+              className="ms-2 my-3 d-flex btn btn-secondary btn-sm query-builder__import"
               onClick={handleToggleImport}
             >
               Import existing URL
@@ -163,7 +162,7 @@ export function QueryBuilder() {
                   </div>
                 </div>
                 {parseError && (
-                  <div id="url" className="error-message">
+                  <div id="url" className="form-error-message">
                     {parseError}
                   </div>
                 )}
@@ -325,7 +324,7 @@ export function QueryBuilder() {
           </div>
 
           <div className="row justify-content-center mt-4">
-            <div className="col-2 sub_container-bglighter" style={{ minWidth: "300px" }}>
+            <div className="col-2 sub-container--lighter query-builder__sidebar">
               <div className="row justify-content-center">
                 <div className="p-4">
                   <div className="row mb-4">
@@ -389,7 +388,7 @@ export function QueryBuilder() {
                   <input
                     checked={jsonDisplay}
                     type="checkbox"
-                    className="izanami-checkbox izanami-checkbox-inline"
+                    className="izanami-checkbox izanami-checkbox--inline"
                     onChange={(e) => setJsonDisplay(e.target.checked)}
                   />{" "}
                   Display json
@@ -442,7 +441,7 @@ export function QueryBuilder() {
                           return info.getValue() ? (
                             <span className="activation-status">{"" + info.getValue()}</span>
                           ) : (
-                            <span className="activation-status disabled-status">
+                            <span className="activation-status activation-status--disabled">
                               {"" + info.getValue()}
                             </span>
                           );

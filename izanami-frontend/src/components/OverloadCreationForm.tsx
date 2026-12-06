@@ -90,7 +90,7 @@ export function OverloadCreationForm(props: {
               resultType: featureResultType,
             } as TContextOverload);
           })}
-          className="d-flex flex-column anim__rightToLeft p-3 sub_container"
+          className="d-flex flex-column animation-right-to-left p-3 sub-container"
         >
           <label>
             Name
@@ -120,7 +120,7 @@ export function OverloadCreationForm(props: {
                 />
               )}
             />
-            {errors.name && <p className="error-message">name is required</p>}
+            {errors.name && <p className="form-error-message">name is required</p>}
           </label>
           <label className="mt-3">
             Enabled

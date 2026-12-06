@@ -34,7 +34,7 @@ export function WasmInput() {
       </label>
       <ErrorDisplay error={(errors?.wasmConfig as any)?.name} />
       <KindOptions />
-      <fieldset className="sub_container mt-2">
+      <fieldset className="sub-container mt-2">
         <legend>WASM script parameters</legend>
         <div className="row">
           <label className="col-7">
@@ -87,7 +87,7 @@ function KindOptions() {
   switch (getValues("wasmConfig.source.kind")) {
     case "Wasmo":
       if (query.error) {
-        opts = <div className="error-message">Failed to load wasm scripts</div>;
+        opts = <div className="form-error-message">Failed to load wasm scripts</div>;
       } else if (query.data) {
         opts = (
           <>
@@ -391,7 +391,7 @@ export function ExistingScript() {
   });
 
   if (query.error) {
-    return <div className="error-message">Failed to fetch local scripts</div>;
+    return <div className="form-error-message">Failed to fetch local scripts</div>;
   } else if (query.data) {
     return (
       <>

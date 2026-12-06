@@ -152,26 +152,18 @@ export function MultiFeatureOverloadUpdateConfirmationModal({
               ) : (
                 "in them."
               )}
-              <label
-                style={{
-                  marginTop: "1rem",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
+              <label className="mt-3 d-flex align-items-center justify-content-center">
                 <input
-                  style={{ marginTop: 0 }}
                   type="checkbox"
                   checked={strategyPreservation}
-                  className="izanami-checkbox"
+                  className="izanami-checkbox mt-0"
                   onChange={(e) => {
                     setError(undefined);
                     setStrategyPreservation(e.target.checked);
                   }}
                 ></input>
                 &nbsp;
-                <span style={{ fontSize: "16px" }}>
+                <span className="overload-confirmation__text">
                   Duplicate old strategy for these contexts
                   <Tooltip id="strategy-preservation-tooltip">
                     If you choose to duplicate old stragegy in impacted contexts, Izanami will copy
@@ -183,24 +175,9 @@ export function MultiFeatureOverloadUpdateConfirmationModal({
                 </span>
               </label>
               {!strategyPreservation && (
-                <div
-                  style={{
-                    marginTop: "1rem",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexDirection: "column",
-                    fontSize: "16px",
-                    fontWeight: "bold",
-                  }}
-                >
-                  <label
-                    style={{
-                      fontSize: "16px",
-                      maxWidth: "400px",
-                    }}
-                  >
-                    <span style={{ alignSelf: "flex-start" }}>
+                <div className="mt-3 d-flex align-items-center justify-content-center flex-column fw-bold overload-confirmation__text">
+                  <label className="overload-confirmation__label">
+                    <span className="align-self-start">
                       Type {singleFeature ? "feature name" : "one of the feature names"} below to
                       confirm.
                     </span>
@@ -212,7 +189,7 @@ export function MultiFeatureOverloadUpdateConfirmationModal({
                         setConfirmationText(e?.target?.value);
                       }}
                     />
-                    {error && <div className="error-message">{error}</div>}
+                    {error && <div className="form-error-message">{error}</div>}
                   </label>
                 </div>
               )}
@@ -252,7 +229,7 @@ export function MultiFeatureOverloadUpdateConfirmationModal({
         <div className="modal-footer">
           <button
             type="button"
-            className="btn btn-danger-light"
+            className="btn btn--danger-light"
             data-bs-dismiss="modal"
             onClick={() => onCancel()}
           >

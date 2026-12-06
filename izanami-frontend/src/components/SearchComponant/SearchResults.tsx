@@ -69,12 +69,12 @@ export function SearchResults({
   if (resultStatus.state === "INITIAL" && filteredHistory.length > 0) {
     return (
       <div className="search-container">
-        <div className="search-result">
+        <div className="search-results-result">
           <>
             <div className="d-flex justify-content-between align-items-center">
               <span>Previous searches</span>
               <button
-                className="clear-history-search-btn"
+                className="search-history-clear-button"
                 onClick={() => {
                   setSearchHistory([]);
                   delete allHistory[username];
@@ -85,10 +85,10 @@ export function SearchResults({
               </button>
             </div>
 
-            <ul className="search-ul nav flex-column">
+            <ul className="search-results nav flex-column">
               {filteredHistory.map((term, index) => (
                 <>
-                  <li className="search-ul-item" key={index}>
+                  <li className="search-results__item" key={index}>
                     <button
                       type="button"
                       id={`clear-history-item-${index}`}
@@ -102,7 +102,7 @@ export function SearchResults({
                         });
                       }}
                       aria-label="Clear search"
-                      className="clear-history-item-btn"
+                      className="search-history-clear-item-button"
                     >
                       <i className="fa-regular fa-circle-xmark" />
                     </button>
@@ -112,12 +112,7 @@ export function SearchResults({
                         handleItemClick(term);
                       }}
                     >
-                      <ul
-                        className="breadcrumb"
-                        style={{
-                          marginBottom: "0rem",
-                        }}
-                      >
+                      <ul className="breadcrumb mb-0">
                         {modalStatus.all &&
                           term.path.map((pathElement, pathIndex) => (
                             <li className="breadcrumb-item" key={`${term.name}-${pathIndex}`}>
@@ -144,7 +139,7 @@ export function SearchResults({
   if (resultStatus.state === "ERROR") {
     return (
       <div className="search-container">
-        <div className="search-result">
+        <div className="search-results-result">
           <div>{resultStatus.error}</div>
         </div>
       </div>
@@ -154,7 +149,7 @@ export function SearchResults({
   if (resultStatus.state === "PENDING") {
     return (
       <div className="search-container">
-        <div className="search-result">
+        <div className="search-results-result">
           <div>Searching...</div>
         </div>
       </div>
@@ -164,24 +159,19 @@ export function SearchResults({
   if (resultStatus.state === "SUCCESS" && groupedItems?.size > 0) {
     return (
       <div className="search-container">
-        <div className="search-result">
-          <ul className="search-ul nav flex-column">
+        <div className="search-results-result">
+          <ul className="search-results nav flex-column">
             {[...groupedItems.keys()].map((originTable, originTableIndex) => (
-              <li className="search-ul-item" key={originTable}>
+              <li className="search-results__item" key={originTable}>
                 <span>{typeDisplayInformation.get(originTable)?.displayName ?? ""}</span>
                 {groupedItems.get(originTable)?.map((item, index) => (
                   <ol
-                    className="search-ul nav flex-column"
+                    className="search-results nav flex-column"
                     key={`${item.name}-${originTableIndex}-${index}`}
                   >
-                    <li className="search-ul-item">
+                    <li className="search-results__item">
                       <Link to={getLinkPath(item) || "#"} onClick={() => handleItemClick(item)}>
-                        <ul
-                          className="breadcrumb"
-                          style={{
-                            marginBottom: "0rem",
-                          }}
-                        >
+                        <ul className="breadcrumb mb-0">
                           {item.path.map((pathElement, pathIndex) => (
                             <li className="breadcrumb-item" key={`${item.name}-${pathIndex}`}>
                               {typeDisplayInformation.get(pathElement.type)?.icon() ?? ""}
@@ -207,8 +197,8 @@ export function SearchResults({
 
   return (
     <div className="search-container">
-      <div className="search-result">
-        <div className="search-result">No results found</div>
+      <div className="search-results-result">
+        <div className="search-results-result">No results found</div>
       </div>
     </div>
   );

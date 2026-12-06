@@ -1,4 +1,4 @@
-/*.anim__popUp {
+/*.animation-pop-up {
   animation: popUp 0.25s;
 }
 
@@ -12,7 +12,7 @@
   }
 }
 
-.anim__upToBottom {
+.animation-up-to-bottom {
   animation: upToBottom 0.25s;
 }
 
@@ -26,7 +26,7 @@
   }
 }
 
-.anim__rightToLeft {
+.animation-right-to-left {
   animation: rightToLeft 0.5s;
 }
 
@@ -54,8 +54,8 @@
   }
 }
 
-.anim__rotate.bi-caret-down::before,
-.anim__rotate.bi-caret-down-fill::before {
+.animation-rotate.bi-caret-down::before,
+.animation-rotate.bi-caret-down-fill::before {
   animation: rotate 0.25s;
 }
 
@@ -69,12 +69,12 @@
   }
 }
 
-.anim__bg {
+.animation-bg {
   //   animation: bg 0.25s;
   color: var(--color-red);
 }
 
-.anim__highlighter {
+.animation-highlighter {
   animation-name: highlighter;
   animation-duration: 1s;
   animation-fill-mode: forwards;

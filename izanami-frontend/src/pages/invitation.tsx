@@ -23,13 +23,7 @@ export function Invitation(props: { token: string }) {
         <div className="row">
           <div className="col-4 offset-4 d-flex align-items-center flex-column">
             {" "}
-            <img
-              src={Logo}
-              className="img-fluid"
-              style={{
-                width: 200,
-              }}
-            />
+            <img src={Logo} className="img-fluid invitation__logo" />
             <h1 className="mt-5">Create your account</h1>
             <Form
               schema={{

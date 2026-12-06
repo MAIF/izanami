@@ -1,0 +1,26 @@
+.dropdown-menu {
+  background-color: var(--bg-color_level25);
+}
+.dropdown-menu > li > a:focus,
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > div:focus,
+.dropdown-menu > li > div:hover,
+.dropdown-menu > li > a.active {
+  background-color: var(--bg-color_level2);
+}
+.dropdown-menu > li > a,
+.dropdown-menu > li > div {
+  color: var(--color_level3) !important;
+}
+
+.dropdown-menu-right {
+  right: 0;
+  left: auto !important;
+}
+.dropdown-menu-right i {
+  min-width: 16px;
+}
+
+.dropdown-item {
+  transition-duration: 1s;
+}

@@ -2,12 +2,7 @@ import toast from "react-hot-toast";
 
 export function successToast(message: string, id?: string) {
   toast(
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-      }}
-    >
+    <div className="d-flex align-items-center">
       {message}
       <button onClick={() => toast.dismiss(id ?? message)} className="btn btn-sm ms-3 me-0">
         X
@@ -23,12 +18,7 @@ export function successToast(message: string, id?: string) {
 
 export function errorToast(message: string, id?: string) {
   toast.error(
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-      }}
-    >
+    <div className="d-flex align-items-center">
       {message}
       <button onClick={() => toast.dismiss(id ?? message)} className="btn btn-sm ms-3 me-0">
         X

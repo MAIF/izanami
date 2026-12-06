@@ -1,8 +1,5 @@
-@use "../variables.module";
-
 .modal {
   --bs-modal-color: var(--color_level1);
-
   position: fixed;
   top: 0;
   right: 0;
@@ -13,12 +10,11 @@
   width: 50%;
 }
 
-@media screen and (max-width: variables.$screen-sm) {
+@media screen and (max-width: 767px) {
   .modal {
     width: auto;
   }
 }
-
 .modal-dialog {
   width: 80%;
   margin: 30px auto;
@@ -35,7 +31,7 @@
 
 .modal-header {
   padding: 15px;
-  border-bottom: 1px solid variables.$primaryColor;
+  border-bottom: 1px solid #dc5f9f;
   font-size: 18px;
 }
 
@@ -43,18 +39,35 @@
   position: relative;
   padding: 15px;
   font-size: 16px;
-
-  label {
-    font-size: 14px;
-  }
-
-  strong {
-    color: var(--color-blue);
-  }
+}
+.modal-body label {
+  font-size: 14px;
+}
+.modal-body strong {
+  color: var(--color-blue);
 }
 
 .modal-footer {
   padding: 15px;
   text-align: right;
-  border-top: 1px solid variables.$primaryColor;
+  border-top: 1px solid #dc5f9f;
+}
+
+.overload-confirmation__text {
+  font-size: 16px;
+}
+
+.modal-body .overload-confirmation__label {
+  font-size: 16px;
+  max-width: 400px;
+}
+
+.modal.modal--overlay {
+  background-color: #0008;
+  width: 100%;
+}
+
+.settings__statistics {
+  max-height: 50vh;
+  overflow-y: auto;
 }

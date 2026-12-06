@@ -1,0 +1,19 @@
+.pagination .page-item .page-link {
+  background-color: var(--bg-color_level25) !important;
+  border: none;
+  color: var(--color_level3);
+  box-shadow: none !important;
+}
+.pagination .page-item .page-link:hover {
+  color: var(--color-primary);
+}
+.pagination .page-item .page-link.page-link--log {
+  color: var(--color_level3) !important;
+}
+.pagination .page-item .page-link.page-link--log.page-link--current {
+  color: var(--color-primary) !important;
+  font-weight: bold;
+}
+.pagination .page-item.disabled .page-link {
+  color: var(--color_level1);
+}

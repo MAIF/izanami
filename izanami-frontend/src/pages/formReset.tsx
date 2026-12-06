@@ -41,7 +41,7 @@ export function FormReset(props: { token: string }) {
   return done ? (
     <>
       <div>
-        <i className="bi bi-check-circle" aria-hidden style={{ fontSize: "4rem" }}></i>
+        <i className="bi bi-check-circle password-reset__success" aria-hidden></i>
       </div>
       <div>Password has been successfully updated</div>
       <NavLink className={() => "align-self-end"} to={"/login"}>

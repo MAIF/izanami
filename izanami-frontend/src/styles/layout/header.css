@@ -1,0 +1,106 @@
+.navbar {
+  background-color: var(--bg-color_level2) !important;
+}
+
+.navbar__version {
+  font-size: 0.7rem;
+}
+
+.navbar__search {
+  opacity: 0.7;
+}
+
+.navbar__theme {
+  color: var(--color_level2);
+  cursor: pointer;
+}
+.navbar .navbar-nav > li > a,
+.navbar .navbar-nav > li .nav-link.show {
+  color: var(--color_level2);
+}
+.navbar .navbar-nav > li .dropdown-menu {
+  position: absolute;
+}
+.navbar .navbar-nav > li .dropdown-menu li:hover,
+.navbar .navbar-nav > li .dropdown-menu li:focus {
+  background-color: var(--bg-color_level3);
+}
+.navbar .navbar-nav > li .dropdown-menu a:hover,
+.navbar .navbar-nav > li .dropdown-menu a:focus {
+  text-decoration: none;
+}
+.navbar .navbar-nav > .active > a,
+.navbar .navbar-nav > .open > a,
+.navbar .navbar-nav > .open > a:focus,
+.navbar .navbar-nav > .open > a:hover {
+  background-color: #373735;
+  background-image: none;
+  color: #dc5f9f;
+}
+.navbar .navbar-right > li > a {
+  color: #dc5f9f;
+}
+.navbar .navbar-right > li > a:focus,
+.navbar .navbar-right > li > a:hover {
+  background: none;
+  cursor: pointer;
+}
+
+.navbar-header {
+  background-color: #dc5f9f;
+  color: #fff;
+  font-size: 18px;
+  line-height: 20px;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+  color: #dc5f9f;
+}
+
+.text-info {
+  color: #dc5f9f;
+}
+
+.form-control:focus {
+  border-color: #373735;
+  box-shadow: none;
+  background-color: #494948;
+}
+
+.nav > li > a {
+  padding: 10px;
+}
+
+@media screen and (max-width: 767px) {
+  .navbar-right {
+    margin-top: -53px;
+    float: right;
+    position: absolute;
+    right: 15px;
+  }
+  .navbar-right .open .dropdown-menu {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+  }
+  .navbar-right .user-management a {
+    text-align: right;
+  }
+  .navbar-right .user-management.open {
+    background-color: #373735;
+    z-index: 3;
+  }
+  .navbar-form {
+    clear: both;
+    border: none;
+    box-shadow: none;
+    margin-left: -15px;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .menu {
+    float: left;
+    color: #fff;
+  }
+}
+.collapse.show {
+  display: block;
+}

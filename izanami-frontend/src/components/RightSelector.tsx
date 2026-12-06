@@ -562,24 +562,15 @@ export function RightSelector(props: {
                     />
                     {level != "None" && (
                       <>
-                        <div className="sub_container sub_container-bglighter project-selector">
+                        <div className="sub-container sub-container--lighter project-selector">
                           <label>
                             <i className="fas fa-building" aria-hidden></i>
                             &nbsp;Projects rights for {name}
                           </label>
                           <div>
                             <div className="d-flex flex-row justify-content-between">
-                              <label
-                                className="d-flex flex-row align-items-center"
-                                style={{ marginTop: "1.5rem" }}
-                              >
-                                <span
-                                  style={{
-                                    marginRight: "1rem",
-                                  }}
-                                >
-                                  Default project right
-                                </span>
+                              <label className="d-flex flex-row align-items-center mt-4">
+                                <span className="me-3">Default project right</span>
                                 <Select
                                   value={
                                     defaultProjectRight
@@ -617,23 +608,14 @@ export function RightSelector(props: {
                             </div>
                           </div>
                         </div>
-                        <div className="sub_container sub_container-bglighter key-selector">
+                        <div className="sub-container sub-container--lighter key-selector">
                           <label>
                             <i className="fas fa-key" aria-hidden></i>&nbsp;Keys rights for {name}
                           </label>
                           <div>
                             <div className="d-flex flex-row justify-content-between">
-                              <label
-                                className="d-flex flex-row align-items-center"
-                                style={{ marginTop: "1.5rem" }}
-                              >
-                                <span
-                                  style={{
-                                    marginRight: "1rem",
-                                  }}
-                                >
-                                  Default key right
-                                </span>
+                              <label className="d-flex flex-row align-items-center mt-4">
+                                <span className="me-3">Default key right</span>
                                 <Select
                                   value={
                                     defaultKeyRight
@@ -665,24 +647,15 @@ export function RightSelector(props: {
                             </div>
                           </div>
                         </div>
-                        <div className="sub_container sub_container-bglighter key-selector">
+                        <div className="sub-container sub-container--lighter key-selector">
                           <label>
                             <i className="fas fa-plug" aria-hidden></i>
                             &nbsp;Webhooks rights for {name}
                           </label>
                           <div>
                             <div className="d-flex flex-row justify-content-between">
-                              <label
-                                className="d-flex flex-row align-items-center"
-                                style={{ marginTop: "1.5rem" }}
-                              >
-                                <span
-                                  style={{
-                                    marginRight: "1rem",
-                                  }}
-                                >
-                                  Default webhook right
-                                </span>
+                              <label className="d-flex flex-row align-items-center mt-4">
+                                <span className="me-3">Default webhook right</span>
                                 <Select
                                   value={
                                     defaultWebhookRight
@@ -723,7 +696,7 @@ export function RightSelector(props: {
                       </>
                     )}
                     {maxRights && (
-                      <div className="sub_container sub_container-bglighter project-selector">
+                      <div className="sub-container sub-container--lighter project-selector">
                         <div>
                           <i className="fa-solid fa-lock" aria-hidden></i>
                           &nbsp;Max rights for {name}
@@ -734,17 +707,8 @@ export function RightSelector(props: {
                             Max rights are used only in "initial" right mode.
                           </Tooltip>
                         </div>
-                        <label
-                          className="d-flex flex-row align-items-center"
-                          style={{ marginTop: "1.5rem" }}
-                        >
-                          <span
-                            style={{
-                              marginRight: "1rem",
-                            }}
-                          >
-                            Max tenant right
-                          </span>
+                        <label className="d-flex flex-row align-items-center mt-4">
+                          <span className="me-3">Max tenant right</span>
                           <Select
                             value={
                               maxTenantRight
@@ -772,17 +736,8 @@ export function RightSelector(props: {
                             }}
                           />
                         </label>
-                        <label
-                          className="d-flex flex-row align-items-center"
-                          style={{ marginTop: "1.5rem" }}
-                        >
-                          <span
-                            style={{
-                              marginRight: "1rem",
-                            }}
-                          >
-                            Max project right
-                          </span>
+                        <label className="d-flex flex-row align-items-center mt-4">
+                          <span className="me-3">Max project right</span>
                           <Select
                             value={
                               maxProjectRight
@@ -812,17 +767,8 @@ export function RightSelector(props: {
                             }}
                           />
                         </label>
-                        <label
-                          className="d-flex flex-row align-items-center"
-                          style={{ marginTop: "1.5rem" }}
-                        >
-                          <span
-                            style={{
-                              marginRight: "1rem",
-                            }}
-                          >
-                            Max key right
-                          </span>
+                        <label className="d-flex flex-row align-items-center mt-4">
+                          <span className="me-3">Max key right</span>
                           <Select
                             value={
                               maxKeyRight
@@ -850,17 +796,8 @@ export function RightSelector(props: {
                             }}
                           />
                         </label>
-                        <label
-                          className="d-flex flex-row align-items-center"
-                          style={{ marginTop: "1.5rem" }}
-                        >
-                          <span
-                            style={{
-                              marginRight: "1rem",
-                            }}
-                          >
-                            Max webhook right
-                          </span>
+                        <label className="d-flex flex-row align-items-center mt-4">
+                          <span className="me-3">Max webhook right</span>
                           <Select
                             value={
                               maxWebhookRight
@@ -1246,7 +1183,7 @@ function ItemSelector<T extends TProjectLevelWithNone>(props: ItemSelectorProps<
     <div className="right-selector">
       <Select
         styles={customStyles}
-        className="right-name-selector"
+        className="right-selector__name"
         value={{ label: name, value: name }}
         options={choices.map((c) => ({ label: c, value: c }))}
         onChange={(entry) => {

@@ -64,7 +64,7 @@ const MultiSelect = (props: ISelectProps) => {
               ref={checkboxRef}
               className="checkbox-rounded-select"
             />
-            <label style={{ marginLeft: "5px" }}>{props.label}</label>
+            <label className="multi-select__label">{props.label}</label>
           </div>
         </components.Option>
       </>

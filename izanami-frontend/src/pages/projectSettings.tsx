@@ -312,7 +312,7 @@ function ProjectRightLevelModification(props: {
   const { name, level, username, cancel, submit } = props;
   const [newLevel, setNewLevel] = useState(level);
   return (
-    <div className="sub_container">
+    <div className="sub-container">
       <h3>
         Right level on project {name} for {username}
       </h3>
@@ -362,7 +362,7 @@ function ProjectModification(props: {
       navigate(`/tenants/${tenant}/projects/${variables.name}/settings`),
   });
   return (
-    <div className="sub_container">
+    <div className="sub-container">
       <Form
         schema={{
           name: {

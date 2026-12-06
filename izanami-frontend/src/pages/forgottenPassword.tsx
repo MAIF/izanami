@@ -21,13 +21,7 @@ export function ForgottenPassword() {
     <div className="container">
       <div className="row">
         <div className="d-flex flex-column justify-content-center align-items-center">
-          <img
-            src={Logo}
-            style={{
-              marginBottom: 48,
-              height: 300,
-            }}
-          />
+          <img src={Logo} className="auth-logo" />
           <p>
             If this email is associated with an account, a mail has been send with password reset
             instruction.
@@ -45,15 +39,9 @@ export function ForgottenPassword() {
       <div className="row">
         <div className="col-12">
           <div className="d-flex flex-column justify-content-center align-items-center">
-            <img
-              src={Logo}
-              style={{
-                marginBottom: 48,
-                height: 300,
-              }}
-            />
+            <img src={Logo} className="auth-logo" />
             <h1>Reset password</h1>
-            <div style={{ maxWidth: "600px", minWidth: "400px" }}>
+            <div className="password-reset__form">
               <Form
                 schema={{
                   email: {

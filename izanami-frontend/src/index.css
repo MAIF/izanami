@@ -1,14 +1,12 @@
-@use "styles/variables.module";
-
-.icon_context {
+.icon-context {
   fill: var(--color_level1);
 }
 
-form .icon_context {
+form .icon-context {
   fill: var(--color_level3);
 }
 
-form *[role="option"]:hover .icon_context {
+form *[role="option"]:hover .icon-context {
   fill: var(--color_level1);
 }
 
@@ -17,15 +15,12 @@ h2 {
   color: var(--color_level1);
 }
 
-.navbar {
-  .nav-link {
-    color: variables.$primaryColor;
-    text-decoration: none;
-  }
-
-  .nav-link i {
-    margin-left: 0.5em;
-  }
+.navbar .nav-link {
+  color: #dc5f9f;
+  text-decoration: none;
+}
+.navbar .nav-link i {
+  margin-left: 0.5em;
 }
 
 main a:link,
@@ -46,39 +41,43 @@ main a:focus,
 main a.white-link:active,
 main a.white-link:hover,
 main a.white-link:focus {
-  color: variables.$primaryColor;
-  & svg.icon_context {
-    fill: variables.$primaryColor !important;
-  }
+  color: #dc5f9f;
+}
+main a:active svg.icon-context,
+main a:hover svg.icon-context,
+main a:focus svg.icon-context,
+main a.white-link:active svg.icon-context,
+main a.white-link:hover svg.icon-context,
+main a.white-link:focus svg.icon-context {
+  fill: #dc5f9f !important;
 }
 
-main a svg.icon_context {
+main a svg.icon-context {
   fill: var(--color_level1) !important;
 }
 
 .breadcrumb a {
-  color: variables.$primaryColor;
+  color: #dc5f9f;
   text-decoration: none;
-
-  &:hover {
-    color: #fff;
-  }
 }
+.breadcrumb a:hover {
+  color: #fff;
+}
+
 .breadcrumb .active a,
 .breadcrumb-item + .breadcrumb-item::before {
   color: var(--color_level1);
 }
-.breadcrumb svg.icon_context,
-.izanami-tree-node svg.icon_context {
+
+.breadcrumb svg.icon-context,
+.izanami-tree-node svg.icon-context {
   fill: var(--color_level1) !important;
 }
 
-.breadcrumb .breadcrumb-item a {
-  &:hover,
-  &:active,
-  &:focus {
-    color: variables.$primaryColor;
-  }
+.breadcrumb .breadcrumb-item a:hover,
+.breadcrumb .breadcrumb-item a:active,
+.breadcrumb .breadcrumb-item a:focus {
+  color: #dc5f9f;
 }
 
 #root .modal {
@@ -88,7 +87,7 @@ main a svg.icon_context {
 input,
 textarea {
   color: var(--color_level3) !important;
-  border-color: variables.$color-dark-6 !important;
+  border-color: #373735 !important;
   border-radius: 4px;
   border: none;
 }
@@ -104,11 +103,11 @@ textarea {
 }
 
 #root .mrf-content_switch_button_on {
-  background-color: variables.$primaryColor;
+  background-color: #dc5f9f;
 }
 
 #root .mrf-content_switch_button_off {
-  background-color: variables.$color-dark-1;
+  background-color: #e6e6e6;
 }
 
 .MuiOutlinedInput-notchedOutline {
@@ -121,7 +120,7 @@ textarea {
 }
 
 .alert.alert-primary {
-  border-color: variables.$primaryColor;
+  border-color: #dc5f9f;
   background-color: transparent;
   color: var(--color_level3);
   /*background-color: $primaryColor;
@@ -130,7 +129,7 @@ textarea {
 }
 
 .alert.alert-secondary {
-  border-color: variables.$colorBleue;
+  border-color: #00b4cd;
   background-color: transparent;
   color: var(--color_level3);
   /*background-color: $primaryColor;
@@ -144,14 +143,11 @@ textarea {
   color: var(--color_level3);
 }
 
-thead th {
-  & > div.filterable {
-    min-height: 62px;
-  }
-
-  & input.table-filter {
-    height: 38px;
-  }
+thead th > div.table__filterable {
+  min-height: 62px;
+}
+thead th input.table__filter {
+  height: 38px;
 }
 
 .mrf-btn {
@@ -159,30 +155,31 @@ thead th {
   background: none;
   margin-right: 5px;
 }
+
 .mrf-btn.mrf-btn_blue {
   color: #fff;
   border: 1px solid;
   border-color: var(--color-blue);
-  &:hover,
-  &.active,
-  &.active:hover {
-    color: #fff;
-    border: 1px solid;
-    border-color: var(--color-blue);
-    background-color: var(--color-blue);
-  }
+}
+.mrf-btn.mrf-btn_blue:hover,
+.mrf-btn.mrf-btn_blue.active,
+.mrf-btn.mrf-btn_blue.active:hover {
+  color: #fff;
+  border: 1px solid;
+  border-color: var(--color-blue);
+  background-color: var(--color-blue);
 }
 
 .mrf-btn.mrf-btn_red {
   color: #fff;
   border: 1px solid;
   border-color: var(--color-red);
-  &:hover {
-    color: #fff;
-    border: 1px solid;
-    border-color: var(--color-red);
-    background-color: var(--color-red);
-  }
+}
+.mrf-btn.mrf-btn_red:hover {
+  color: #fff;
+  border: 1px solid;
+  border-color: var(--color-red);
+  background-color: var(--color-red);
 }
 
 .right-selector {
@@ -191,7 +188,7 @@ thead th {
   gap: 10px;
 }
 
-.right-selector .right-name-selector {
+.right-selector .right-selector__name {
   flex-grow: 1;
   max-width: 70%;
 }
@@ -200,7 +197,6 @@ thead th {
 .key-selector {
   margin-top: 24px;
   margin-bottom: 24px;
-  // background-color: #49494873;
   border-radius: 10px;
   padding: 10px;
   margin-left: 30px;
@@ -220,10 +216,10 @@ thead th {
 .izanami-tree-node a.disabled:visited {
   color: inherit !important;
   cursor: not-allowed;
-
-  & svg.icon_context {
-    fill: var(--color_level1) !important;
-  }
+}
+.izanami-tree-node a.disabled:hover svg.icon-context,
+.izanami-tree-node a.disabled:visited svg.icon-context {
+  fill: var(--color_level1) !important;
 }
 
 .izanami-tree-node.open {
@@ -239,17 +235,17 @@ thead th {
   top: 24px;
 }
 
-.activation-status.enabled-status {
-  color: variables.$primaryColor;
+.activation-status.activation-status--enabled {
+  color: #dc5f9f;
 }
 
-.activation-status.disabled-status {
+.activation-status.activation-status--disabled {
   opacity: 0.5;
   color: white;
 }
 
 .current-context-overload {
-  color: variables.$primaryColor;
+  color: #dc5f9f;
   font-weight: bold;
 }
 
@@ -264,13 +260,13 @@ thead th {
   height: 22px;
   border-radius: 20px;
   display: flex;
-  background-color: variables.$primaryColor;
-  border: 1px solid variables.$primaryColor;
+  background-color: #dc5f9f;
+  border: 1px solid #dc5f9f;
   justify-content: flex-end;
 }
 
-.izanami-checkbox.izanami-checkbox-inline:checked,
-.izanami-checkbox.izanami-checkbox-inline:not(:checked) {
+.izanami-checkbox.izanami-checkbox--inline:checked,
+.izanami-checkbox.izanami-checkbox--inline:not(:checked) {
   display: inline-flex;
 }
 
@@ -289,14 +285,14 @@ thead th {
   height: 22px;
   border-radius: 20px;
   display: flex;
-  background-color: variables.$color-dark-1;
-  border: 1px solid variables.$color-dark-1;
+  background-color: #e6e6e6;
+  border: 1px solid #e6e6e6;
   justify-content: flex-start;
 }
 
 .izanami-checkbox:not(:checked)::before {
   content: "";
-  background-color: variables.$color-dark-1;
+  background-color: #e6e6e6;
   border-radius: 20px;
   cursor: pointer;
   width: 20px;
@@ -316,7 +312,6 @@ fieldset {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  // border: 1px solid $color-dark-1;
   padding: 4px;
   margin: 4px;
 }
@@ -329,39 +324,35 @@ input[type="time"] {
   z-index: 1001;
 }
 
-.accordion-dark {
-  .accordion-body {
-    background-color: var(--bg-color_level25) !important;
-  }
-
-  .accordion-button {
-    background-color: var(--bg-color_level3) !important;
-    box-shadow: none !important;
-  }
+.accordion--dark .accordion-body {
+  background-color: var(--bg-color_level25) !important;
+}
+.accordion--dark .accordion-button {
+  background-color: var(--bg-color_level3) !important;
+  box-shadow: none !important;
 }
 
-.accordion-darker {
-  .accordion-body {
-    background-color: var(--bg-color_level2) !important;
-  }
-
-  .accordion-button {
-    background-color: var(--bg-color_level25) !important;
-    box-shadow: none !important;
-  }
+.accordion--darker .accordion-body {
+  background-color: var(--bg-color_level2) !important;
+}
+.accordion--darker .accordion-button {
+  background-color: var(--bg-color_level25) !important;
+  box-shadow: none !important;
 }
 
-.log-result-count {
+.log-results-count {
   color: var(--color_level3);
 }
 
 table .cm-merge-theme {
   max-width: 73vw;
-  @media screen and (max-width: variables.$screen-lg) {
+}
+@media screen and (max-width: 992px) {
+  table .cm-merge-theme {
     max-width: 85vw;
   }
 }
 
-a.table-link:not(:hover) {
+a.table__link:not(:hover) {
   color: var(--color_level3) !important;
 }

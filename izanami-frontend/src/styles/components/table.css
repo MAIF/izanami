@@ -1,0 +1,72 @@
+.table {
+  color: var(--color_level2) !important;
+  background-color: var(--bg-color_level2) !important;
+}
+.table thead > * > * {
+  color: var(--color_level2) !important;
+  background-color: var(--bg-color_level2) !important;
+}
+.table th,
+.table td {
+  vertical-align: middle;
+}
+.table tbody,
+.table > :not(caption) > * > * {
+  background-color: var(--bg-color_level3);
+  color: var(--color_level3) !important;
+}
+.table tbody td,
+.table tbody th,
+.table > :not(caption) > * > * td,
+.table > :not(caption) > * > * th {
+  color: var(--color_level3) !important;
+}
+.table .btn {
+  color: var(--color_level3) !important;
+}
+.table .dropdown {
+  position: inherit;
+}
+
+.table__selection {
+  width: 16px;
+  position: relative;
+}
+
+.table__selection--row {
+  height: 16px;
+}
+
+.table__empty-row {
+  height: 100px;
+  font-size: 1.3rem;
+}
+
+.key-cell {
+  position: relative;
+}
+
+.key-cell__value {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.key-cell__value--client-id {
+  max-width: 110px;
+}
+
+.key-cell__value--secret {
+  max-width: 75px;
+}
+
+.key-cell__value--description {
+  max-width: 150px;
+}
+
+.key-cell__copy {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
