@@ -163,6 +163,10 @@
   border-radius: 10px;
 }
 
+.tenant-transfer__new-project--hidden {
+  display: none;
+}
+
 header {
   display: flex;
   align-items: center;

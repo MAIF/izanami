@@ -1007,10 +1007,9 @@ function IzanamiV1ImportForm(props: {
                 )}
               </>
               <label
-                className="mt-3"
-                style={{
-                  display: !getValues("deduceProject") ? "" : "none",
-                }}
+                className={`mt-3 tenant-transfer__new-project ${
+                  getValues("deduceProject") ? "tenant-transfer__new-project--hidden" : ""
+                }`}
               >
                 Import in a new project
                 <Tooltip id="import-in-new-project">

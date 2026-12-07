@@ -90,10 +90,9 @@ export function RawModal(props: {
     <>
       <div
         id="modal"
-        className="modal modal--overlay"
+        className={`modal modal--overlay ${visible ? "modal--visible" : ""}`}
         tabIndex={-1}
         aria-hidden={visible ? "false" : "true"}
-        style={{ display: visible ? "block" : "none" }}
       >
         <div
           className={`modal-dialog ${

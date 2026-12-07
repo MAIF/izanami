@@ -36,6 +36,19 @@ test.describe("Export / import should", () => {
       .build(page);
 
     await page.goto(`/tenants/${tenantName}/settings`);
+    await page.getByRole("button", { name: "Import V1 data" }).click();
+    const newProjectLabel = page.locator(".tenant-transfer__new-project");
+    const deduceProject = page.getByRole("checkbox", {
+      name: "Deduce project from feature name",
+    });
+    await expect(newProjectLabel).toBeVisible();
+    await deduceProject.check();
+    await expect(newProjectLabel).toHaveClass(/tenant-transfer__new-project--hidden/);
+    await expect(newProjectLabel).toBeHidden();
+    await deduceProject.uncheck();
+    await expect(newProjectLabel).toBeVisible();
+    await page.getByRole("button", { name: "Cancel" }).click();
+
     await page.getByRole("button", { name: "Export data" }).click();
     const downloadPromise = page.waitForEvent("download");
 

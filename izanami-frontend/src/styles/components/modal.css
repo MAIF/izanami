@@ -67,6 +67,10 @@
   width: 100%;
 }
 
+.modal.modal--visible {
+  display: block;
+}
+
 .settings__statistics {
   max-height: 50vh;
   overflow-y: auto;

@@ -42,6 +42,10 @@
   font-size: 1.3rem;
 }
 
+.table__row-header--selectable {
+  vertical-align: middle;
+}
+
 .key-cell {
   position: relative;
 }

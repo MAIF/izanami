@@ -68,9 +68,12 @@ test.describe("Project setting screen should", () => {
     await page.goto(`/tenants/${tenantName}/projects/project`);
     await page.getByLabel("Project settings").click();
     await page.getByRole("button", { name: "Delete project" }).click();
+    await expect(page.locator("#modal")).toHaveClass(/modal--visible/);
+    await expect(page.locator("#modal")).toHaveCSS("display", "block");
     await page.getByRole("textbox", { name: "Confirmation" }).fill("project");
     await page.getByRole("button", { name: "Confirm" }).click();
     await expect(page).toHaveURL(`/tenants/${tenantName}`);
+    await expect(page.locator("#modal")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "foo" })).toHaveCount(0);
   });
 });

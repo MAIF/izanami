@@ -323,7 +323,7 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
                           <th
                             scope="row"
                             key={cell.id}
-                            style={selectableRows ? { verticalAlign: "middle" } : {}}
+                            className={selectableRows ? "table__row-header--selectable" : undefined}
                           >
                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                           </th>
