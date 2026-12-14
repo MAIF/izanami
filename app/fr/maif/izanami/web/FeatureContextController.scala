@@ -16,6 +16,7 @@ class FeatureContextController(
     authAction: => ProjectAuthActionFactory,
     tenantAuthAction: => TenantAuthActionFactory,
     detailledRightForTenantFactory: => DetailledRightForTenantFactory,
+    personalAccessTokenAuth: => PersonnalAccessTokenProjectAuthActionFactory,
     featureService: => FeatureService,
     datastore: => FeatureContextDatastore
 )(implicit val ec: ExecutionContext)
@@ -196,7 +197,12 @@ class FeatureContextController(
     }
 
   def readFeatureContexts(tenant: String, project: String): Action[AnyContent] =
-    authAction(tenant, project, ProjectRightLevel.Read).async {
+    personalAccessTokenAuth(
+      tenant = tenant,
+      project = project,
+      minimumLevel = ProjectRightLevel.Read,
+      operation = ReadProject
+    ).async {
       implicit request: Request[AnyContent] =>
         datastore
           .readFeatureContexts(tenant, project)
