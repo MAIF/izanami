@@ -89,3 +89,14 @@ CompletableFuture<IzanamiResult> results = client.checkFeatureActivations(
       .withContext("prod/mobile")
   );
 ```
+
+For some cases, it's usefull to query all features of a project rather than specifying their ids one by one :
+
+```java
+CompletableFuture<IzanamiResult> results = client.checkFeatureActivations(
+    newFeatureRequest()
+      .withProject("<YOUR_PROJECT_ID_1>") // or .withProjects("<YOUR_PROJECT_ID_1>", "<YOUR_PROJECT_ID_2>")
+  );
+```
+
+<Note>Query by project ID using SSE is only supported starting from Izanami server version 2.30.0 and client version 2.6.0</Note>
