@@ -465,7 +465,7 @@ object BaseAPISpec extends DefaultAwaitTimeout {
 
   def getWebhookServerRequests(
       port: Int
-  ): mutable.Seq[(Request, HttpHeaders)] = {
+  ): Seq[(Request, HttpHeaders)] = {
     webhookServers(port).extension.requests
   }
 
@@ -1112,21 +1112,20 @@ object BaseAPISpec extends DefaultAwaitTimeout {
     RequestResult(response = response, status = response.status)
   }
 
-
   def checkFeaturesWithBody(
-                     projects: Seq[String],
-                     headers: Map[String, String] = Map(),
-                     oneTagIn: Seq[String] = Seq(),
-                     allTagsIn: Seq[String] = Seq(),
-                     noTagIn: Seq[String] = Seq(),
-                     user: String = null,
-                     contextPath: String = null,
-                     features: Seq[String] = Seq(),
-                     conditions: Boolean = false
-                   ): RequestResult = {
+      projects: Seq[String],
+      headers: Map[String, String] = Map(),
+      oneTagIn: Seq[String] = Seq(),
+      allTagsIn: Seq[String] = Seq(),
+      noTagIn: Seq[String] = Seq(),
+      user: String = null,
+      contextPath: String = null,
+      features: Seq[String] = Seq(),
+      conditions: Boolean = false
+  ): RequestResult = {
     val response = await(
       ws.url(
-          s"""${BASE_URL}/v2/_features?conditions=${conditions}${
+        s"""${BASE_URL}/v2/_features?conditions=${conditions}${
             Option(user)
               .map(u => s"&user=${u}")
               .getOrElse("")
@@ -1134,8 +1133,14 @@ object BaseAPISpec extends DefaultAwaitTimeout {
             if (contextPath != null) s"&context=${contextPath}"
             else ""
           }"""
-        ).withHttpHeaders(headers.toList: _*)
-        .post(Json.obj("request" -> Json.obj("features" -> features, "projects" -> projects, "oneTagIn" -> oneTagIn, "allTagsIn" -> allTagsIn, "noTagIn" -> noTagIn)))
+      ).withHttpHeaders(headers.toList: _*)
+        .post(Json.obj("request" -> Json.obj(
+          "features" -> features,
+          "projects" -> projects,
+          "oneTagIn" -> oneTagIn,
+          "allTagsIn" -> allTagsIn,
+          "noTagIn" -> noTagIn
+        )))
     )
     RequestResult(response = response, status = response.status)
   }
@@ -2394,11 +2399,16 @@ object BaseAPISpec extends DefaultAwaitTimeout {
     )
   }
 
-  case class TestUserListRule(users: Set[String], groups: Set[String] = Set.empty) extends TestRule {
+  case class TestUserListRule(
+      users: Set[String],
+      groups: Set[String] = Set.empty
+  ) extends TestRule {
     override def json: JsObject = Json.obj(
       "type" -> "USER_LIST",
       "users" -> users
-    ).applyOn(json => if (groups.nonEmpty) json ++ Json.obj("groups" -> groups) else json)
+    ).applyOn(json =>
+      if (groups.nonEmpty) json ++ Json.obj("groups" -> groups) else json
+    )
   }
 
   case class TestApiKey(
@@ -2661,7 +2671,9 @@ object BaseAPISpec extends DefaultAwaitTimeout {
                 ","
               )}&features=${features.mkString(
                 ","
-              )}&conditions=${conditions}&refreshInterval=${refreshInterval.toSeconds}&keepAliveInterval=${keepAliveInterval.toSeconds}&${Uri.Query(groups.map("groups" -> _): _*)}"""
+              )}&conditions=${conditions}&refreshInterval=${refreshInterval.toSeconds}&keepAliveInterval=${keepAliveInterval.toSeconds}&${Uri.Query(
+                groups.map("groups" -> _): _*
+              )}"""
           ),
           send,
           initialLastEventId = Some("2"),
@@ -2689,32 +2701,42 @@ object BaseAPISpec extends DefaultAwaitTimeout {
       await(response.future)
     }
 
-
     def listenEventsWithBodyRequest(
-                      key: String,
-                      features: Seq[String],
-                      projects: Seq[String],
-                      consumer: ServerSentEvent => Unit,
-                      user: String = "",
-                      conditions: Boolean = true,
-                      refreshInterval: Duration = Duration.ofSeconds(0L),
-                      keepAliveInterval: Duration = Duration.ofSeconds(25L),
-                      groups: Seq[String] = Seq.empty
-                    ): Done = {
+        key: String,
+        features: Seq[String],
+        projects: Seq[String],
+        consumer: ServerSentEvent => Unit,
+        user: String = "",
+        conditions: Boolean = true,
+        refreshInterval: Duration = Duration.ofSeconds(0L),
+        keepAliveInterval: Duration = Duration.ofSeconds(25L),
+        groups: Seq[String] = Seq.empty
+    ): Done = {
       val response = Promise[Done]()
       shouldCleanUpEvents = true
       val send: HttpRequest => Future[HttpResponse] = request => {
-        val r = request.withHeaders((keyHeaders(key) + ("Content-type" -> "application/json")+ ("Accept" -> "text/event-stream")).map { case (name, value) =>
-          RawHeader(name, value)
+        val r = request.withHeaders((keyHeaders(
+          key
+        ) + ("Content-type" -> "application/json") + ("Accept" -> "text/event-stream")).map {
+          case (name, value) =>
+            RawHeader(name, value)
         }.toSeq).withMethod(POST)
-          .withEntity(HttpEntity(ContentTypes.`application/json`, Json.obj("request" -> Json.obj("features" -> features, "projects" -> projects)).toString()))
+          .withEntity(HttpEntity(
+            ContentTypes.`application/json`,
+            Json.obj("request" -> Json.obj(
+              "features" -> features,
+              "projects" -> projects
+            )).toString()
+          ))
         Http().singleRequest(r)
       }
 
       val eventSource: Source[ServerSentEvent, NotUsed] =
         EventSource(
           uri = Uri(
-            s"""$BASE_URL/v2/_events?user=${user}&conditions=${conditions}&refreshInterval=${refreshInterval.toSeconds}&keepAliveInterval=${keepAliveInterval.toSeconds}&${Uri.Query(groups.map("groups" -> _): _*)}"""
+            s"""$BASE_URL/v2/_events?user=${user}&conditions=${conditions}&refreshInterval=${refreshInterval.toSeconds}&keepAliveInterval=${keepAliveInterval.toSeconds}&${Uri.Query(
+                groups.map("groups" -> _): _*
+              )}"""
           ),
           send,
           initialLastEventId = Some("2"),
@@ -3731,16 +3753,16 @@ object BaseAPISpec extends DefaultAwaitTimeout {
     }
 
     def checkFeaturesWithBody(
-       key: String,
-       projects: Seq[String] = Seq(),
-       oneTagIn: Seq[String] = Seq(),
-       allTagsIn: Seq[String] = Seq(),
-       noTagIn: Seq[String] = Seq(),
-       user: String = null,
-       contextPath: String = null,
-       features: Seq[String] = Seq(),
-       conditions: Boolean = false
-     ): RequestResult = {
+        key: String,
+        projects: Seq[String] = Seq(),
+        oneTagIn: Seq[String] = Seq(),
+        allTagsIn: Seq[String] = Seq(),
+        noTagIn: Seq[String] = Seq(),
+        user: String = null,
+        contextPath: String = null,
+        features: Seq[String] = Seq(),
+        conditions: Boolean = false
+    ): RequestResult = {
       BaseAPISpec.this.checkFeaturesWithBody(
         headers = keyHeaders(key),
         projects = projects,

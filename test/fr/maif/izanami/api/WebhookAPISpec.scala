@@ -18,7 +18,6 @@ import play.api.libs.json.JsValue
 import play.api.libs.json.Json
 
 import java.util.UUID
-import scala.collection.mutable
 import scala.concurrent.duration.SECONDS
 
 import BaseAPISpec.*
@@ -469,14 +468,13 @@ class WebhookAPISpec extends BaseAPISpec {
         port: Int,
         eventType: String,
         count: Int = 1
-    ): mutable.Seq[(Request, HttpHeaders)] = {
-      val requests = getWebhookServerRequests(port)
+    ): Seq[(Request, HttpHeaders)] = {
       await atMost (10, SECONDS) until {
-        requests.count { case (request, _) =>
+        getWebhookServerRequests(port).count { case (request, _) =>
           request.getBodyAsString.contains(eventType)
         } >= count
       }
-      requests
+      getWebhookServerRequests(port)
     }
 
     "not trigger when webhook is disabled" in {
