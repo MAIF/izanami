@@ -11,18 +11,28 @@ import scala.collection.mutable.ArrayBuffer
 
 class WiremockResponseDefinitionTransformer
     extends ResponseDefinitionTransformer {
-  val requests: ArrayBuffer[(Request, HttpHeaders)] = ArrayBuffer()
+  private val capturedRequests: ArrayBuffer[(Request, HttpHeaders)] =
+    ArrayBuffer()
+
+  def requests: Seq[(Request, HttpHeaders)] = capturedRequests.synchronized {
+    capturedRequests.toVector
+  }
+
   override def transform(
       request: Request,
       responseDefinition: ResponseDefinition,
       files: FileSource,
       parameters: Parameters
   ): ResponseDefinition = {
-    requests.addOne((request, request.getHeaders))
+    capturedRequests.synchronized {
+      capturedRequests.addOne((request, request.getHeaders))
+    }
     responseDefinition
   }
 
   override def getName: String = "WiremockResponseDefinitionTransformer"
 
-  def reset(): Unit = requests.clear()
+  def reset(): Unit = capturedRequests.synchronized {
+    capturedRequests.clear()
+  }
 }
