@@ -100,7 +100,7 @@ export function FeatureContexts(props: {
           },
         }}
       >
-        <div className="d-flex align-items-center">
+        <div className="d-flex flex-wrap align-items-center">
           <h1>Contexts</h1>
           {modificationRight && !creating && contextQuery.data.length > 0 && (
             <button
@@ -113,7 +113,7 @@ export function FeatureContexts(props: {
           )}
         </div>
         {creating && (
-          <div className="sub_container anim__rightToLeft">
+          <div className="sub-container animation-right-to-left">
             <h4>Create new context</h4>
             <Form
               schema={{
@@ -139,8 +139,8 @@ export function FeatureContexts(props: {
           </div>
         )}
         {contextQuery.data.length === 0 && !creating && (
-          <div className="item-block">
-            <div className="item-text">
+          <div className="empty-state">
+            <div className="empty-state__text">
               There is no {allowGlobalContextDelete ? "global" : ""} context
               {modificationRight ? "" : " you can see"} for this{" "}
               {allowGlobalContextDelete ? "tenant" : "project"}.
@@ -181,30 +181,23 @@ function isOpenExact(currentPath: string, open: string[]) {
 function Overloads({
   context,
   path,
-  spacing = 16,
   parents,
   defaultOpen,
   overloadRender,
 }: {
   context: TContext;
   path: string;
-  spacing: number;
   parents: TContext[];
   defaultOpen: boolean;
   overloadRender: TOverloadRender;
 }) {
   const [overloadDisplayed, setOverloadDisplay] = useState(defaultOpen);
-  const icon = overloadDisplayed ? "bi-caret-down-fill anim__rotate" : "bi-caret-right-fill";
+  const icon = overloadDisplayed ? "bi-caret-down-fill animation-rotate" : "bi-caret-right-fill";
   const { hasUpdateDeleteRight } = React.useContext(LocalContext);
   const overloads = context.overloads;
 
   return (
-    <div
-      style={{
-        marginLeft: `${spacing}px`,
-        marginTop: `10px`,
-      }}
-    >
+    <div className="context-overloads">
       <a
         href="#"
         onClick={(e) => {
@@ -215,11 +208,7 @@ function Overloads({
         <i className={`bi ${icon}`} aria-hidden></i> {overloads.length || "no"} overload
         {overloads.length === 1 ? "" : "s"}
       </a>
-      <div
-        style={{
-          marginLeft: `${spacing}px`,
-        }}
-      >
+      <div className="context-overloads__content">
         {overloadDisplayed && overloadRender(context, parents, path, hasUpdateDeleteRight)}
       </div>
     </div>
@@ -239,8 +228,6 @@ function FeatureContextTree(props: {
     updateContextProtection,
     hasRightOverProtectedContexts,
   } = React.useContext(LocalContext);
-  const spacing = 20;
-
   const { askConfirmation, askInputConfirmation } = React.useContext(IzanamiContext);
 
   function contextToTreeNode(
@@ -267,7 +254,7 @@ function FeatureContextTree(props: {
                       form: (submit: any, cancel: any) => {
                         const { createSubContextCallback } = React.useContext(LocalContext);
                         return (
-                          <div className="sub_container anim__popUp mt-2">
+                          <div className="sub-container animation-pop-up mt-2">
                             <h4>Add subcontext</h4>
                             <Form
                               schema={{
@@ -292,7 +279,7 @@ function FeatureContextTree(props: {
                                   <div className="d-flex justify-content-end">
                                     <button
                                       type="button"
-                                      className="btn btn-danger-light m-2"
+                                      className="btn btn--danger-light m-2"
                                       onClick={() => cancel()}
                                     >
                                       Cancel
@@ -407,7 +394,7 @@ function FeatureContextTree(props: {
           <></>
         );
         return (
-          <span style={{ display: "flex", gap: "5px", alignItems: "center" }}>
+          <span className="context-label">
             {node.name}
             {node.payload.context.global && <GlobalContextIcon />}
             {protectedIcon}
@@ -420,7 +407,6 @@ function FeatureContextTree(props: {
               <Overloads
                 context={context}
                 path={path}
-                spacing={spacing}
                 parents={parents}
                 defaultOpen={isOpenExact(path, open)}
                 overloadRender={overloadRender}
@@ -428,8 +414,6 @@ function FeatureContextTree(props: {
             )
           : undefined
       }
-      spacing={spacing}
-      fontSize={20}
     />
   );
 }
@@ -449,16 +433,10 @@ interface TreeNode<T> {
   defaultOpened: boolean;
 }
 
-function TreeRoot<T>({
-  spacing = 16,
-  fontSize = 16,
-  ...props
-}: {
+function TreeRoot<T>(props: {
   nodes: TreeNode<T>[];
   payloadRender?: (props: { payload: T }) => JSX.Element;
   labelRender?: (node: TreeNode<T>) => JSX.Element;
-  spacing: number;
-  fontSize: number;
 }): JSX.Element {
   return (
     <>
@@ -467,9 +445,7 @@ function TreeRoot<T>({
           node={n}
           key={index}
           payloadRender={props.payloadRender}
-          spacing={spacing}
           root={true}
-          fontSize={fontSize}
           labelRender={props.labelRender}
         />
       ))}
@@ -487,12 +463,10 @@ function EditableTree<T>({
 }: {
   node: TreeNode<T>;
   payloadRender?: (props: { payload: T }) => JSX.Element;
-  spacing: number;
   root?: boolean;
-  fontSize: number;
   labelRender?: (node: TreeNode<T>) => JSX.Element;
 }): JSX.Element {
-  const { node, payloadRender, spacing, fontSize, labelRender } = props;
+  const { node, payloadRender, labelRender } = props;
   const { name, defaultOpened } = node;
 
   const [isOpen, setOpen] = useState(defaultOpened);
@@ -500,23 +474,19 @@ function EditableTree<T>({
     () => defaultForm,
   );
 
-  const icon = isOpen ? "bi-caret-down anim__rotate" : "bi-caret-right";
+  const icon = isOpen ? "bi-caret-down animation-rotate" : "bi-caret-right";
   const isOpenable = Boolean(payloadRender || node?.children?.length > 0);
 
   return (
     <div
-      className={`izanami-tree-node ${isOpen ? "open" : ""}`}
-      style={{
-        marginLeft: `${root ? 0 : spacing}px`,
-      }}
+      className={`izanami-tree-node ${isOpen ? "izanami-tree-node--open" : ""} ${root ? "" : "izanami-tree-node--child"}`}
     >
       <div>
-        <div className="d-flex align-items-center gap-1">
+        <div className="d-flex flex-wrap align-items-center gap-1">
           <a
-            className={`${
-              isOpenable ? "" : "disabled"
+            className={`izanami-tree-node__link ${
+              isOpenable ? "" : "izanami-tree-node__link--inactive"
             } d-flex flex-row justify-content-center align-items-center gap-1`}
-            style={{ fontSize: `${fontSize}px` }}
             href="#"
             onClick={(e) => {
               e.preventDefault();
@@ -526,8 +496,7 @@ function EditableTree<T>({
             }}
           >
             <i
-              className={`bi ${icon}`}
-              style={isOpenable ? {} : { opacity: "0.5" }}
+              className={`bi ${icon} izanami-tree-node__icon ${isOpenable ? "" : "izanami-tree-node__icon--inactive"}`}
               aria-hidden
             ></i>{" "}
             {labelRender ? labelRender(node) : name}
@@ -535,13 +504,7 @@ function EditableTree<T>({
           {node.options?.length > 0 && (
             <div className="dropdown d-inline-block">
               <button
-                style={{
-                  paddingBottom: "0px",
-                  paddingTop: "2px",
-                  paddingRight: "3px",
-                  paddingLeft: "3px",
-                }}
-                className="btn btn-secondary dropdown-toggle"
+                className="btn btn-secondary dropdown-toggle izanami-tree-node__actions"
                 type="button"
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
@@ -580,15 +543,13 @@ function EditableTree<T>({
                   node={child}
                   key={index}
                   payloadRender={payloadRender as any}
-                  spacing={spacing}
-                  fontSize={fontSize}
                   labelRender={labelRender}
                 />
               </>
             ))}
           </>
         )}
-        <div style={{ marginLeft: `${spacing}px` }}>
+        <div className="izanami-tree-node__form">
           {form(
             () => {
               setOpen(true);

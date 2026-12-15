@@ -51,7 +51,7 @@ export function Profile() {
     },
   });
   return (
-    <div className="anim__popUp">
+    <div className="animation-pop-up">
       <h1>Profile</h1>
       {user.external ? (
         <></>
@@ -86,9 +86,7 @@ export function Profile() {
               <div>{user.email}</div>
               <label className="mt-2">Default tenant</label>
               <div>
-                {user.defaultTenant ?? (
-                  <span style={{ fontStyle: "italic" }}>No default tenant</span>
-                )}
+                {user.defaultTenant ?? <span className="fst-italic">No default tenant</span>}
               </div>
             </>
           )}
@@ -289,7 +287,7 @@ function Rights(): JSX.Element {
             {Object.entries(value.projects).length > 0 && (
               <>
                 <h4 className="mt-3">Projects</h4>
-                <span style={{ fontWeight: "bold" }}>
+                <span className="fw-bold">
                   Your default project right is {value.defaultProjectRight}
                 </span>
                 {Object.entries(value.projects).map(([projectName, projectRight]) => {
@@ -310,7 +308,7 @@ function Rights(): JSX.Element {
             {Object.entries(value.keys).length > 0 && (
               <>
                 <h4 className="mt-3">Keys</h4>
-                <span style={{ fontWeight: "bold" }}>
+                <span className="fw-bold">
                   Your default project right is {value.defaultKeyRight}
                 </span>
                 {Object.entries(value.keys).map(([keyName, keyRight]) => {
@@ -332,7 +330,7 @@ function Rights(): JSX.Element {
             {Object.entries(value.webhooks).length > 0 && (
               <>
                 <h4 className="mt-3">Webhooks</h4>
-                <span style={{ fontWeight: "bold" }}>
+                <span className="fw-bold">
                   Your default project right is {value.defaultWebhookRight}
                 </span>
                 {Object.entries(value.webhooks).map(([webhookName, webhookRight]) => {
@@ -537,7 +535,7 @@ function OneTimeSecretModalContent(props: {
           </div>
         </div>
         {state === "Warning" && (
-          <span style={{ color: "#D5443F" }}>
+          <span className="user-warning">
             Please make sure you copied above value before closing this dialog, this value won't be
             displayed again.
           </span>

@@ -235,6 +235,7 @@ test.describe("non protected overload update", async () => {
       - text: Duplicate old strategy for these contexts Type feature name below to confirm.
       - textbox "Type feature name below to confirm."
       `);
+    await expect(page.locator("#modal")).toHaveClass(/modal--visible/);
 
     await page.getByRole("checkbox", { name: "Duplicate old strategy for" }).check();
     await page.getByRole("button", { name: "Confirm" }).click();

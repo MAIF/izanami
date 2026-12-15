@@ -1,0 +1,58 @@
+.fa-check-circle,
+.text-success {
+  color: var(--color-green);
+}
+
+.rounded-checkbox {
+  appearance: none;
+  background-color: #fff;
+  border: 1px solid #373735;
+  border-radius: 20%;
+  height: 1rem;
+  width: 1rem;
+}
+
+.rounded-checkbox--table {
+  cursor: pointer;
+  left: 0;
+  position: absolute;
+  top: 0;
+}
+
+.rounded-checkbox:after {
+  border: 2px solid #fff;
+  border-top: none;
+  border-right: none;
+  content: "";
+  height: 0.31rem;
+  opacity: 0;
+  position: absolute;
+  transform: rotate(-45deg);
+  width: 0.5rem;
+}
+
+.rounded-checkbox--table:after {
+  left: 0.19rem;
+  top: 0.19rem;
+}
+
+.rounded-checkbox--select:after {
+  margin-top: 0.19rem;
+  margin-left: 0.19rem;
+}
+
+.rounded-checkbox:checked,
+.rounded-checkbox:indeterminate {
+  background-color: #dc5f9f;
+  border-color: #373735;
+}
+
+.rounded-checkbox:checked:after,
+.rounded-checkbox:indeterminate:after {
+  opacity: 1;
+}
+
+.rounded-checkbox:indeterminate:after {
+  transform: rotate(0deg);
+  border-left: none;
+}

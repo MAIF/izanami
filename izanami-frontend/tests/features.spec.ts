@@ -38,7 +38,25 @@ test.describe("Project screen should", () => {
     await page.getByLabel("Name").fill("targeting-validation");
     await page.getByRole("button", { name: "Add condition", exact: true }).click();
     await page.getByRole("combobox", { name: "Strategy to use" }).click();
-    await page.getByRole("option", { name: "User and group list", exact: true }).click();
+    const option = page.getByRole("option", { name: "User and group list", exact: true });
+    for (const background of ["--bg-color_level2", "--bg-color_level1"]) {
+      await option.hover();
+      await page.mouse.down();
+      const optionColors = await option.evaluate((element, background) => {
+        const actual = getComputedStyle(element).backgroundColor;
+        const probe = document.createElement("span");
+        probe.style.backgroundColor = `var(${background})`;
+        element.appendChild(probe);
+        const expected = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return { actual, expected };
+      }, background);
+      await page.mouse.up();
+      expect(optionColors.actual).toBe(optionColors.expected);
+      if (background === "--bg-color_level2") {
+        await page.getByRole("combobox", { name: "Strategy to use" }).click();
+      }
+    }
     await page.getByRole("button", { name: "Save", exact: true }).click();
 
     const targetingErrors = page.getByText("At least one user or group should be specified", {
@@ -234,11 +252,16 @@ test.describe("Project screen should", () => {
 
     await expect(page.getByRole("row", { name: "myname" })).toBeVisible();
     await expect(page.getByRole("cell", { name: "Enabled" })).toHaveCount(0);
+    await expect(page.getByText("Disabled", { exact: true })).toHaveCSS("opacity", "0.5");
 
     await featureAction(page, "Edit");
     await page.getByLabel("Enabled").check();
     await page.getByRole("button", { name: "Save" }).click();
     await expect(page.getByRole("cell", { name: "Enabled" })).toBeVisible();
+    await expect(page.getByText("Enabled", { exact: true })).toHaveCSS(
+      "color",
+      "rgb(220, 95, 159)",
+    );
   });
 
   test("allow to update time conditions", async ({ page, tenantName }) => {

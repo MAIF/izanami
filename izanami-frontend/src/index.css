@@ -1,0 +1,319 @@
+.icon-context {
+  fill: var(--color_level1);
+}
+
+form .icon-context {
+  fill: var(--color_level3);
+}
+
+form *[role="option"]:hover .icon-context {
+  fill: var(--color_level1);
+}
+
+h1,
+h2 {
+  color: var(--color_level1);
+}
+
+.navbar .nav-link {
+  color: #dc5f9f;
+  text-decoration: none;
+}
+.navbar .nav-link i {
+  margin-left: 0.5em;
+}
+
+main a:link,
+main a,
+main a:visited {
+  color: var(--color_level1);
+}
+
+main a:active,
+main a:hover,
+main a:focus {
+  color: #dc5f9f;
+}
+main a:active svg.icon-context,
+main a:hover svg.icon-context,
+main a:focus svg.icon-context {
+  fill: #dc5f9f;
+}
+
+main a svg.icon-context {
+  fill: var(--color_level1);
+}
+
+.breadcrumb a {
+  color: #dc5f9f;
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  color: #fff;
+}
+
+.breadcrumb .active a,
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--color_level1);
+}
+
+.breadcrumb svg.icon-context,
+.izanami-tree-node svg.icon-context {
+  fill: var(--color_level1);
+}
+
+.breadcrumb .breadcrumb-item a:hover,
+.breadcrumb .breadcrumb-item a:active,
+.breadcrumb .breadcrumb-item a:focus {
+  color: #dc5f9f;
+}
+
+#root .modal {
+  width: 100%;
+}
+
+input,
+textarea {
+  color: var(--color_level3);
+  border-radius: 4px;
+  border: none;
+  border-color: #373735;
+}
+
+input.form-control,
+textarea.form-control,
+input.form-control:focus,
+textarea.form-control:focus,
+input.form-control:disabled,
+textarea.form-control:disabled,
+textarea.form-control[readonly],
+fieldset[disabled] input.form-control,
+fieldset[disabled] textarea.form-control {
+  color: var(--color_level3);
+  border-color: #373735;
+}
+
+input:not([role="combobox"]):not([type="checkbox"]),
+textarea,
+textarea.form-control,
+textarea.form-control:focus,
+textarea.form-control:disabled,
+textarea.form-control[readonly],
+fieldset[disabled] input.form-control:not([role="combobox"]):not([type="checkbox"]),
+fieldset[disabled] textarea.form-control {
+  /* buggy on react-select */
+  background-color: var(--bg-color_level3);
+}
+
+::placeholder,
+.form-control::placeholder {
+  color: var(--color_level3);
+}
+
+#root .mrf-content_switch_button_on {
+  background-color: #dc5f9f;
+}
+
+#root .mrf-content_switch_button_off {
+  background-color: #e6e6e6;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  top: -7px;
+}
+
+.MuiOutlinedInput-root fieldset.MuiOutlinedInput-notchedOutline,
+.MuiOutlinedInput-root:hover fieldset.MuiOutlinedInput-notchedOutline,
+.MuiOutlinedInput-root.Mui-focused fieldset.MuiOutlinedInput-notchedOutline,
+.MuiOutlinedInput-root.Mui-error fieldset.MuiOutlinedInput-notchedOutline,
+.MuiOutlinedInput-root.Mui-disabled fieldset.MuiOutlinedInput-notchedOutline {
+  border-color: #494948;
+}
+
+.MuiSvgIcon-root {
+  color: #fff;
+}
+
+.alert.alert-primary {
+  border-color: #dc5f9f;
+  background-color: transparent;
+  color: var(--color_level3);
+  /*background-color: $primaryColor;
+  color: #fff;
+  border-color: #fff;*/
+}
+
+.alert.alert-secondary {
+  border-color: #00b4cd;
+  background-color: transparent;
+  color: var(--color_level3);
+  /*background-color: $primaryColor;
+  color: #fff;
+  border-color: #fff;*/
+}
+
+.alert.alert-danger {
+  border-color: var(--color-red);
+  background-color: transparent;
+  color: var(--color_level3);
+}
+
+.mrf-btn {
+  background-color: transparent;
+  background: none;
+  margin-right: 0.31rem;
+}
+
+.mrf-btn.mrf-btn_blue {
+  color: #fff;
+  border: 1px solid;
+  border-color: var(--color-blue);
+}
+.mrf-btn.mrf-btn_blue:hover,
+.mrf-btn.mrf-btn_blue.active,
+.mrf-btn.mrf-btn_blue.active:hover {
+  color: #fff;
+  border: 1px solid;
+  border-color: var(--color-blue);
+  background-color: var(--color-blue);
+}
+
+.mrf-btn.mrf-btn_red {
+  color: #fff;
+  border: 1px solid;
+  border-color: var(--color-red);
+}
+.mrf-btn.mrf-btn_red:hover {
+  color: #fff;
+  border: 1px solid;
+  border-color: var(--color-red);
+  background-color: var(--color-red);
+}
+
+.right-selector {
+  display: flex;
+  flex-direction: row;
+  gap: 0.63rem;
+}
+
+.right-selector .right-selector__name {
+  flex-grow: 1;
+  max-width: 70%;
+}
+
+.rights-group {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 10px;
+  padding: 0.63rem;
+  margin-left: 1.88rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-toggle::after {
+  display: none;
+}
+
+.activation-status.activation-status--enabled {
+  color: #dc5f9f;
+}
+
+.activation-status.activation-status--disabled {
+  opacity: 0.5;
+  color: white;
+}
+
+.current-context-overload {
+  color: #dc5f9f;
+  font-weight: bold;
+}
+
+.izanami-checkbox {
+  cursor: pointer;
+  appearance: none;
+  margin-top: 0.63rem;
+}
+
+.izanami-checkbox:checked {
+  width: 2.19rem;
+  height: 1.38rem;
+  border-radius: 1.25rem;
+  display: flex;
+  background-color: #dc5f9f;
+  border: 1px solid #373735;
+  justify-content: flex-end;
+}
+
+.izanami-checkbox.izanami-checkbox--inline:checked,
+.izanami-checkbox.izanami-checkbox--inline:not(:checked) {
+  display: inline-flex;
+}
+
+.izanami-checkbox:checked:before {
+  content: "";
+  cursor: pointer;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 1px 0px 5px 0px rgba(0, 0, 0, 0.3);
+}
+
+.izanami-checkbox:not(:checked) {
+  width: 2.19rem;
+  height: 1.38rem;
+  border-radius: 1.25rem;
+  display: flex;
+  background-color: #e6e6e6;
+  border: 1px solid #373735;
+  justify-content: flex-start;
+}
+
+.izanami-checkbox:not(:checked)::before {
+  content: "";
+  background-color: #e6e6e6;
+  border-radius: 1.25rem;
+  cursor: pointer;
+  width: 1.25rem;
+  height: 1.25rem;
+  box-shadow: 1px 0px 5px 0px rgba(0, 0, 0, 0.3);
+}
+
+.izanami-checkbox:disabled:checked:before,
+.izanami-checkbox:disabled:not(:checked)::before,
+.izanami-checkbox:disabled {
+  cursor: default;
+  opacity: 0.5;
+  border: none;
+  border-color: #373735;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.25rem;
+  margin: 0.25rem;
+}
+
+input[type="time"] {
+  max-width: 120px;
+}
+
+.react-tooltip {
+  z-index: 1001;
+}
+
+.log-results-count {
+  color: var(--color_level3);
+}
+
+table .cm-merge-theme {
+  max-width: 73vw;
+}
+@media screen and (max-width: 992px) {
+  table .cm-merge-theme {
+    max-width: 85vw;
+  }
+}

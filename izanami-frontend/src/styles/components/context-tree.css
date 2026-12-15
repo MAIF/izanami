@@ -1,0 +1,44 @@
+.izanami-tree-node {
+  margin-top: 0.63rem;
+}
+
+.izanami-tree-node--child,
+.izanami-tree-node__form {
+  margin-left: 1.25rem;
+}
+
+.izanami-tree-node__link {
+  font-size: 1.25rem;
+}
+
+.izanami-tree-node .izanami-tree-node__link--inactive:hover,
+.izanami-tree-node .izanami-tree-node__link--inactive:visited {
+  color: inherit;
+  cursor: not-allowed;
+}
+
+.izanami-tree-node .izanami-tree-node__link--inactive:hover .icon-context,
+.izanami-tree-node .izanami-tree-node__link--inactive:visited .icon-context {
+  fill: var(--color_level1);
+}
+
+.izanami-tree-node--open {
+  position: relative;
+}
+
+.izanami-tree-node--open:after {
+  border-left: 1px solid grey;
+  content: "";
+  position: absolute;
+  left: 0.56rem;
+  bottom: 0;
+  top: 1.5rem;
+}
+
+.izanami-tree-node__actions {
+  padding: 0.13rem 0.19rem 0;
+}
+
+.izanami-tree-node__icon--inactive {
+  opacity: 0.5;
+}

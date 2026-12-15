@@ -8,7 +8,7 @@ export function ErrorMessage(props: { errors: object; name: string }) {
       name={props.name}
       render={({ message }) => {
         return (
-          <div className="error-message">
+          <div className="form-error-message">
             <i className="fa-solid fa-circle-exclamation" aria-hidden />
             {message ? <>&nbsp;{message}</> : <></>}
           </div>

@@ -1,0 +1,48 @@
+.nav > li > a {
+  transition-duration: 1s;
+  padding: 0.31rem 0.63rem 0.31rem 2.25rem;
+  position: relative;
+  display: block;
+  border-radius: 5px;
+}
+.nav > li > a:hover {
+  background-color: #9e9e9e;
+  color: #fff;
+}
+.nav > li > a:hover svg .icon-context {
+  fill: #fff;
+  transition-duration: 1s;
+}
+
+.nav > li > h3 > a {
+  padding: 0.31rem 0 0.31rem 1.88rem;
+  margin-left: -1.88rem;
+  display: block;
+  transition-duration: 1s;
+}
+.nav > li > h3 > a:focus,
+.nav > li > h3 > a:hover {
+  text-decoration: none;
+  background-color: #9e9e9e;
+  color: #fff;
+}
+
+.navbar-brand,
+.menu,
+a.navbar-brand:hover,
+a.navbar-brand:focus {
+  color: #fff;
+}
+
+.navbar-brand {
+  margin-right: 0rem;
+  min-height: 3.13rem;
+  display: flex;
+}
+
+.navbar-toggler {
+  font-size: 1rem;
+  border-color: #fff;
+  height: 1.88rem;
+  margin-top: 0.63rem;
+}

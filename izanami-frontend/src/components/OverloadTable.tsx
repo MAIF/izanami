@@ -151,22 +151,14 @@ export function OverloadTable(props: {
         );
 
         return (
-          <label
-            style={{
-              cursor: "pointer",
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-            }}
-          >
+          <label className="d-flex flex-row align-items-center feature-table__toggle">
             {hasUpdateRight && (
               <>
                 <input
                   checked={isEnabled ? true : false}
                   disabled={!hasUpdateRight}
                   type="checkbox"
-                  className="izanami-checkbox"
-                  style={{ marginTop: 0 }}
+                  className="izanami-checkbox mt-0"
                   aria-label={`${isEnabled ? "Disable" : "Enable"} ${feature.name}`}
                   onChange={() => {
                     const context = contextByPath.get(feature.path);
@@ -240,7 +232,9 @@ export function OverloadTable(props: {
                 &nbsp;
               </>
             )}
-            <span className={`activation-status ${isEnabled ? "enabled" : "disabled"}-status`}>
+            <span
+              className={`activation-status activation-status--${isEnabled ? "enabled" : "disabled"}`}
+            >
               {isEnabled ? "Enabled" : "Disabled"}
             </span>
           </label>

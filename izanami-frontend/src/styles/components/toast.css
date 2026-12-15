@@ -1,0 +1,30 @@
+.toast-notification {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5);
+  max-width: 500px;
+}
+
+.toast-notification--error {
+  color: var(--color-red);
+}
+
+.toast-notification--success {
+  border: 3px solid var(--color-green);
+}
+
+.toast-notification--success .toast-notification__icon {
+  color: var(--color-green);
+}
+
+.toast-notification--error .toast-notification__dismiss {
+  --bs-btn-color: var(--color-red);
+  --bs-btn-hover-color: var(--color-red);
+  --bs-btn-hover-border-color: var(--color-red);
+  --bs-btn-active-color: var(--color-red);
+}
+
+.toast-notification--success .toast-notification__dismiss {
+  --bs-btn-color: var(--color-green);
+  --bs-btn-hover-color: var(--color-green);
+  --bs-btn-hover-border-color: var(--color-green);
+  --bs-btn-active-color: var(--color-green);
+}

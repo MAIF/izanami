@@ -66,7 +66,7 @@ export function ExistingFeatureTestForm(props: {
       <div className="position-relative">
         <div className="position-absolute top-0 end-0 px-3">
           <button
-            className="btn btn-danger-light btn-lg"
+            className="btn btn--danger-light btn-lg"
             aria-label="Close test feature form"
             onClick={() => props?.cancel?.()}
           >
@@ -95,7 +95,7 @@ export function ExistingFeatureTestForm(props: {
               <div className="col-10">
                 <h4>Test feature</h4>
                 <div className="d-flex">
-                  <div style={{ width: "45%" }}>
+                  <div className="feature-test__column">
                     <div className="row ">
                       <label>
                         Context
@@ -141,8 +141,7 @@ export function ExistingFeatureTestForm(props: {
                           render={({ field: { onChange, value } }) => {
                             return (
                               <input
-                                style={{ width: "100%" }}
-                                className="form-control"
+                                className="form-control w-100"
                                 defaultValue={format(new Date(), "yyyy-MM-dd'T'HH:mm")}
                                 value={value ? format(value, "yyyy-MM-dd'T'HH:mm") : ""}
                                 onChange={(e) => {
@@ -218,21 +217,10 @@ export function ExistingFeatureTestForm(props: {
                       </label>
                     </div>
                   </div>
-                  <div
-                    className="d-flex align-items-center justify-content-center"
-                    style={{ width: "10%" }}
-                  >
-                    <div
-                      style={{
-                        borderRight: "2px solid var(--color_level2)",
-                        height: "100%",
-                      }}
-                    />
+                  <div className="d-flex align-items-center justify-content-center feature-test__separator">
+                    <div className="feature-test__separator-line" />
                   </div>
-                  <div
-                    style={{ width: "45%" }}
-                    className="d-flex flex-column justify-content-center"
-                  >
+                  <div className="d-flex flex-column justify-content-center feature-test__column">
                     <div className="row justify-content-center align-items-center">
                       <label>
                         Result

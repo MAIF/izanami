@@ -1,0 +1,177 @@
+.btn {
+  --bs-btn-color: var(--color_level2);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: var(--color_level3);
+  --bs-btn-hover-bg: var(--bg-color_level3);
+  --bs-btn-active-color: var(--color_level2);
+  --bs-btn-active-bg: transparent;
+  --bs-btn-disabled-color: var(--color_level2);
+  --bs-btn-disabled-bg: transparent;
+  background-color: transparent;
+  margin-right: 0.31rem;
+  color: var(--color_level2);
+}
+.btn:hover {
+  background-color: var(--bg-color_level3);
+  color: var(--color_level3);
+}
+
+.search-button {
+  border: 1px solid #5cb85c;
+  background: none;
+  margin: 0.13rem 0.13rem 0.13rem 0.13rem;
+}
+.search-button.active {
+  background: #5cb85c;
+}
+
+.input-group-btn:last-child > .btn,
+.input-group-btn:last-child > .btn-group {
+  margin-left: 0.25rem;
+}
+
+.input-group-btn:last-child > .btn {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.input-group-btn:last-child > .btn:not(:last-child):not(.dropdown-toggle) {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.btn-primary {
+  border: 1px solid;
+  border-color: var(--color-primary);
+}
+.btn-primary:hover,
+.btn-primary.active,
+.btn-primary.active:hover {
+  border: 1px solid;
+  border-color: var(--color-primary);
+}
+.btn-primary:disabled,
+.btn-primary.disabled {
+  border: 1px solid;
+  border-color: var(--color-primary);
+  background-color: transparent;
+}
+
+.btn-secondary {
+  border: 1px solid;
+  border-color: var(--color-blue);
+}
+.btn-secondary:hover,
+.btn-secondary.active,
+.btn-secondary.active:hover {
+  border: 1px solid;
+  border-color: var(--color-blue);
+}
+.btn-secondary:disabled,
+.btn-secondary.disabled {
+  border: 1px solid;
+  border-color: var(--color-blue);
+  background-color: transparent;
+}
+
+.btn-danger {
+  border: 1px solid;
+  border-color: var(--color-red);
+}
+.btn-danger:hover {
+  border: 1px solid;
+  border-color: var(--color-red);
+}
+
+.btn--danger-light {
+  border: none;
+  border-color: none;
+}
+.btn--danger-light:hover {
+  border: none;
+  border-color: var(--color-red);
+}
+
+.input-group-btn.crud-actions .btn:disabled {
+  cursor: not-allowed;
+}
+.input-group-btn.crud-actions .btn-primary:not(.active) {
+  background: none;
+}
+
+.btn-default.disabled,
+.btn-default.disabled:hover {
+  color: #e6e6e6;
+  text-shadow: none;
+  background-color: transparent;
+}
+
+.environment-prod,
+.environment-prod:hover {
+  color: #fff;
+  background-color: var(--color-green);
+  width: 80px;
+  border-color: var(--color-green);
+  margin-bottom: 0.06rem;
+}
+
+.environment-preprod,
+.environment-preprod:hover {
+  color: #fff;
+  background-color: var(--color-blue);
+  width: 80px;
+  border-color: var(--color-blue);
+  margin-bottom: 0.06rem;
+}
+
+.environment-experiments,
+.environment-experiments:hover {
+  color: #fff;
+  background-color: #dc5f9f;
+  width: 80px;
+  border-color: #dc5f9f;
+  margin-bottom: 0.06rem;
+}
+
+.btn--refresh {
+  background-color: #373735;
+  border-color: #e6e6e6;
+  color: #e6e6e6;
+  background-image: none;
+  margin-left: 0.63rem;
+  padding: 0.19rem 0.31rem 0 0.31rem;
+  text-shadow: none;
+}
+
+.search-button {
+  margin-left: 0.63rem;
+}
+
+.btn.tree-open-all,
+.tree-open-button {
+  color: #fff;
+}
+.btn.tree-open-all :hover,
+.tree-open-button :hover {
+  color: #e6e6e6;
+}
+
+.btn-group-xs > .btn {
+  padding: 0.25rem 0.4rem;
+  font-size: 0.875rem;
+  line-height: 0.875;
+  border-radius: 0.2rem;
+}
+
+.breadcrumb-button {
+  display: block;
+}
+
+@media only screen and (max-width: 767px) {
+  .config-update > .btn {
+    margin-bottom: 0.63rem;
+  }
+  .search-button {
+    margin-left: 0;
+    margin-top: 0.63rem;
+  }
+}
