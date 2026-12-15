@@ -3,7 +3,11 @@
 }
 
 .feature-table__name-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .feature-table__toggle {
@@ -23,7 +27,7 @@
 .string-icon__path {
   font-style: oblique;
   font-weight: bold;
-  font-size: 5.64444px;
+  font-size: 0.35rem;
   font-family: Helvetica;
   stroke-width: 0.264583;
 }
