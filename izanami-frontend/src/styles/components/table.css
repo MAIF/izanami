@@ -12,6 +12,11 @@
 .table__cell {
   vertical-align: middle;
 }
+
+.table__cell--sortable {
+  cursor: pointer;
+}
+
 .table__cell--selection {
   width: 2.81rem;
 }
