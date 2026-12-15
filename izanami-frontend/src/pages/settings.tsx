@@ -193,8 +193,7 @@ function ConfigurationForm(props: {
   return (
     <FormProvider {...methods}>
       <form
-        style={{ maxWidth: "700px" }}
-        className="container m-0 fieldset-form"
+        className="container m-0 form-fieldset settings__form"
         onSubmit={handleSubmit((data) => {
           let valid = true;
           const isEmailValid = yup.string().email().isValidSync(data.originEmail);
@@ -304,8 +303,7 @@ function ConfigurationForm(props: {
               {...register("anonymousReporting")}
               id="anonymousReporting"
               type="checkbox"
-              className="izanami-checkbox"
-              style={{ marginTop: 0 }}
+              className="izanami-checkbox mt-0"
             />
           </div>
         </div>
@@ -321,7 +319,7 @@ function ConfigurationForm(props: {
           title={"Anonymous statistics"}
           visible={true}
           onClose={() => setResultStats({ state: "INITIAL" })}
-          style={{ maxHeight: "50vh", overflowY: "auto" }}
+          bodyClassName="settings__statistics"
           isLoading={false}
         >
           {resultStats.state === "PENDING" ? (
@@ -355,7 +353,7 @@ function MailJetFormV2() {
 
   return (
     <>
-      <fieldset>
+      <fieldset className="form-fieldset__group">
         <legend>Mailjet configuration</legend>
         <div className="row">
           <label className="col-12">
@@ -420,7 +418,7 @@ function MailGunFormV2() {
 
   return (
     <>
-      <fieldset>
+      <fieldset className="form-fieldset__group">
         <legend>MailGun configuration</legend>
         <div className="row">
           <label className="col-10">
@@ -480,7 +478,7 @@ function SMTPFormV2() {
   const isCurrentConfigurationUsingSMTP = defaultValues?.mailerConfiguration?.mailer === "SMTP";
 
   return (
-    <fieldset>
+    <fieldset className="form-fieldset__group">
       <legend>SMTP configuration</legend>
       <div className="row">
         <label className="col-12">
@@ -665,7 +663,7 @@ function OIDCForm() {
 
       <h2 className="mt-3">OIDC</h2>
 
-      <div className="accordion accordion-darker mt-3" id={`oidc-accordion`}>
+      <div className="accordion accordion--darker mt-3" id={`oidc-accordion`}>
         <div className="accordion-item">
           <h3 className="accordion-header">
             <button
@@ -678,8 +676,8 @@ function OIDCForm() {
             >
               OIDC Configuration{" "}
               <span
-                className={`badge rounded-pill text-bg-${
-                  isOIDCEnabled ? "success" : "danger"
+                className={`badge rounded-pill status-badge status-badge--${
+                  isOIDCEnabled ? "enabled" : "disabled"
                 } ms-2`}
               >
                 {isOIDCEnabled ? "ENABLED" : "DISABLED"}
@@ -696,13 +694,13 @@ function OIDCForm() {
           >
             <div className="accordion-body">
               {preventOAuthModification && (
-                <p className="error-message d-flex align-items-center gap-2">
+                <p className="form-error-message d-flex align-items-center gap-2">
                   <i className="fas fa-warning" />
                   The configuration is loaded from your environment variables and cannot be edited
                   until you remove them.
                 </p>
               )}
-              <fieldset disabled={preventOAuthModification}>
+              <fieldset className="form-fieldset__group" disabled={preventOAuthModification}>
                 <div className="row">
                   <label>
                     Enable OIDC authentication
@@ -977,7 +975,7 @@ function OIDCForm() {
         </div>
       </div>
 
-      <div className="accordion accordion-darker mt-3" id="default-accordion">
+      <div className="accordion accordion--darker mt-3" id="default-accordion">
         <div className="accordion-item">
           <h3 className="accordion-header">
             <button
@@ -1045,12 +1043,12 @@ function RightByRoleSelector(props: {
     return (
       <>
         {readOnly.readOnly && (
-          <p className="error-message d-flex align-items-center gap-2">
+          <p className="form-error-message d-flex align-items-center gap-2">
             <i className="fas fa-warning" />
             {readOnly.cause}
           </p>
         )}
-        <fieldset disabled={readOnly.readOnly}>
+        <fieldset className="form-fieldset__group" disabled={readOnly.readOnly}>
           {Object.entries(rights)
             .toSorted(([role1, _right1], [role2, _right2]) => {
               if (role1 === "") {
@@ -1107,9 +1105,8 @@ function RightByRoleSelector(props: {
                       <label className="d-flex flex-row align-items-center">
                         Admin&nbsp;
                         <input
-                          style={{ marginTop: 0 }}
                           type="checkbox"
-                          className="izanami-checkbox"
+                          className="izanami-checkbox mt-0"
                           checked={right.admin}
                           onChange={(e) => {
                             const newAdmin = e.target.checked;
@@ -1129,8 +1126,8 @@ function RightByRoleSelector(props: {
                         &nbsp;
                         <input
                           type="checkbox"
-                          className="izanami-checkbox"
-                          style={{ marginTop: 0 }}
+                          className="izanami-checkbox mt-0"
+
                           checked={right?.adminAllowed}
                           onChange={(e) => {
                             const newAdminAllowed = e.target.checked;
@@ -1208,8 +1205,7 @@ function RightByRoleSelector(props: {
                   }}
                 />
                 <button
-                  style={{ marginTop: "1rem", float: "right" }}
-                  className="btn btn-primary"
+                  className="btn btn-primary mt-3 float-end"
                   onClick={() => {
                     if (creatingRole.value) {
                       const newRights = {
@@ -1228,8 +1224,7 @@ function RightByRoleSelector(props: {
                   Create role
                 </button>
                 <button
-                  style={{ marginTop: "1rem", float: "right" }}
-                  className="btn btn-danger"
+                  className="btn btn-danger mt-3 float-end"
                   onClick={() => {
                     setCreatingRole({ creating: false });
                   }}
@@ -1243,6 +1238,6 @@ function RightByRoleSelector(props: {
       </>
     );
   } else {
-    return <div className="error-message">Failed to fetch tenant list</div>;
+    return <div className="form-error-message">Failed to fetch tenant list</div>;
   }
 }

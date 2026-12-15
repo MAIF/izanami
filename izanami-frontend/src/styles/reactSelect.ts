@@ -10,35 +10,18 @@ export const customStyles: object = {
     if (isSelected) {
       return {
         ...provided,
-        backgroundColor: isDisabled
-          ? null
-          : isSelected
-            ? "var(--bg-color_level1)  !important"
-            : isFocused
-              ? "var(--bg-color_level1) !important"
-              : null,
-        color: isSelected
-          ? "var(--color_level1) !important"
-          : isFocused
-            ? "var(--color_level1) !important"
-            : "8C8C8B !important",
+        backgroundColor: isDisabled ? null : "var(--bg-color_level1)",
+        color: "var(--color_level1)",
+        ...(!isDisabled && { ":active": { backgroundColor: "var(--bg-color_level1)" } }),
       };
     } else {
       return {
         ...provided,
         cursor: isDisabled ? "not-allowed" : "pointer",
-        backgroundColor: isDisabled
-          ? null
-          : isSelected
-            ? "var(--bg-color_level3) !important"
-            : isFocused
-              ? "var(--bg-color_level2)  !important"
-              : null,
-        color: isSelected
-          ? "var(--color_level1) !important"
-          : isFocused
-            ? "var(--color_level1) !important"
-            : "8C8C8B !important",
+        backgroundColor: !isDisabled && isFocused ? "var(--bg-color_level2)" : null,
+        color: isFocused ? "var(--color_level1)" : "inherit",
+        ...(!isDisabled &&
+          isFocused && { ":active": { backgroundColor: "var(--bg-color_level2)" } }),
       };
     }
   },
@@ -46,7 +29,7 @@ export const customStyles: object = {
     if (isDisabled) {
       return {
         ...styles,
-        backgroundColor: "var(--bg-color_level3) !important",
+        backgroundColor: "var(--bg-color_level3)",
       };
     } else {
       return styles;
@@ -56,7 +39,7 @@ export const customStyles: object = {
     if (isDisabled) {
       return {
         ...styles,
-        color: "var(--bg-color_level3) !important",
+        color: "var(--bg-color_level3)",
       };
     } else {
       return styles;
@@ -66,50 +49,52 @@ export const customStyles: object = {
   container: (styles: object) => ({ ...styles }),
   control: (styles: object, { isDisabled }: { isDisabled: boolean }) => ({
     ...styles,
-    backgroundColor: isDisabled
-      ? "var(--bg-color_level2) !important"
-      : "var(--bg-color_level3) !important",
-    color: "var(--color_level3) !important",
+    backgroundColor: isDisabled ? "var(--bg-color_level2)" : "var(--bg-color_level3)",
+    color: "var(--color_level3)",
     border: isDisabled ? "1px solid var(--bg-color_level3)" : "none",
+  }),
+  input: (styles: object) => ({
+    ...styles,
+    color: "var(--color_level3)",
   }),
   menu: (styles: object) => ({
     ...styles,
-    backgroundColor: "var(--bg-color_level3) !important",
-    color: "var(--color_level3) !important",
+    backgroundColor: "var(--bg-color_level3)",
+    color: "var(--color_level3)",
     zIndex: 110,
     border: "1px solid #545452",
   }),
   placeholder: (styles: object, { isDisabled }: { isDisabled: boolean }) => ({
     ...styles,
-    color: isDisabled ? "var(--color_level2) !important" : "var(--color_level3) !important",
+    color: isDisabled ? "var(--color_level2)" : "var(--color_level3)",
     fontStyle: "italic",
   }),
   noOptionsMessage: (styles: object) => ({
     ...styles,
-    color: "var(--color_level3) !important",
+    color: "var(--color_level3)",
   }),
   singleValue: (provided: object, { isDisabled }: { isDisabled: boolean }) => ({
     ...provided,
-    color: isDisabled ? "var(--color_level1) !important" : "var(--color_level3) !important",
+    color: isDisabled ? "var(--color_level1)" : "var(--color_level3)",
     backgroundColor: null,
   }),
   multiValue: (styles: object) => {
     return {
       ...styles,
-      backgroundColor: "var(--bg-color_level3) !important",
+      backgroundColor: "var(--bg-color_level3)",
     };
   },
   multiValueLabel: (styles: object, { data }: any) => ({
     ...styles,
     color: data.color,
-    backgroundColor: "var(--bg-color_level2) !important",
+    backgroundColor: "var(--bg-color_level2)",
   }),
   multiValueRemove: (styles: object) => ({
     ...styles,
-    backgroundColor: "var(--bg-color_level2) !important",
+    backgroundColor: "var(--bg-color_level2)",
     ":hover": {
-      backgroundColor: "#D5443F !important",
-      color: "#FFF !important",
+      backgroundColor: "#D5443F",
+      color: "#FFF",
     },
   }),
 };

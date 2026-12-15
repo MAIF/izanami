@@ -117,8 +117,10 @@ export function WebHooks(props: { tenant: string }) {
           />
         )}
         {!creating && webhookQuery.data.length === 0 && (
-          <div className="item-block">
-            <div className="item-text">There is no webhooks you can see for this tenant.</div>
+          <div className="empty-state">
+            <div className="empty-state__text">
+              There is no webhooks you can see for this tenant.
+            </div>
             {hasTenantWriteLevel && (
               <button
                 type="button"
@@ -147,7 +149,7 @@ export function WebHooks(props: { tenant: string }) {
                 accessorKey: "enabled",
                 cell: (info: any) =>
                   info.getValue() ? (
-                    <span className="activation-status enabled-status">Enabled</span>
+                    <span className="activation-status activation-status--enabled">Enabled</span>
                   ) : (
                     <span className="activation-status">Disabled</span>
                   ),
@@ -214,7 +216,7 @@ export function WebHooks(props: { tenant: string }) {
                       {features.map(({ project, name, id }) => (
                         <div key={id} className="mt-1">
                           <Link to={`/tenants/${tenant}/projects/${project}`}>
-                            <button className="btn btn-sm btn-primary" style={{ marginRight: 0 }}>
+                            <button className="btn btn-sm btn-primary me-0">
                               {name}&nbsp; (
                               <i className="fas fa-building" aria-hidden /> {project})
                             </button>
@@ -410,7 +412,7 @@ function WebHookCreationForm(props: {
     return <div>Failed to fetch projects for this tenant</div>;
   } else if (projectQuery.data) {
     return (
-      <div className="sub_container anim__rightToLeft">
+      <div className="sub-container animation-right-to-left">
         <h4>Create new webhook</h4>
         <Form
           schema={{
@@ -668,7 +670,7 @@ function WebHookCreationForm(props: {
             <div className="d-flex justify-content-end mt-3">
               <button
                 type="button"
-                className="btn btn-danger-light m-2"
+                className="btn btn--danger-light m-2"
                 onClick={() => props.cancel()}
               >
                 Cancel

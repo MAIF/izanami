@@ -181,10 +181,7 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
     completeColumns.unshift({
       id: "select",
       header: ({ table }) => (
-        <div
-          className="d-flex justify-content-center align-items-center h-100"
-          style={{ width: "16px", position: "relative" }}
-        >
+        <div className="d-flex justify-content-center align-items-center h-100 table__selection">
           <IndeterminateCheckbox
             {...{
               checked: table.getIsAllRowsSelected(),
@@ -201,14 +198,8 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
           return <></>;
         }
         return (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <div style={{ width: "16px", height: "16px", position: "relative" }}>
+          <div className="d-flex justify-content-center align-items-center">
+            <div className="table__selection table__selection--row">
               <IndeterminateCheckbox
                 {...{
                   checked: row.getIsSelected(),
@@ -266,9 +257,12 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} aria-label="headers">
               {headerGroup.headers.map((header, index) => {
-                let className = "col";
+                let className = "col table__cell table__cell--header";
+                if (index === 0 && selectableRows) {
+                  className += " table__cell--selection";
+                }
                 if (header.column.getCanSort()) {
-                  className += " sortable";
+                  className += " table__cell--sortable";
                 }
                 let sortIcon = <></>;
                 const sorted = header.column.getIsSorted();
@@ -289,8 +283,9 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
                     style={{
                       maxWidth: header.column.columnDef.maxSize,
                       minWidth: header.column.columnDef.minSize,
-                      width: `${header.column.columnDef.size}%`,
-                      ...(index == 0 && selectableRows ? { width: "45px" } : {}),
+                      ...(!(index === 0 && selectableRows) && {
+                        width: `${header.column.columnDef.size}%`,
+                      }),
                     }}
                   >
                     <div
@@ -298,7 +293,7 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
                         index == 0 && selectableRows
                           ? "justify-content-center align-items-center"
                           : header.column.getCanFilter()
-                            ? "filterable"
+                            ? "table__filterable"
                             : ""
                       }`}
                     >
@@ -320,7 +315,7 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
             </tr>
           ))}
         </thead>
-        <tbody>
+        <tbody className="table__body">
           <>
             {table.getRowModel().rows.length > 0 ? (
               table.getRowModel().rows.map((row) => (
@@ -329,17 +324,13 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
                     {row.getVisibleCells().map((cell, index, arr) => {
                       if (selectableRows ? index == 1 : index === 0) {
                         return (
-                          <th
-                            scope="row"
-                            key={cell.id}
-                            style={selectableRows ? { verticalAlign: "middle" } : {}}
-                          >
+                          <th scope="row" key={cell.id} className="table__cell">
                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                           </th>
                         );
                       } else if (hasActionColumn && index === arr.length - 1) {
                         return (
-                          <td scope="row" key={cell.id} style={{ paddingLeft: "0" }}>
+                          <td scope="row" key={cell.id} className="table__cell ps-0">
                             <div className="d-flex flex-row justify-content-end align-items-center">
                               {flexRender(cell.column.columnDef.cell, cell.getContext())}
                             </div>
@@ -347,7 +338,7 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
                         );
                       }
                       return (
-                        <td key={cell.id}>
+                        <td key={cell.id} className="table__cell">
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         </td>
                       );
@@ -355,8 +346,8 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
                   </tr>
                   {activeCustomAction.has(idAccessor(row.original!)) && (
                     <tr key={`${row.id}-${activeCustomAction.get(idAccessor(row.original!))}`}>
-                      <td colSpan={completeColumns.length}>
-                        <div className="sub_container">
+                      <td colSpan={completeColumns.length} className="table__cell">
+                        <div className="sub-container">
                           {renderActionForm(extractAction(row), (customRowAction) => {
                             return customRowAction.customForm?.(row.original, () => {
                               setActiveCustomAction((current) => {
@@ -372,8 +363,8 @@ export function GenericTable<T extends RowData>(props: TProps<T>) {
                 </>
               ))
             ) : (
-              <tr style={{ height: "100px", fontSize: "1.3rem" }}>
-                <td colSpan={completeColumns.length} className="text-center">
+              <tr className="table__empty-row">
+                <td colSpan={completeColumns.length} className="table__cell text-center">
                   No items yet
                 </td>
               </tr>
@@ -483,7 +474,7 @@ function Filter({ column }: { column: Column<any>; table: Table<any> }) {
     <input
       value={column.getFilterValue() as string}
       type="text"
-      className="table-filter"
+      className="table__filter"
       onChange={(e) => column.setFilterValue(e.target.value)}
     />
   );
@@ -516,7 +507,7 @@ function IndeterminateCheckbox({
         type="checkbox"
         ref={ref}
         checked
-        className={className + " cursor-pointer checkbox-rounded"}
+        className={className + " rounded-checkbox rounded-checkbox--table"}
         id={id}
         {...rest}
       />

@@ -12,7 +12,7 @@ export function ProjectAudit() {
         return (
           <label className="col-12 col-xl-6 mb-4">
             Features
-            <div style={{ width: "100%" }}>
+            <div className="w-100">
               <FeatureSelector
                 defaultValue={defaultValue?.features}
                 project={project}

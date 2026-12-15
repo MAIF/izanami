@@ -52,7 +52,7 @@ const columns: ColumnDef<PersonnalAccessToken>[] = [
           <>
             Global rights
             {token.globalRights.length > 0 && (
-              <ul style={{ marginBottom: "0.5rem" }}>
+              <ul className="mb-2">
                 {token.globalRights.map((globalRight, index) => (
                   <li key={index}>{globalRight}</li>
                 ))}
@@ -68,7 +68,7 @@ const columns: ColumnDef<PersonnalAccessToken>[] = [
                     </button>
                   </Link>{" "}
                   <br />
-                  <ul style={{ marginBottom: 0 }}>
+                  <ul className="mb-0">
                     {rights.map((r, index) => (
                       <li key={index}>{r}</li>
                     ))}
@@ -221,7 +221,7 @@ export function TokensTable(props: { user: string }) {
       />
     );
   } else if (tokenQuery.error) {
-    return <div className="error-message">Failed to fetch personnal acess tokens</div>;
+    return <div className="form-error-message">Failed to fetch personnal acess tokens</div>;
   } else {
     return <Loader message="Loading personnal access tokens" />;
   }

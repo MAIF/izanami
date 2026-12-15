@@ -40,7 +40,7 @@ type FormProps<DataType> = {
 
 export function Form<T extends TBaseObject>(props: FormProps<T>) {
   const [loading, setLoading] = React.useState(false);
-  const { onSubmit, schema, ...rest } = props;
+  const { onSubmit, schema, className, ...rest } = props;
 
   const newSchema = Object.entries(schema ?? {})
     .map(([key, value]) => {
@@ -87,28 +87,22 @@ export function Form<T extends TBaseObject>(props: FormProps<T>) {
   return (
     <MaifReactForm
       schema={newSchema}
+      className={["izanami-form", className].filter(Boolean).join(" ")}
       footer={({ valid }: { valid: () => void }) => {
         return (
           <div className="d-flex justify-content-end pt-3">
             {props.onClose && (
               <button
                 type="button"
-                className="btn btn-danger-light m-2"
+                className="btn btn--danger-light m-2"
                 onClick={() => props?.onClose?.()}
               >
                 Cancel
               </button>
             )}
             {loading ? (
-              <div
-                style={{
-                  display: "flex",
-                  width: "75px",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <div style={{ width: "30px", height: "30px" }}>
+              <div className="form-loader">
+                <div className="form-loader__indicator">
                   <Loader />
                 </div>
               </div>

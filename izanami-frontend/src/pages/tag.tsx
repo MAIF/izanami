@@ -128,7 +128,7 @@ function ProjectInput() {
                   }))}
                 />
                 {fieldState.invalid && fieldState?.error?.type === "required" && (
-                  <div className="error-message">
+                  <div className="form-error-message">
                     <i className="fa-solid fa-circle-exclamation" aria-hidden />
                     &nbsp;Project is required
                   </div>

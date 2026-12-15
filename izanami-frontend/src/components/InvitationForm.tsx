@@ -62,7 +62,7 @@ export function InvitationForm(props: InvitationProps) {
             level: data.level,
           }),
         )}
-        className="d-flex flex-column sub_container anim__rightToLeft mb-2"
+        className="d-flex flex-column sub-container animation-right-to-left mb-2"
       >
         <h4>Invite new users</h4>
         <label>
@@ -118,7 +118,11 @@ export function InvitationForm(props: InvitationProps) {
           <ErrorMessage errors={errors} name="level" />
         </label>
         <div className="d-flex justify-content-end">
-          <button type="button" className="btn btn-danger-light m-2" onClick={() => props.cancel()}>
+          <button
+            type="button"
+            className="btn btn--danger-light m-2"
+            onClick={() => props.cancel()}
+          >
             Cancel
           </button>
           <button className="btn btn-primary m-2" type="submit">

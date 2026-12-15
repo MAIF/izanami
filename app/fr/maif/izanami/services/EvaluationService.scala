@@ -4,7 +4,6 @@ import fr.maif.izanami.datastores.FeaturesDatastore
 import fr.maif.izanami.models.*
 import fr.maif.izanami.models.features.*
 import fr.maif.izanami.services.EvaluationService.{
-  isFeatureRuleActive,
   isLegacyConditionActive,
   logger
 }

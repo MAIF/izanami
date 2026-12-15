@@ -234,7 +234,7 @@ function OperationTransferForm(props: {
         footer={({ valid }: { valid: () => void }) => {
           return (
             <div className="d-flex justify-content-end">
-              <button type="button" className="btn btn-danger-light m-2" onClick={cancel}>
+              <button type="button" className="btn btn--danger-light m-2" onClick={cancel}>
                 Cancel
               </button>
               <button className="btn btn-primary m-2" onClick={valid}>
@@ -541,7 +541,7 @@ function FeatureUrl(props: { context?: string; tenant: string; feature: TLightFe
             To craft more complete client queries, use{" "}
             <a href={`/tenants/${tenant}/query-builder`}>the query builder</a>.
           </span>
-          <label style={{ width: "100%" }}>
+          <label className="w-100">
             Context (optional)
             <Select
               defaultValue={context ? { label: context, value: context } : undefined}
@@ -791,13 +791,7 @@ function OverloadDetails(props: { feature: TLightFeature; cancel: () => void }) 
                         isDisabled: !isAllowed,
                         value: path,
                         label: (
-                          <span
-                            style={{
-                              display: "flex",
-                              gap: "5px",
-                              alignItems: "center",
-                            }}
-                          >
+                          <span className="context-label">
                             {path}
                             {context.global && <GlobalContextIcon />}
                             {context.protected && (
@@ -862,12 +856,7 @@ function Pill({
     <span
       role={isButton ? "button" : "generic"}
       aria-label={ariaLabel}
-      className={`top-10 align-self-start badge rounded-pill bg-primary-outline ${borderStyle}`}
-      style={{
-        color: "var(--color-level-3)",
-        marginTop: "-0.5rem",
-        cursor: isButton ? "pointer" : "auto",
-      }}
+      className={`top-10 align-self-start badge rounded-pill badge--primary-outline feature-pill ${isButton ? "feature-pill--button" : ""} ${borderStyle}`}
       data-tooltip-id="pill_tooltip"
       data-tooltip-content={tooltip}
       data-tooltip-place="top"
@@ -955,7 +944,7 @@ export function FeatureTable(props: {
   const displayFeature = (feature: TLightFeature) => {
     return (
       <>
-        <span style={{ textOverflow: "ellipsis" }}>{feature.name}</span>
+        <span className="feature-table__name-text">{feature.name}</span>
         {feature.stale && (
           <Pill
             criticity="warning"
@@ -981,16 +970,13 @@ export function FeatureTable(props: {
 
         if (contextQueries.some((q) => q.isLoading)) {
           return (
-            <div
-              className="d-flex justify-start align-items-center"
-              style={{ wordBreak: "break-all" }}
-            >
+            <div className="d-flex justify-start align-items-center feature-table__name">
               {featureNameBase}
             </div>
           );
         } else if (contextQueries.some((q) => q.isError)) {
           return (
-            <div className="d-flex align-items-center" style={{ wordBreak: "break-all" }}>
+            <div className="d-flex align-items-center feature-table__name">
               <div className="d-flex py-2">
                 {featureNameBase}
                 <Pill tooltip="Failed to fetch overloads" criticity={"error"}>
@@ -1009,16 +995,13 @@ export function FeatureTable(props: {
 
           if (!maybeContexts || maybeContexts.length === 0) {
             return (
-              <div
-                className="d-flex justify-start align-items-center"
-                style={{ wordBreak: "break-all" }}
-              >
+              <div className="d-flex justify-start align-items-center feature-table__name">
                 {featureNameBase}
               </div>
             );
           } else {
             return (
-              <div className="d-flex align-items-center" style={{ wordBreak: "break-all" }}>
+              <div className="d-flex align-items-center feature-table__name">
                 <div className="d-flex py-2">
                   {featureNameBase}
                   <Pill
@@ -1049,10 +1032,7 @@ export function FeatureTable(props: {
       cell: (props: { row: Row<any> }) => {
         const feature = props.row.original;
         return (
-          <div
-            className="d-flex justify-start align-items-center"
-            style={{ wordBreak: "break-all" }}
-          >
+          <div className="d-flex justify-start align-items-center feature-table__name">
             {displayFeature(feature)}
           </div>
         );
@@ -1077,22 +1057,14 @@ export function FeatureTable(props: {
         );
 
         return (
-          <label
-            style={{
-              cursor: "pointer",
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-            }}
-          >
+          <label className="d-flex flex-row align-items-center feature-table__toggle">
             {hasUpdateRight && (
               <>
                 <input
                   checked={isEnabled ? true : false}
                   disabled={!hasUpdateRight}
                   type="checkbox"
-                  className="izanami-checkbox"
-                  style={{ marginTop: 0 }}
+                  className="izanami-checkbox mt-0"
                   aria-label={`${isEnabled ? "Disable" : "Enable"} ${feature.name}`}
                   onChange={() => {
                     const contexts = contextQueries.flatMap((q) => q.data ?? []);
@@ -1151,7 +1123,9 @@ export function FeatureTable(props: {
                 &nbsp;
               </>
             )}
-            <span className={`activation-status ${isEnabled ? "enabled" : "disabled"}-status`}>
+            <span
+              className={`activation-status activation-status--${isEnabled ? "enabled" : "disabled"}`}
+            >
               {isEnabled ? "Enabled" : "Disabled"}
             </span>
           </label>
@@ -1465,7 +1439,7 @@ export function FeatureTable(props: {
       },
       customForm: (datum: TLightFeature, cancel: () => void) => {
         return (
-          <div className="anim__rightToLeft">
+          <div className="animation-right-to-left">
             <h4>Duplicate feature</h4>
             <FeatureForm
               defaultValue={datum}
@@ -1494,7 +1468,7 @@ export function FeatureTable(props: {
       },
       customForm: (datum: TLightFeature, cancel: () => void) => {
         return (
-          <div className="anim__rightToLeft">
+          <div className="animation-right-to-left">
             <h4>Transfer to another project</h4>
             <TransferForm
               project={datum.project!}
@@ -1772,11 +1746,7 @@ export function FeatureTable(props: {
                   forbiddenOverloadToDelete.size > 0
                 ) {
                   return askConfirmation(
-                    <div
-                      style={{
-                        padding: "0.5rem",
-                      }}
-                    >
+                    <div className="p-2">
                       {bulkOperation === "Delete" ? "Deleting" : "Transfering"} these features would
                       cause deletion of overload for the following protected contexts :
                       <ul>

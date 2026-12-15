@@ -64,8 +64,8 @@ export function Menu(props: {
           <li className="w-100">
             {tenantsQuery.data.length > 1 || !tenant ? (
               <>
-                <h3>
-                  <i className="fas fa-cloud" aria-hidden></i> Tenant
+                <h3 className="sidebar__heading">
+                  <i className="sidebar__icon fas fa-cloud" aria-hidden></i> Tenant
                 </h3>
                 <div>
                   <Select
@@ -85,8 +85,8 @@ export function Menu(props: {
                 </div>
               </>
             ) : (
-              <h3>
-                <i className="fas fa-cloud" aria-hidden></i> {tenant}
+              <h3 className="sidebar__heading">
+                <i className="sidebar__icon fas fa-cloud" aria-hidden></i> {tenant}
               </h3>
             )}
           </li>
@@ -96,13 +96,13 @@ export function Menu(props: {
                 <li
                   className={
                     matchPath({ path: "/tenants/:tenant/" }, props?.location?.pathname || "")
-                      ? "active mt-2 w-100"
-                      : "inactive mt-2 w-100"
+                      ? "active sidebar__item sidebar__item--active mt-2 w-100"
+                      : "sidebar__item mt-2 w-100"
                   }
                 >
                   <>
-                    <NavLink to={`/tenants/${tenant}/`} className={() => ""}>
-                      <i className="ms-2 fas fa-building" aria-hidden></i>
+                    <NavLink to={`/tenants/${tenant}/`} className={() => "sidebar__link"}>
+                      <i className="sidebar__icon ms-2 fas fa-building" aria-hidden></i>
                       Projects
                     </NavLink>
                     {(matchPath({ path: "/tenants/:tenant/" }, props?.location?.pathname || "") ||
@@ -111,7 +111,7 @@ export function Menu(props: {
                         props?.location?.pathname || "",
                       )) &&
                       projects.length > 0 && (
-                        <div style={{ paddingLeft: "10px", paddingBottom: "10px" }}>
+                        <div className="sidebar__project-selector">
                           <Select
                             options={projects.map((t) => ({
                               value: t.name,
@@ -142,20 +142,20 @@ export function Menu(props: {
                   { path: "/tenants/:tenant/projects/:project/*" },
                   props?.location?.pathname || "",
                 ) ? (
-                  <ul className="nav flex-column" style={{ marginLeft: "36px" }}>
+                  <ul className="nav flex-column sidebar__project-menu">
                     <li
                       className={
                         matchPath(
                           { path: "/tenants/:tenant/projects/:project" },
                           props?.location?.pathname || "",
                         )
-                          ? "active"
-                          : "inactive"
+                          ? "active sidebar__item sidebar__item--active"
+                          : "sidebar__item"
                       }
                     >
                       <NavLink
                         to={`/tenants/${tenant}/projects/${project}`}
-                        className={() => ""}
+                        className={() => "sidebar__link"}
                         onClick={() => hideSidebar()}
                       >
                         Features
@@ -169,13 +169,13 @@ export function Menu(props: {
                           },
                           props?.location?.pathname || "",
                         )
-                          ? "active"
-                          : "inactive"
+                          ? "active sidebar__item sidebar__item--active"
+                          : "sidebar__item"
                       }
                     >
                       <NavLink
                         to={`/tenants/${tenant}/projects/${project}/contexts`}
-                        className={() => ""}
+                        className={() => "sidebar__link"}
                         onClick={() => hideSidebar()}
                       >
                         Contexts
@@ -189,13 +189,13 @@ export function Menu(props: {
                           },
                           props?.location?.pathname || "",
                         )
-                          ? "active"
-                          : "inactive"
+                          ? "active sidebar__item sidebar__item--active"
+                          : "sidebar__item"
                       }
                     >
                       <NavLink
                         to={`/tenants/${tenant}/projects/${project}/logs`}
-                        className={() => ""}
+                        className={() => "sidebar__link"}
                         onClick={() => hideSidebar()}
                         aria-label={`${project} logs`}
                       >
@@ -211,13 +211,13 @@ export function Menu(props: {
                             },
                             props?.location?.pathname || "",
                           )
-                            ? "active"
-                            : "inactive"
+                            ? "active sidebar__item sidebar__item--active"
+                            : "sidebar__item"
                         }
                       >
                         <NavLink
                           to={`/tenants/${tenant}/projects/${project}/settings`}
-                          className={() => ""}
+                          className={() => "sidebar__link"}
                           onClick={() => hideSidebar()}
                           aria-label="Project settings"
                         >
@@ -233,28 +233,28 @@ export function Menu(props: {
               <li
                 className={
                   matchPath({ path: "/tenants/:tenant/keys" }, props?.location?.pathname || "")
-                    ? "active"
-                    : "inactive"
+                    ? "active sidebar__item sidebar__item--active"
+                    : "sidebar__item"
                 }
               >
                 <NavLink
                   to={`/tenants/${tenant}/keys`}
-                  className={() => ""}
+                  className={() => "sidebar__link"}
                   onClick={() => hideSidebar()}
                 >
-                  <i className="ms-2 fas fa-key" aria-hidden></i> Keys
+                  <i className="sidebar__icon ms-2 fas fa-key" aria-hidden></i> Keys
                 </NavLink>
               </li>
               <li
                 className={
                   matchPath({ path: "/tenants/:tenant/contexts" }, props?.location?.pathname || "")
-                    ? "active"
-                    : "inactive"
+                    ? "active sidebar__item sidebar__item--active"
+                    : "sidebar__item"
                 }
               >
                 <NavLink
                   to={`/tenants/${tenant}/contexts`}
-                  className={() => ""}
+                  className={() => "sidebar__link"}
                   onClick={() => hideSidebar()}
                 >
                   <GlobalContextIcon className="mx-2" />
@@ -264,48 +264,48 @@ export function Menu(props: {
               <li
                 className={
                   matchPath({ path: "/tenants/:tenant/tags" }, props?.location?.pathname || "")
-                    ? "active"
-                    : "inactive"
+                    ? "active sidebar__item sidebar__item--active"
+                    : "sidebar__item"
                 }
               >
                 <NavLink
                   to={`/tenants/${tenant}/tags`}
-                  className={() => ""}
+                  className={() => "sidebar__link"}
                   onClick={() => hideSidebar()}
                 >
-                  <i className="ms-2 fa-solid fa-tag" aria-hidden />
+                  <i className="sidebar__icon ms-2 fa-solid fa-tag" aria-hidden />
                   Tags
                 </NavLink>
               </li>
               <li
                 className={
                   matchPath({ path: "/tenants/:tenant/logs" }, props?.location?.pathname || "")
-                    ? "active"
-                    : "inactive"
+                    ? "active sidebar__item sidebar__item--active"
+                    : "sidebar__item"
                 }
               >
                 <NavLink
                   to={`/tenants/${tenant}/logs`}
-                  className={() => ""}
+                  className={() => "sidebar__link"}
                   onClick={() => hideSidebar()}
                 >
-                  <i className="ms-2 fa-solid fa-timeline" aria-hidden />
+                  <i className="sidebar__icon ms-2 fa-solid fa-timeline" aria-hidden />
                   Logs
                 </NavLink>
               </li>
               <li
                 className={
                   matchPath({ path: "/tenants/:tenant/webhooks" }, props?.location?.pathname || "")
-                    ? "active"
-                    : "inactive"
+                    ? "active sidebar__item sidebar__item--active"
+                    : "sidebar__item"
                 }
               >
                 <NavLink
                   to={`/tenants/${tenant}/webhooks`}
-                  className={() => ""}
+                  className={() => "sidebar__link"}
                   onClick={() => hideSidebar()}
                 >
-                  <i className="ms-2 fa-solid fa-plug" aria-hidden />
+                  <i className="sidebar__icon ms-2 fa-solid fa-plug" aria-hidden />
                   Webhooks
                 </NavLink>
               </li>
@@ -313,16 +313,16 @@ export function Menu(props: {
                 <li
                   className={
                     matchPath({ path: "/tenants/:tenant/scripts" }, props?.location?.pathname || "")
-                      ? "active"
-                      : "inactive"
+                      ? "active sidebar__item sidebar__item--active"
+                      : "sidebar__item"
                   }
                 >
                   <NavLink
                     to={`/tenants/${tenant}/scripts`}
-                    className={() => ""}
+                    className={() => "sidebar__link"}
                     onClick={() => hideSidebar()}
                   >
-                    <i className="ms-2 fa-solid fa-code" aria-hidden />
+                    <i className="sidebar__icon ms-2 fa-solid fa-code" aria-hidden />
                     WASM scripts
                   </NavLink>
                 </li>
@@ -333,16 +333,17 @@ export function Menu(props: {
                     { path: "/tenants/:tenant/query-builder" },
                     props?.location?.pathname || "",
                   )
-                    ? "active"
-                    : "inactive"
+                    ? "active sidebar__item sidebar__item--active"
+                    : "sidebar__item"
                 }
               >
                 <NavLink
                   to={`/tenants/${tenant}/query-builder`}
-                  className={() => ""}
+                  className={() => "sidebar__link"}
                   onClick={() => hideSidebar()}
                 >
-                  <i className="ms-2 fa-solid fa-hammer" aria-hidden></i> Query builder
+                  <i className="sidebar__icon ms-2 fa-solid fa-hammer" aria-hidden></i> Query
+                  builder
                 </NavLink>
               </li>
               {isTenantAdmin && (
@@ -352,22 +353,27 @@ export function Menu(props: {
                       { path: "/tenants/:tenant/settings" },
                       props?.location?.pathname || "",
                     )
-                      ? "active"
-                      : "inactive"
+                      ? "active sidebar__item sidebar__item--active"
+                      : "sidebar__item"
                   }
                 >
                   <NavLink
                     to={`/tenants/${tenant}/settings`}
-                    className={() => ""}
+                    className={() => "sidebar__link"}
                     onClick={() => hideSidebar()}
                   >
-                    <i className="ms-2 fas fa-cog" aria-hidden></i> Settings
+                    <i className="sidebar__icon ms-2 fas fa-cog" aria-hidden></i> Settings
                   </NavLink>
                 </li>
               )}
-              <li className="inactive">
-                <a href="https://maif.github.io/izanami/" target="_blank" rel="noreferrer">
-                  <i className="ms-2 fa-solid fa-book" aria-hidden></i> Documentation
+              <li className="sidebar__item">
+                <a
+                  className="sidebar__link"
+                  href="https://maif.github.io/izanami/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <i className="sidebar__icon ms-2 fa-solid fa-book" aria-hidden></i> Documentation
                 </a>
               </li>
             </>
@@ -376,33 +382,35 @@ export function Menu(props: {
         {isAdmin && (
           <ul className="nav flex-column">
             <hr />
-            <h3>Admin zone</h3>
+            <h3 className="sidebar__heading">Admin zone</h3>
             <li
               className={
                 matchPath({ path: "/users" }, props?.location?.pathname || "")
-                  ? "active"
-                  : "inactive"
+                  ? "active sidebar__item sidebar__item--active"
+                  : "sidebar__item"
               }
             >
               <NavLink
                 to={selectedTenant ? `/users?tenant=${selectedTenant}` : "/users"}
+                className="sidebar__link"
                 onClick={() => hideSidebar()}
               >
-                <i className="ms-2 fas fa-user" aria-hidden></i> Users
+                <i className="sidebar__icon ms-2 fas fa-user" aria-hidden></i> Users
               </NavLink>
             </li>
             <li
               className={
                 matchPath({ path: "/settings" }, props?.location?.pathname || "")
-                  ? "active"
-                  : "inactive"
+                  ? "active sidebar__item sidebar__item--active"
+                  : "sidebar__item"
               }
             >
               <NavLink
                 to={selectedTenant ? `/settings?tenant=${selectedTenant}` : "/settings"}
+                className="sidebar__link"
                 onClick={() => hideSidebar()}
               >
-                <i className="ms-2 fas fa-cog" aria-hidden></i> Global settings
+                <i className="sidebar__icon ms-2 fas fa-cog" aria-hidden></i> Global settings
               </NavLink>
             </li>
           </ul>

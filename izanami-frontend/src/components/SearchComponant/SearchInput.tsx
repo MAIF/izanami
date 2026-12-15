@@ -30,8 +30,8 @@ const SearchInput: React.FC<SearchInputProps> = ({
     }
   };
   return (
-    <div className="search-container-input">
-      <i className="fas fa-search search-icon" aria-hidden="true" />
+    <div className="search-container search-container__input-wrapper">
+      <i className="fas fa-search search-container__icon" aria-hidden="true" />
       <input
         ref={inputRef}
         type="text"
@@ -45,8 +45,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
         aria-label={`Search in ${
           modalStatus.all ? "all tenants" : `this tenant: ${modalStatus.tenant}`
         }`}
-        className="form-control"
-        style={{ padding: ".375rem 1.85rem" }}
+        className="form-control search-container__input"
         autoFocus
       />
       {searchTerm && (
@@ -54,7 +53,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
           type="button"
           onClick={clearInput}
           aria-label="Clear search"
-          className="clear-search-btn"
+          className="search-container__clear-button"
         >
           <i className="fa-regular fa-circle-xmark" />
         </button>

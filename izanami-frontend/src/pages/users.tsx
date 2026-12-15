@@ -154,7 +154,7 @@ export function Users() {
               footer={({ valid }: { valid: () => void }) => {
                 return (
                   <div className="d-flex justify-content-end">
-                    <button type="button" className="btn btn-danger-light m-2" onClick={cancel}>
+                    <button type="button" className="btn btn--danger-light m-2" onClick={cancel}>
                       Cancel
                     </button>
                     <button className="btn btn-primary m-2" onClick={valid}>
@@ -270,7 +270,7 @@ export function Users() {
         </div>
         {creating && (
           <>
-            <div className="sub_container anim__rightToLeft" role="form">
+            <div className="sub-container animation-right-to-left" role="form">
               <h4 className="my-2">Invite user</h4>
               <Form
                 schema={{
@@ -519,7 +519,7 @@ function UrlModal(props: { visible: boolean; onClose: () => void; url: string })
           </div>
         </div>
         {warningVisible && (
-          <span style={{ color: "#D5443F" }}>
+          <span className="user-warning">
             Please make sure you copied the url before closing this dialog, this url won't be
             displayed again
           </span>
@@ -561,8 +561,8 @@ export function UserEdition(props: {
   } else if (userQuery.data) {
     let { rights, admin, previsionalRights, username } = userQuery.data;
     return (
-      <div className="sub_container">
-        <div style={{ display: "flex", flexDirection: "row" }}>
+      <div className="sub-container">
+        <div className="d-flex flex-row">
           <h4>User rights</h4>
           {previsionalRights && (
             <>

@@ -1,0 +1,90 @@
+.table {
+  color: var(--color_level2);
+  background-color: var(--bg-color_level2);
+}
+.table .btn {
+  color: var(--color_level3);
+}
+.table .dropdown {
+  position: inherit;
+}
+
+.table__cell {
+  vertical-align: middle;
+}
+.table__cell--selection {
+  width: 2.81rem;
+}
+.table .table__cell--header,
+.table .wasm-object-input__cell--header {
+  color: var(--color_level2);
+}
+.table__body,
+.table .table__cell {
+  background-color: var(--bg-color_level3);
+  color: var(--color_level3);
+}
+.table .table__cell--header,
+.table .wasm-object-input__cell--header {
+  background-color: var(--bg-color_level2);
+}
+.table__body .wasm-object-input__cell {
+  color: var(--color_level3);
+  vertical-align: middle;
+}
+.table__selection {
+  width: 1rem;
+  position: relative;
+}
+
+.table__selection--row {
+  height: 1rem;
+}
+
+.table__empty-row {
+  height: 100px;
+  font-size: 1.3rem;
+}
+
+.table__filterable {
+  min-height: 62px;
+}
+
+.table__filter {
+  height: 38px;
+  max-width: 150px;
+  width: 100%;
+}
+
+main .table__link:not(:hover) {
+  color: var(--color_level3);
+}
+
+.key-cell {
+  position: relative;
+}
+
+.key-cell__value {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.key-cell__value--client-id {
+  max-width: 110px;
+}
+
+.key-cell__value--secret {
+  max-width: 75px;
+}
+
+.key-cell__value--description {
+  max-width: 150px;
+}
+
+.key-cell__copy {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
