@@ -25,6 +25,30 @@ async function webhookAction(page: Page, name: string) {
 }
 
 test.describe("Webhook screen should", () => {
+  test("use feature switch colors for webhook and key creation", async ({ page, tenantName }) => {
+    await testBuilder().withTenant(testTenant(tenantName)).build(page);
+
+    for (const [path, button] of [
+      ["webhooks", "Create new webhook"],
+      ["keys", "Create new key"],
+    ]) {
+      await page.goto(`/tenants/${tenantName}/${path}`);
+      await page.getByRole("button", { name: button }).click();
+
+      const control = page.locator(".mrf-content_switch").first();
+      await expect(control).toHaveCSS("background-color", "rgb(230, 230, 230)");
+      expect(
+        await control.evaluate((element) => getComputedStyle(element, "::before").backgroundColor),
+      ).toBe("rgb(230, 230, 230)");
+
+      await control.click();
+      await expect(control).toHaveCSS("background-color", "rgb(220, 95, 159)");
+      expect(
+        await control.evaluate((element) => getComputedStyle(element, "::before").backgroundColor),
+      ).toBe("rgb(255, 255, 255)");
+    }
+  });
+
   test("allow to create webhook", async ({ page, tenantName }) => {
     await testBuilder()
       .withTenant(

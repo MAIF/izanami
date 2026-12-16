@@ -43,7 +43,7 @@ export async function generate() {
   await secondConditionLocator.click();
   await secondConditionLocator.getByLabel("Active only on specific").check();
   await secondConditionLocator.getByRole("combobox", { name: "Strategy to use" }).click();
-  await secondConditionLocator.getByText("User list").click();
+  await secondConditionLocator.getByText("User and group list").click();
   await secondConditionLocator
     .getByRole("combobox", { name: "Users that should activate feature" })
     .click();
