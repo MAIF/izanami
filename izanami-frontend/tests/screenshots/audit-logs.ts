@@ -47,7 +47,7 @@ export async function generate() {
 
   await page.getByRole("button", { name: "actions" }).first().click();
   await page.getByRole("link", { name: "Details" }).click();
-  await page.getByLabel("Display JSON diff").scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Close" }).scrollIntoViewIfNeeded();
 
   await screenshot("natural-language-diff");
   await page.getByLabel("Display JSON diff").click();

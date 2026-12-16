@@ -114,7 +114,23 @@ fieldset[disabled] textarea.form-control {
   background-color: #dc5f9f;
 }
 
-#root .mrf-content_switch_button_off {
+#root .mrf-content_switch_button_off,
+#root .mrf-content_switch_button_null {
+  background-color: #e6e6e6;
+}
+
+#root .mrf-content_switch_button_on,
+#root .mrf-content_switch_button_off,
+#root .mrf-content_switch_button_null {
+  border-color: #373735;
+}
+
+#root .mrf-content_switch_button_on::before {
+  background-color: #fff;
+}
+
+#root .mrf-content_switch_button_off::before,
+#root .mrf-content_switch_button_null::before {
   background-color: #e6e6e6;
 }
 
