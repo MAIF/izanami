@@ -33,7 +33,7 @@ export function SearchAction({
 }: SearchActionProps) {
   return (
     <div
-      className="d-flex flex-row align-items-start my-1 gap-1"
+      className="search-filter d-flex flex-row align-items-start my-1 gap-1"
       role="group"
       aria-label="Tenant selection"
     >
