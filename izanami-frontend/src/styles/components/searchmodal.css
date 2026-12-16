@@ -66,7 +66,7 @@
   color: #fff;
 }
 
-.search-results-result {
+.search-results__content {
   margin: 0.6rem;
 }
 
@@ -80,7 +80,7 @@
   font-size: 1rem;
 }
 
-.search-history-clear-item-button {
+.search-history__clear-item-button {
   position: absolute;
   right: 0.5rem;
   margin-top: 0.5rem;
@@ -91,7 +91,7 @@
   font-size: 1rem;
 }
 
-.search-history-clear-button {
+.search-history__clear-button {
   border: none;
   cursor: pointer;
   font-size: 1rem;

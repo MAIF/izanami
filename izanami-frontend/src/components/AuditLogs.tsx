@@ -445,9 +445,9 @@ function PageSelector(props: {
 }) {
   const { max, page, total, disabled, onChange, hasNext, afterMax } = props;
   return (
-    <div className="d-flex flex-column align-items-end">
+    <div className="audit-log d-flex flex-column align-items-end">
       <span>
-        <span className="fw-bold log-results-count">{total} results</span>
+        <span className="fw-bold audit-log__results-count">{total} results</span>
         <Tooltip id="result-explanation">
           Result count is computed once initially, therefore it can become incorrect if new events
           are emitted after that.

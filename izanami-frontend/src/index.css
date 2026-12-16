@@ -321,7 +321,7 @@ input[type="time"] {
   z-index: 1001;
 }
 
-.log-results-count {
+.audit-log__results-count {
   color: var(--color_level3);
 }
 

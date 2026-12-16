@@ -68,13 +68,13 @@ export function SearchResults({
 
   if (resultStatus.state === "INITIAL" && filteredHistory.length > 0) {
     return (
-      <div className="search-container">
-        <div className="search-results-result">
+      <div className="search-container search-results">
+        <div className="search-results__content search-history">
           <>
             <div className="d-flex justify-content-between align-items-center">
               <span>Previous searches</span>
               <button
-                className="search-history-clear-button"
+                className="search-history__clear-button"
                 onClick={() => {
                   setSearchHistory([]);
                   delete allHistory[username];
@@ -102,7 +102,7 @@ export function SearchResults({
                         });
                       }}
                       aria-label="Clear search"
-                      className="search-history-clear-item-button"
+                      className="search-history__clear-item-button"
                     >
                       <i className="fa-regular fa-circle-xmark" />
                     </button>
@@ -139,8 +139,8 @@ export function SearchResults({
 
   if (resultStatus.state === "ERROR") {
     return (
-      <div className="search-container">
-        <div className="search-results-result">
+      <div className="search-container search-results">
+        <div className="search-results__content">
           <div>{resultStatus.error}</div>
         </div>
       </div>
@@ -149,8 +149,8 @@ export function SearchResults({
 
   if (resultStatus.state === "PENDING") {
     return (
-      <div className="search-container">
-        <div className="search-results-result">
+      <div className="search-container search-results">
+        <div className="search-results__content">
           <div>Searching...</div>
         </div>
       </div>
@@ -159,8 +159,8 @@ export function SearchResults({
 
   if (resultStatus.state === "SUCCESS" && groupedItems?.size > 0) {
     return (
-      <div className="search-container">
-        <div className="search-results-result">
+      <div className="search-container search-results">
+        <div className="search-results__content">
           <ul className="search-results nav flex-column">
             {[...groupedItems.keys()].map((originTable, originTableIndex) => (
               <li className="search-results__item" key={originTable}>
@@ -201,9 +201,9 @@ export function SearchResults({
   }
 
   return (
-    <div className="search-container">
-      <div className="search-results-result">
-        <div className="search-results-result">No results found</div>
+    <div className="search-container search-results">
+      <div className="search-results__content">
+        <div className="search-results__content">No results found</div>
       </div>
     </div>
   );
